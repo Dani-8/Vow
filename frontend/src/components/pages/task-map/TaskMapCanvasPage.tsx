@@ -86,3 +86,11 @@ export const TaskMapCanvasPage: React.FC<TaskMapCanvasPageProps> = ({
     onUpdateMap
   );
 
+  const { handleAutoLayout } = useCanvasAutoLayout(
+    currentMap,
+    onUpdateMap,
+    resetZoom
+  );
+
+  const existingNodeTaskIds = new Set(currentMap.nodes.map((n) => n.taskId));
+  const filteredNodes = currentMap.nodes.filter((n) => {
