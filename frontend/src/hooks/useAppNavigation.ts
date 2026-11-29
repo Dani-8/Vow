@@ -14,7 +14,8 @@ export function useAppNavigation() {
         if (path.startsWith('/app/feed/') && path !== '/app/feed') return 'feed-post';
         if (path === '/app/feed' || path.startsWith('/app/feed')) return 'feed';
         if (path === '/app/tasks') return 'visible';
-        if (path.startsWith('/app/map')) return 'task-map';
+        if (path.startsWith('/app/map/') && path !== '/app/map/') return 'task-map-detail';
+        if (path === '/app/map' || path.startsWith('/app/map')) return 'task-map';
         if (path.startsWith('/app/challenges/') && path !== '/app/challenges') return 'challenge-detail';
         if (path === '/app/challenges' || path.startsWith('/app/challenges')) return 'challenges';
         if (path.startsWith('/app/task/')) return 'task-detail';
@@ -55,6 +56,7 @@ export function useAppNavigation() {
                 navigate('/app/stats');
                 break;
             case 'task-map':
+            case 'task-map-detail':
                 if (param) {
                     navigate(`/app/map/${param}`);
                 } else {
