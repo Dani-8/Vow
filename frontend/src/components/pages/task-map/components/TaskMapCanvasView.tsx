@@ -4,7 +4,7 @@ import { TaskMap, TaskMapNode, TaskMapConnection, MapAccentColor, RelationshipTy
 import { Task } from '../../../../types';
 import { CanvasHeader } from './CanvasHeader';
 import { CanvasFooter } from './CanvasFooter';
-import { TaskNodeCard } from './TaskNodeCard';
+import { TaskNodeCard } from './canvas/TaskNodeCard';
 import { CanvasConnectionsOverlay } from './CanvasConnectionsOverlay';
 import { AddTasksToMapModal } from '../modals/AddTasksToMapModal';
 import { AddConnectionModal } from '../modals/AddConnectionModal';
