@@ -36,3 +36,16 @@ export function useCanvasViewport() {
     }
   };
 
+  return {
+    zoom,
+    setZoom,
+    isPanMode,
+    panOffset,
+    setPanOffset,
+    zoomIn,
+    zoomOut,
+    resetZoom,
+    togglePanMode,
+    handleStageMouseDown,
+  };
+}
