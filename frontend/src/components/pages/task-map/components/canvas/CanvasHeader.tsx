@@ -10,10 +10,9 @@ import {
     Wand2,
     Network,
 } from 'lucide-react';
-import { TaskMap } from '../types';
-import { Task } from '../../../../types';
-import { getNodeDynamicStatusAndProgress } from '../../../../utils/subtaskStorage';
-import { getCategoryIconComponent } from '../../../common/categoryIcons';
+import { Task, TaskMap } from '../../../../../types';
+import { getNodeDynamicStatusAndProgress } from '../../../../../utils/subtaskStorage';
+import { getCategoryIconComponent } from '../../../../common/categoryIcons';
 
 interface CanvasHeaderProps {
     currentMap: TaskMap;
