@@ -142,3 +142,19 @@ export const TaskMapCanvasPage: React.FC<TaskMapCanvasPageProps> = ({
               connections={currentMap.connections}
               onSelectConnection={handleDeleteConnection}
             />
+
+            {filteredNodes.map((node) => {
+              const dynamic = getNodeDynamicStatusAndProgress(node, tasks);
+              const mainTask = dynamic.task || taskMapById.get(node.taskId);
+              const dynamicNode: TaskMapNode = {
+                ...node,
+                customTitle: node.customTitle || dynamic.title,
+                customStatus: node.customStatus || dynamic.status,
+                customProgress: node.customStatus
+                  ? node.customStatus === 'completed'
+                    ? 100
+                    : node.customStatus === 'in_progress'
+                    ? 50
+                    : 0
+                  : dynamic.progress,
+              };
