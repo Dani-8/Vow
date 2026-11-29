@@ -75,3 +75,21 @@ export const EmptyTaskMapsState: React.FC<EmptyTaskMapsStateProps> = ({
                         <span>Create Your First Map</span>
                     </button>
 
+                    <div className="flex items-center space-x-3 w-48 my-2">
+                        <div className="h-px bg-[#717699]/20 flex-1" />
+                        <span className="text-[11px] font-bold text-[#717699]">or</span>
+                        <div className="h-px bg-[#717699]/20 flex-1" />
+                    </div>
+
+                    <button
+                        onClick={onOpenLearnModal}
+                        className="text-xs font-bold text-[#549acb] hover:underline flex items-center space-x-1.5 transition-colors"
+                    >
+                        <HelpCircle className="w-4 h-4" />
+                        <span>Learn how Task Map works</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+};
