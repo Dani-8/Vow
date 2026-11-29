@@ -1,5 +1,4 @@
-import { Task, Challenge, MasterStreakStats } from '../../../types';
-import { TaskMap } from '../task-map/types';
+import { Task, Challenge, MasterStreakStats, TaskMap } from '../../../types';
 import { getSubTasksForTaskId } from '../../../utils/subtaskStorage';
 
 export interface DayActivity {
