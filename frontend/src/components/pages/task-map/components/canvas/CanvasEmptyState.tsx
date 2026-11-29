@@ -31,3 +31,25 @@ export const CanvasEmptyState: React.FC<CanvasEmptyStateProps> = ({
           Add tasks and milestones to start visualizing how they connect and depend on each other.
         </p>
       </div>
+
+      <div className="flex flex-col items-center space-y-3 pt-2">
+        <button
+          onClick={onAddTasks}
+          className="neu-button-primary px-8 py-3 rounded-2xl font-extrabold text-xs text-white shadow-lg flex items-center space-x-2 hover:scale-105 transition-transform"
+        >
+          <Plus className="w-4 h-4" />
+          <span>Add Tasks to Map</span>
+        </button>
+
+        <span className="text-[11px] font-bold text-[#717699]">or</span>
+
+        <button
+          onClick={onCreateNewMap}
+          className="text-xs font-bold text-[#549acb] hover:underline"
+        >
+          Create a new map
+        </button>
+      </div>
+    </div>
+  );
+};
