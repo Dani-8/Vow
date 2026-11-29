@@ -4,8 +4,7 @@ import {
     DayActivity,
     EcosystemOverview,
 } from '../../statsHelpers';
-import { Task, Challenge } from '../../../../../types';
-import { TaskMap } from '../../../task-map/types';
+import { Task, Challenge, TaskMap } from '../../../../../types';
 import { AnalyticsMomentumEngine } from './components/AnalyticsMomentumEngine';
 import {
     AnalyticsControlBar,
