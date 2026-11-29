@@ -18,3 +18,21 @@ export function useCanvasViewport() {
       e.preventDefault();
       const startX = e.clientX - panOffset.x;
       const startY = e.clientY - panOffset.y;
+
+      const handleMouseMove = (moveEvent: MouseEvent) => {
+        setPanOffset({
+          x: moveEvent.clientX - startX,
+          y: moveEvent.clientY - startY,
+        });
+      };
+
+      const handleMouseUp = () => {
+        window.removeEventListener('mousemove', handleMouseMove);
+        window.removeEventListener('mouseup', handleMouseUp);
+      };
+
+      window.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('mouseup', handleMouseUp);
+    }
+  };
+
