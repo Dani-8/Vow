@@ -26,3 +26,19 @@ interface TaskMapCanvasPageProps {
   onCreateMap: (
     name: string,
     description?: string,
+    color?: MapAccentColor,
+    category?: string,
+    icon?: string
+  ) => void;
+  onUpdateMap: (updatedMap: TaskMap) => void;
+}
+
+export const TaskMapCanvasPage: React.FC<TaskMapCanvasPageProps> = ({
+  currentMap,
+  maps,
+  tasks,
+  onSelectMap,
+  onBackToMaps,
+  onCreateMap,
+  onUpdateMap,
+}) => {
