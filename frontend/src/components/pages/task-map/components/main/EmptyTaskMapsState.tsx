@@ -55,3 +55,23 @@ export const EmptyTaskMapsState: React.FC<EmptyTaskMapsStateProps> = ({
                         </svg>
                     </div>
                 </div>
+
+                {/* Text and Actions */}
+                <div className="space-y-3">
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#1a1c35] tracking-tight">
+                        No Task Maps Yet
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#717699] max-w-md mx-auto leading-relaxed font-medium">
+                        Create your first task map to visualize relationships, dependencies, and how everything connects.
+                    </p>
+                </div>
+
+                <div className="flex flex-col items-center space-y-4 pt-2">
+                    <button
+                        onClick={onCreateFirstMap}
+                        className="neu-button-primary px-8 py-3.5 rounded-2xl font-extrabold text-xs text-white shadow-xl flex items-center space-x-2 hover:scale-105 transition-transform"
+                    >
+                        <Plus className="w-4 h-4" />
+                        <span>Create Your First Map</span>
+                    </button>
+
