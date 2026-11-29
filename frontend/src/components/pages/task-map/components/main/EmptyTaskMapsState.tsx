@@ -31,3 +31,27 @@ export const EmptyTaskMapsState: React.FC<EmptyTaskMapsStateProps> = ({
                             <div className="w-3 h-3 rounded-full bg-emerald-500" />
                         </div>
 
+                        {/* Top Right Node */}
+                        <div className="absolute top-4 right-4 w-10 h-10 rounded-xl bg-purple-200 border border-purple-300 shadow-md flex items-center justify-center">
+                            <div className="w-3 h-3 rounded-full bg-purple-500" />
+                        </div>
+
+                        {/* Bottom Left Node */}
+                        <div className="absolute bottom-4 left-4 w-10 h-10 rounded-xl bg-amber-200 border border-amber-300 shadow-md flex items-center justify-center">
+                            <div className="w-3 h-3 rounded-full bg-amber-500" />
+                        </div>
+
+                        {/* Bottom Right Node */}
+                        <div className="absolute bottom-4 right-4 w-10 h-10 rounded-xl bg-sky-200 border border-sky-300 shadow-md flex items-center justify-center">
+                            <div className="w-3 h-3 rounded-full bg-sky-500" />
+                        </div>
+
+                        {/* Connecting soft lines */}
+                        <svg className="absolute inset-0 w-full h-full pointer-events-none stroke-[#549acb]/40 stroke-2">
+                            <line x1="25%" y1="25%" x2="50%" y2="50%" strokeDasharray="3 3" />
+                            <line x1="75%" y1="25%" x2="50%" y2="50%" strokeDasharray="3 3" />
+                            <line x1="25%" y1="75%" x2="50%" y2="50%" strokeDasharray="3 3" />
+                            <line x1="75%" y1="75%" x2="50%" y2="50%" strokeDasharray="3 3" />
+                        </svg>
+                    </div>
+                </div>
