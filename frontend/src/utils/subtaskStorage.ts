@@ -1,5 +1,4 @@
-import { SubTask, Task } from '../types';
-import { TaskMapNode } from '../components/pages/task-map/types';
+import { SubTask, Task, TaskMapNode } from '../types';
 
 export const SUBTASKS_UPDATED_EVENT = 'vow_subtasks_updated';
 
