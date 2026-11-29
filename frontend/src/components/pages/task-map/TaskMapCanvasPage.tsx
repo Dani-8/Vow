@@ -94,3 +94,12 @@ export const TaskMapCanvasPage: React.FC<TaskMapCanvasPageProps> = ({
 
   const existingNodeTaskIds = new Set(currentMap.nodes.map((n) => n.taskId));
   const filteredNodes = currentMap.nodes.filter((n) => {
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    const t = taskMapById.get(n.taskId);
+    return (
+      n.customTitle?.toLowerCase().includes(q) ||
+      t?.title.toLowerCase().includes(q)
+    );
+  });
+
