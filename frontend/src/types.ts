@@ -1,4 +1,4 @@
-export type ActiveView = 'home' | 'feed' | 'feed-post' | 'visible' | 'private' | 'stats' | 'auth' | 'task-detail' | 'landing' | 'task-map' | 'challenges' | 'challenge-detail';
+export type ActiveView = 'home' | 'feed' | 'feed-post' | 'visible' | 'private' | 'stats' | 'auth' | 'task-detail' | 'landing' | 'task-map' | 'task-map-detail' | 'challenges' | 'challenge-detail';
 
 export interface ChallengeLog {
   id: string;
@@ -210,5 +210,30 @@ export interface TaskMapConnection {
   toNodeId: string;
   relationship: RelationshipType;
   isCritical?: boolean;
+}
+
+export interface TaskMapNode {
+  id: string;
+  taskId: string;
+  subTaskId?: string;
+  x: number;
+  y: number;
+  customTitle?: string;
+  customStatus?: 'todo' | 'in_progress' | 'completed';
+  customProgress?: number;
+}
+
+export interface TaskMap {
+  id: string;
+  name: string;
+  description: string;
+  category?: string;
+  icon?: string;
+  color: MapAccentColor;
+  isPrimary?: boolean;
+  isSample?: boolean;
+  updatedAt: string;
+  nodes: TaskMapNode[];
+  connections: TaskMapConnection[];
 }
 
