@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { MasterStreakStats, Task, Challenge } from '../../../types';
-import { TaskMap } from '../task-map/types';
+import { MasterStreakStats, Task, Challenge, TaskMap } from '../../../types';
 import { api } from '../../../api';
 import { StatsOverviewTab } from './tabs/overview/StatsOverviewTab';
 import { StatsDeepAnalyticsTab } from './tabs/deepAnalytics/StatsDeepAnalyticsTab';
