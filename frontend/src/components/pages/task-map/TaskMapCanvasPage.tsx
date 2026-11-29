@@ -212,3 +212,12 @@ export const TaskMapCanvasPage: React.FC<TaskMapCanvasPageProps> = ({
         initialFromNodeId={connectFromNodeId}
         onAddConnection={handleAddConnection}
       />
+
+      <CreateMapModal
+        isOpen={isCreateMapOpen}
+        onClose={() => setIsCreateMapOpen(false)}
+        onCreateMap={onCreateMap}
+      />
+    </div>
+  );
+};
