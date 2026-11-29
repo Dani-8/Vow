@@ -16,3 +16,13 @@ import { useCanvasAutoLayout } from './components/canvas/hooks/useCanvasAutoLayo
 import { AddTasksToMapModal } from './modals/AddTasksToMapModal';
 import { AddConnectionModal } from './modals/AddConnectionModal';
 import { CreateMapModal } from './modals/CreateMapModal';
+
+interface TaskMapCanvasPageProps {
+  currentMap: TaskMap;
+  maps: TaskMap[];
+  tasks: Task[];
+  onSelectMap: (mapId: string) => void;
+  onBackToMaps: () => void;
+  onCreateMap: (
+    name: string,
+    description?: string,
