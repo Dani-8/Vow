@@ -50,3 +50,9 @@ export const TaskMapCanvasPage: React.FC<TaskMapCanvasPageProps> = ({
   const [isAddTasksOpen, setIsAddTasksOpen] = useState(false);
   const [isAddConnectionOpen, setIsAddConnectionOpen] = useState(false);
   const [isCreateMapOpen, setIsCreateMapOpen] = useState(false);
+
+  useEffect(() => {
+    const handleGlobalClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest('.node-action-menu')) {
+        setActiveMenuNodeId(null);
