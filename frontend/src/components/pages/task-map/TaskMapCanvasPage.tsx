@@ -103,3 +103,42 @@ export const TaskMapCanvasPage: React.FC<TaskMapCanvasPageProps> = ({
     );
   });
 
+  return (
+    <div className="w-full h-full flex flex-col space-y-4 animate-in fade-in duration-300">
+      <CanvasHeader
+        currentMap={currentMap}
+        maps={maps}
+        tasks={tasks}
+        onSelectMap={onSelectMap}
+        onBackToMaps={onBackToMaps}
+        onAutoLayout={handleAutoLayout}
+        onOpenAddTasksModal={() => setIsAddTasksOpen(true)}
+        onCreateNewMap={() => setIsCreateMapOpen(true)}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+      />
+
+      <div className="relative flex-1 min-h-[600px] w-full neu-card rounded-3xl overflow-hidden bg-gradient-to-br from-[#E0E5EC] via-[#E6EAEE] to-[#D5DCFA]/30 border border-white/80 shadow-2xl flex flex-col justify-between">
+        <div className="absolute inset-0 canvas-dot-grid pointer-events-none opacity-40" />
+
+        {currentMap.nodes.length === 0 ? (
+          <CanvasEmptyState
+            onAddTasks={() => setIsAddTasksOpen(true)}
+            onCreateNewMap={() => setIsCreateMapOpen(true)}
+          />
+        ) : (
+          <div
+            onMouseDown={handleStageMouseDown}
+            style={{
+              transform: `translate(${panOffset.x}px, ${panOffset.y}px) scale(${zoom})`,
+              transformOrigin: 'top left',
+            }}
+            className={`relative w-full h-full min-h-[600px] transition-transform duration-75 ${
+              isPanMode ? 'cursor-grab active:cursor-grabbing' : ''
+            }`}
+          >
+            <CanvasConnectionsOverlay
+              nodes={currentMap.nodes}
+              connections={currentMap.connections}
+              onSelectConnection={handleDeleteConnection}
+            />
