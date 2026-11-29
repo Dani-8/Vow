@@ -56,3 +56,17 @@ export const TaskMapCanvasPage: React.FC<TaskMapCanvasPageProps> = ({
       const target = e.target as HTMLElement;
       if (!target.closest('.node-action-menu')) {
         setActiveMenuNodeId(null);
+      }
+    };
+    window.addEventListener('click', handleGlobalClick);
+    return () => window.removeEventListener('click', handleGlobalClick);
+  }, []);
+
+  const {
+    zoom,
+    isPanMode,
+    panOffset,
+    zoomIn,
+    zoomOut,
+    resetZoom,
+    togglePanMode,
