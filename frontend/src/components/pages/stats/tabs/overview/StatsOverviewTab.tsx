@@ -1,6 +1,5 @@
 import React from 'react';
-import { Challenge } from '../../../../../types';
-import { TaskMap } from '../../../task-map/types';
+import { Challenge, TaskMap } from '../../../../../types';
 import { EcosystemOverview, DayActivity } from '../../statsHelpers';
 import { OverviewMetricGrid } from './components/OverviewMetricGrid';
 import { OverviewActivityHeatmap } from './components/OverviewActivityHeatmap';
