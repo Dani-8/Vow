@@ -1,6 +1,5 @@
 import React from 'react';
-import { Challenge } from '../../../../../../types';
-import { TaskMap } from '../../../../task-map/types';
+import { Challenge, TaskMap } from '../../../../../../types';
 import { ActiveChallengesCard } from './ActiveChallengesCard';
 import { ActiveRoadmapsCard } from './ActiveRoadmapsCard';
 
