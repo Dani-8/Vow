@@ -1,5 +1,5 @@
 import React from 'react';
-import { TaskMapNode, TaskMapConnection, RelationshipType } from '../types';
+import { TaskMapNode, TaskMapConnection, RelationshipType } from '../../../../../types';
 
 interface CanvasConnectionsOverlayProps {
     nodes: TaskMapNode[];
