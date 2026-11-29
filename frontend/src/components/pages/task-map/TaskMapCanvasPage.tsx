@@ -42,3 +42,11 @@ export const TaskMapCanvasPage: React.FC<TaskMapCanvasPageProps> = ({
   onCreateMap,
   onUpdateMap,
 }) => {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [activeMenuNodeId, setActiveMenuNodeId] = useState<string | null>(null);
+  const [connectFromNodeId, setConnectFromNodeId] = useState<string | undefined>(undefined);
+
+  const [isAddTasksOpen, setIsAddTasksOpen] = useState(false);
+  const [isAddConnectionOpen, setIsAddConnectionOpen] = useState(false);
+  const [isCreateMapOpen, setIsCreateMapOpen] = useState(false);
