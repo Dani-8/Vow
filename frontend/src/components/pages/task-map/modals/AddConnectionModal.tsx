@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, GitFork, AlertTriangle, Link2 } from 'lucide-react';
-import { TaskMapNode, RelationshipType } from '../types';
+import { TaskMapNode, RelationshipType } from '../../../../types';
 
 interface AddConnectionModalProps {
     isOpen: boolean;
