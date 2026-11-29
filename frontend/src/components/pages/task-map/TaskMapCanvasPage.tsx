@@ -12,3 +12,7 @@ import { useCanvasViewport } from './components/canvas/hooks/useCanvasViewport';
 import { useCanvasNodes } from './components/canvas/hooks/useCanvasNodes';
 import { useCanvasConnections } from './components/canvas/hooks/useCanvasConnections';
 import { useCanvasAutoLayout } from './components/canvas/hooks/useCanvasAutoLayout';
+
+import { AddTasksToMapModal } from './modals/AddTasksToMapModal';
+import { AddConnectionModal } from './modals/AddConnectionModal';
+import { CreateMapModal } from './modals/CreateMapModal';
