@@ -11,3 +11,10 @@ export function useCanvasViewport() {
     setZoom(1);
     setPanOffset({ x: 0, y: 0 });
   };
+  const togglePanMode = () => setIsPanMode((prev) => !prev);
+
+  const handleStageMouseDown = (e: React.MouseEvent) => {
+    if (isPanMode || e.button === 1) {
+      e.preventDefault();
+      const startX = e.clientX - panOffset.x;
+      const startY = e.clientY - panOffset.y;
