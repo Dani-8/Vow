@@ -158,3 +158,30 @@ export const TaskMapCanvasPage: React.FC<TaskMapCanvasPageProps> = ({
                     : 0
                   : dynamic.progress,
               };
+
+              return (
+                <TaskNodeCard
+                  key={node.id}
+                  node={dynamicNode}
+                  task={mainTask}
+                  subTask={dynamic.subTask}
+                  isSelected={selectedNodeId === node.id}
+                  isMenuOpen={activeMenuNodeId === node.id}
+                  onToggleMenu={(isOpen) =>
+                    setActiveMenuNodeId(isOpen ? node.id : null)
+                  }
+                  zoom={zoom}
+                  onSelect={() => setSelectedNodeId(node.id)}
+                  onPositionChange={handlePositionChange}
+                  onDeleteNode={handleDeleteNode}
+                  onStartConnect={(fromId) => {
+                    setConnectFromNodeId(fromId);
+                    setIsAddConnectionOpen(true);
+                  }}
+                  onStatusChange={handleNodeStatusChange}
+                />
+              );
+            })}
+          </div>
+        )}
+
