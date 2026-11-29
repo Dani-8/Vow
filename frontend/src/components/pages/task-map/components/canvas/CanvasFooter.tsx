@@ -8,7 +8,7 @@ import {
     Compass,
     Wand2,
 } from 'lucide-react';
-import { TaskMapNode } from '../types';
+import { TaskMapNode } from '../../../../../types';
 
 interface CanvasFooterProps {
     zoom: number;
