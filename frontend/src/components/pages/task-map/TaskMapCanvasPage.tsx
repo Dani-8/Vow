@@ -185,3 +185,30 @@ export const TaskMapCanvasPage: React.FC<TaskMapCanvasPageProps> = ({
           </div>
         )}
 
+        <CanvasFooter
+          zoom={zoom}
+          onZoomIn={zoomIn}
+          onZoomOut={zoomOut}
+          onResetZoom={resetZoom}
+          isPanMode={isPanMode}
+          onTogglePanMode={togglePanMode}
+          onAutoLayout={handleAutoLayout}
+          nodes={currentMap.nodes}
+        />
+      </div>
+
+      <AddTasksToMapModal
+        isOpen={isAddTasksOpen}
+        onClose={() => setIsAddTasksOpen(false)}
+        tasks={tasks}
+        existingNodeTaskIds={existingNodeTaskIds}
+        onImportTasks={handleImportTasks}
+      />
+
+      <AddConnectionModal
+        isOpen={isAddConnectionOpen}
+        onClose={() => setIsAddConnectionOpen(false)}
+        nodes={currentMap.nodes}
+        initialFromNodeId={connectFromNodeId}
+        onAddConnection={handleAddConnection}
+      />
