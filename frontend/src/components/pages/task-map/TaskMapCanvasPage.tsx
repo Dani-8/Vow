@@ -8,3 +8,7 @@ import { CanvasEmptyState } from './components/canvas/CanvasEmptyState';
 import { TaskNodeCard } from './components/canvas/TaskNodeCard';
 import { CanvasConnectionsOverlay } from './components/canvas/CanvasConnectionsOverlay';
 
+import { useCanvasViewport } from './components/canvas/hooks/useCanvasViewport';
+import { useCanvasNodes } from './components/canvas/hooks/useCanvasNodes';
+import { useCanvasConnections } from './components/canvas/hooks/useCanvasConnections';
+import { useCanvasAutoLayout } from './components/canvas/hooks/useCanvasAutoLayout';
