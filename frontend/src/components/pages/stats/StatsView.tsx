@@ -92,8 +92,8 @@ export const StatsView: React.FC<StatsViewProps> = ({
                                 key={id}
                                 onClick={() => setActiveTab(id)}
                                 className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-black transition-all ${isActive
-                                        ? 'neu-button text-[#549acb] bg-[#E0E5EC]'
-                                        : 'text-[#717699] hover:text-[#1a1c35]'
+                                    ? 'neu-button text-[#549acb] bg-[#E0E5EC]'
+                                    : 'text-[#717699] hover:text-[#1a1c35]'
                                     }`}
                             >
                                 <Icon className="w-4 h-4" />
