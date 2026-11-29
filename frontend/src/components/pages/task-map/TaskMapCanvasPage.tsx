@@ -70,3 +70,10 @@ export const TaskMapCanvasPage: React.FC<TaskMapCanvasPageProps> = ({
     zoomOut,
     resetZoom,
     togglePanMode,
+    handleStageMouseDown,
+  } = useCanvasViewport();
+
+  const {
+    taskMapById,
+    handlePositionChange,
+    handleNodeStatusChange,
