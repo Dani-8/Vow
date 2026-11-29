@@ -77,3 +77,12 @@ export const TaskMapCanvasPage: React.FC<TaskMapCanvasPageProps> = ({
     taskMapById,
     handlePositionChange,
     handleNodeStatusChange,
+    handleDeleteNode,
+    handleImportTasks,
+  } = useCanvasNodes(currentMap, tasks, onUpdateMap);
+
+  const { handleAddConnection, handleDeleteConnection } = useCanvasConnections(
+    currentMap,
+    onUpdateMap
+  );
+
