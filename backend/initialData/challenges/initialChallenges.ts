@@ -153,3 +153,17 @@ export function buildInitialChallenges(userId: string, baseDate: Date = new Date
     // Challenge 2: 60 Days Fitness Transformation
     const fitnessNotes = [
         'Day 1 baseline: 45m full-body strength session + 3L hydration hit.',
+        'Upper body push/pull focus + 20m brisk incline walk.',
+        'Lower body compound lifts & core stability circuit.',
+        'Active recovery: 30m mobility stretch, foam rolling, and 9k steps.',
+        'Push day PR on incline press + 15m conditioning intervals.',
+        'Saturday morning 5km tempo run and full stretch cooldown.',
+    ];
+
+    const fitnessLogs = fitnessNotes.map((note, idx) => {
+        const d = daysAgo(6 - idx, baseDate);
+        const isRest = idx === 3;
+        return {
+            id: `log_fit_${idx + 1}`,
+            dayNumber: idx + 1,
+            date: toDateISO(d),
