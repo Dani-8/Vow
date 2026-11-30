@@ -313,3 +313,15 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                                             : 'neu-button-primary text-white hover:scale-105'
                                     }`}
                                 >
+                                    <Calendar className="w-4 h-4" />
+                                    <span>
+                                        {isTodayCompleted
+                                            ? `Day ${currentDayNumber} Logged ✓`
+                                            : `Log Day ${currentDayNumber} Check-In`}
+                                    </span>
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            </div>
