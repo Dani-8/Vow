@@ -16,3 +16,18 @@ import { getNodeDynamicStatusAndProgress } from '../../../../utils/subtaskStorag
 import { getCategoryIconComponent } from '../../../common/categoryIcons';
 
 interface CanvasHeaderProps {
+    currentMap: TaskMap;
+    maps: TaskMap[];
+    tasks?: Task[];
+    onSelectMap: (mapId: string) => void;
+    onBackToMaps: () => void;
+    onAutoLayout?: () => void;
+    onOpenAddTasksModal: () => void;
+    onCreateNewMap?: () => void;
+    searchQuery: string;
+    onSearchChange: (query: string) => void;
+}
+
+export const CanvasHeader: React.FC<CanvasHeaderProps> = ({
+    currentMap,
+    maps,
