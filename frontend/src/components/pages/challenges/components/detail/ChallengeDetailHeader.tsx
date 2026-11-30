@@ -172,3 +172,14 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                     </div>
                 </div>
             </div>
+
+            {showShareToast && (
+                <div className="p-3 rounded-xl bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-bold text-center animate-in fade-in slide-in-from-top-2">
+                    Progress summary copied to clipboard!
+                </div>
+            )}
+
+            {/* Main Header Banner Card */}
+            <div className="neu-card p-6 sm:p-8 bg-[#E0E5EC]">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    {/* Left Side: Challenge Info & Category */}
