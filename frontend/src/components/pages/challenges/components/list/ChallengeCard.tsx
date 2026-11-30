@@ -185,3 +185,17 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                         )}
                     </div>
                 </div>
+
+                {/* Tags */}
+                {challenge.tags && challenge.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mb-2.5">
+                        {challenge.tags.slice(0, 4).map((tag) => (
+                            <span
+                                key={tag}
+                                className="px-2 py-0.5 rounded-md neu-inset text-[10px] font-bold text-[#717699] bg-white/40"
+                            >
+                                {tag}
+                            </span>
+                        ))}
+                    </div>
+                )}
