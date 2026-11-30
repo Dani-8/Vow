@@ -228,3 +228,22 @@ export function buildInitialChallenges(userId: string, baseDate: Date = new Date
             category: 'Fitness',
             color: 'emerald',
             icon: 'dumbbell',
+            targetDays: 60,
+            startDate: daysAgo(6, baseDate).toISOString(),
+            targetEndDate: daysFromNow(53, baseDate).toISOString(),
+            rule: 'Complete 45 minutes of intentional movement daily (strength, cardio, or structured mobility).',
+            consequenceOfSkipping: 'Energy dips, consistency breaks early, and weekly training volume stalls.',
+            consequencesOfSkipping: [
+                'Energy and afternoon focus drop without daily movement',
+                'Skipping consecutive days breaks the 60-day transformation chain',
+                'Progressive overload stalls before noticeable physical results',
+            ],
+            tags: ['Fitness', 'Strength', '60Days'],
+            status: 'active' as const,
+            isSample: true,
+            logs: [...fitnessLogs].reverse(),
+            sprints: [fitnessSprint1],
+            currentSprintId: fitnessSprint1.id,
+        },
+    ];
+}
