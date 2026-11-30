@@ -24,3 +24,16 @@ export async function seedInitialWorkspaceForUser(userId: string): Promise<void>
             Challenge.find({ userId: cleanUserId }),
             TaskMap.find({ userId: cleanUserId }),
         ]);
+
+        let russianTaskId = '';
+        let cookingTaskId = '';
+
+        // 1. Seed Tasks & Habits (and capture actual generated IDs for the Task Map)
+        if (existingTasks.length === 0) {
+            const taskPayloads = buildInitialTasks(cleanUserId, now);
+            for (const payload of taskPayloads) {
+                const createdTask = await Task.create(payload);
+                const actualId = createdTask._id;
+
+                // Ensure subtask.taskId matches actual created task ID
+                if (Array.isArray(createdTask.subTasks) && createdTask.subTasks.length > 0) {
