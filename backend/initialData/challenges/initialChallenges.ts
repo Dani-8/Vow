@@ -139,3 +139,17 @@ export function buildInitialChallenges(userId: string, baseDate: Date = new Date
         startDate: daysAgo(3, baseDate).toISOString(),
         targetEndDate: daysFromNow(10, baseDate).toISOString(),
         rule: 'Shadow 20 minutes of native Russian audio daily and speak short summaries aloud.',
+        consequenceOfSkipping: 'Reading knowledge stays passive and listening speed fails to improve.',
+        consequencesOfSkipping: [
+            'Reading knowledge stays passive and listening speed fails to improve',
+            'Break a 24-day immersion streak right as conversation skills unlock',
+        ],
+        status: 'active' as const,
+        logs: [...phase3Logs].reverse(),
+        createdAt: daysAgo(3, baseDate).toISOString(),
+        updatedAt: daysAgo(1, baseDate).toISOString(),
+    };
+
+    // Challenge 2: 60 Days Fitness Transformation
+    const fitnessNotes = [
+        'Day 1 baseline: 45m full-body strength session + 3L hydration hit.',
