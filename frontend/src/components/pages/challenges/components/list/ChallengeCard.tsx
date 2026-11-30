@@ -34,3 +34,14 @@ const getAccentColor = (challenge?: Partial<Challenge>): string => {
         rose: '#f43f5e',
         cyan: '#06b6d4',
         pink: '#ec4899',
+        orange: '#f97316',
+    };
+    return map[challenge.color] || '#549acb';
+};
+
+export const ChallengeCard: React.FC<ChallengeCardProps> = ({
+    challenge,
+    onSelect,
+    onEdit,
+    onTogglePause,
+    onDelete,
