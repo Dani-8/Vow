@@ -10,3 +10,16 @@ export interface ChallengeLog {
   createdAt: string;
   updatedAt?: string;
 }
+
+export interface SprintRetrospective {
+  completedAt: string;
+  summary: string;
+  score?: number; // 1 to 5 rating
+  keyLearnings?: string;
+}
+
+export interface ChallengeSprint {
+  id: string;
+  phaseNumber: number;
+  title: string;
+  targetDays: number;
