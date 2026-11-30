@@ -51,3 +51,17 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
     daysUntilStart,
     currentDayNumber,
     completedDaysCount,
+    streak,
+    remainingDays,
+    successRate,
+    startDateObj,
+    targetEndDateObj,
+    isTodayCompleted,
+}) => {
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [showShareToast, setShowShareToast] = useState(false);
+    const [isFocusModalOpen, setIsFocusModalOpen] = useState(false);
+
+    const { requestStartSession, activeSession } = useFocusTimer();
+
+    const isThisChallen
