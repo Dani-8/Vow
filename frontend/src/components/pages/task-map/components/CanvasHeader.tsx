@@ -129,4 +129,19 @@ export const CanvasHeader: React.FC<CanvasHeaderProps> = ({
                         <button
                             onClick={onAutoLayout}
                             className="neu-button px-3.5 py-2 rounded-2xl text-xs font-extrabold text-[#549acb] hover:text-[#1a1c35] flex items-center space-x-1.5 shadow-sm transition-transform hover:scale-105"
-         
+                            title="Auto-arrange and tidy task nodes by dependency order"
+                        >
+                            <Wand2 className="w-3.5 h-3.5 text-[#549acb]" />
+                            <span>Auto-Tidy</span>
+                        </button>
+                    )}
+
+                    <button
+                        onClick={onOpenAddTasksModal}
+                        className="neu-button-primary px-3.5 py-2 rounded-2xl text-xs font-black text-white flex items-center space-x-1.5 shadow-md hover:scale-105 transition-transform"
+                    >
+                        <Plus className="w-4 h-4" />
+                        <span>Add Tasks</span>
+                    </button>
+                </div>
+            </div>
