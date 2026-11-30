@@ -26,3 +26,24 @@ export function buildInitialTaskMaps(
             isSample: true,
             updatedAt: formatShortDate(baseDate),
             nodes: [
+                // Top Lane: Learning Russian Language
+                {
+                    id: 'node_ru_root',
+                    taskId: russianTaskId,
+                    x: 40,
+                    y: 70,
+                },
+                {
+                    id: 'node_ru_1',
+                    taskId: russianTaskId,
+                    subTaskId: 'sub_ru_1',
+                    x: 340,
+                    y: 40,
+                },
+                {
+                    id: 'node_ru_2',
+                    taskId: russianTaskId,
+                    subTaskId: 'sub_ru_2',
+                    x: 640,
+                    y: 40,
+                },
