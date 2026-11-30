@@ -276,3 +276,14 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                             </span>
                         </div>
 
+                        {/* Streak Pill */}
+                        <div className="neu-button px-4 py-2 rounded-2xl flex items-center space-x-2 text-xs font-bold text-[#1a1c35]">
+                            <Clock className="w-4 h-4 text-purple-500" />
+                            <span>
+                                Streak: {task.effectiveCurrentStreak ?? task.currentStreak ?? 0}d
+                            </span>
+                        </div>
+
+                        {/* Status Pill */}
+                        <div className="neu-button px-4 py-2 rounded-2xl flex items-center space-x-2 text-xs font-bold text-[#1a1c35]">
+                            <PlayCircle className="w-4 h-4 text-blue-500" />
