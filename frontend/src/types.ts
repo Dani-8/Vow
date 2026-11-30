@@ -55,6 +55,7 @@ export interface Challenge {
   logs: ChallengeLog[];
   sprints?: ChallengeSprint[];
   currentSprintId?: string;
+  isSample?: boolean;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -141,6 +142,7 @@ export interface Task {
   priority?: 'High' | 'Medium' | 'Low';
   isPrivate: boolean;
   isHabit: boolean;
+  isSample?: boolean;
   currentStreak: number;
   bestStreak: number;
   effectiveCurrentStreak?: number;
@@ -152,6 +154,7 @@ export interface Task {
   createdAt: string;
   updatedAt: string;
   subTasks?: SubTask[];
+  stickyNotes?: TaskStickyNote[];
   category?: string;
   icon?: string;
 }
