@@ -81,3 +81,16 @@ export function buildInitialChallenges(userId: string, baseDate: Date = new Date
         ...phase3Logs.map((l, i) => ({ ...l, id: `log_ru_all_${21 + i + 1}`, dayNumber: 21 + i + 1 })),
     ].sort((a, b) => b.dayNumber - a.dayNumber);
 
+    const russianPhase1 = {
+        id: 'sprint_ru_phase_1',
+        phaseNumber: 1,
+        title: 'Phase 1: Cyrillic Alphabet & 50 New Words',
+        targetDays: 7,
+        startDate: daysAgo(24, baseDate).toISOString(),
+        targetEndDate: daysAgo(18, baseDate).toISOString(),
+        rule: 'Learn all 33 Cyrillic letters and retain 50 high-frequency words without transliteration.',
+        consequenceOfSkipping: 'Alphabet hesitation slows down every future reading and listening session.',
+        consequencesOfSkipping: [
+            'Alphabet hesitation slows down every future reading and listening session',
+            'First 50 core words fade before grammar practice begins',
+        ],
