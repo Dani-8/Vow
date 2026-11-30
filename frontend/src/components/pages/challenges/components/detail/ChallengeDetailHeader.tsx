@@ -16,3 +16,22 @@ import { Challenge } from '../../../../../types';
 import { getCategoryIconComponent } from '../../../../common/categoryIcons';
 import { StartFocusSessionModal } from '../../../../modals/StartFocusSessionModal';
 import { useFocusTimer } from '../../../../../context/FocusTimerContext';
+
+interface ChallengeDetailHeaderProps {
+    challenge: Challenge;
+    accentColor: string;
+    phaseTargetDays?: number;
+    onBack: () => void;
+    onEdit: () => void;
+    onDelete: () => void;
+    onTogglePause: () => void;
+    onCheckIn: () => void;
+    isUpcoming: boolean;
+    daysUntilStart: number;
+    currentDayNumber: number;
+    completedDaysCount: number;
+    streak: number;
+    remainingDays: number;
+    successRate: number;
+    startDateObj: Date;
+    targetEndDateObj: Date;
