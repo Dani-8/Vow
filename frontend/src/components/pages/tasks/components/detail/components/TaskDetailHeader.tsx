@@ -316,3 +316,13 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                             <circle
                                 cx="50"
                                 cy="50"
+                                r={radius}
+                                className="stroke-[#2563eb] transition-all duration-700 ease-out"
+                                strokeWidth="8"
+                                strokeDasharray={circumference}
+                                strokeDashoffset={strokeDashoffset}
+                                strokeLinecap="round"
+                                fill="transparent"
+                            />
+                        </svg>
+
