@@ -63,3 +63,12 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
     const isUpcoming = daysDiff < 0;
     const daysUntilStart = isUpcoming ? Math.abs(daysDiff) : 0;
     const currentDay = isUpcoming ? 0 : Math.min(challenge.targetDays, daysDiff + 1);
+
+    const targetEnd = new Date(
+        challenge.targetEndDate || start.getTime() + challenge.targetDays * 86400000
+    );
+
+    const completedDays = challenge.logs.filter((l) => l.status === 'completed').length;
+
+    let streak = 0;
+    if (!isUpcoming && currentDay >= 1) {
