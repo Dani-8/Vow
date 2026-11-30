@@ -184,3 +184,13 @@ export interface FeedPost {
   authorBadge?: string;
   authorAvatar?: string;
   category: FeedCategory;
+  title: string;
+  content: string;
+  likesCount: number;
+  savesCount: number;
+  createdAt: string;
+  isLiked?: boolean;
+  isSaved?: boolean;
+  tags: string[];
+}
+
