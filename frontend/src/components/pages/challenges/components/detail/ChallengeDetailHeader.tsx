@@ -127,3 +127,17 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                             >
                                 <button
                                     onClick={() => {
+                                        setIsMenuOpen(false);
+                                        setIsFocusModalOpen(true);
+                                    }}
+                                    className="w-full text-left px-3 py-2 text-xs font-bold text-[#1a1c35] hover:bg-white rounded-lg flex items-center space-x-2"
+                                >
+                                    <Timer className="w-3.5 h-3.5 text-emerald-600" />
+                                    <span>Start Focus Timer</span>
+                                </button>
+                                <div className="my-1 border-t border-slate-300/60" />
+                                <button
+                                    onClick={() => {
+                                        setIsMenuOpen(false);
+                                        onEdit();
+                                    }}
