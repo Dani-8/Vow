@@ -173,3 +173,15 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                                 <div className="my-1 border-t border-slate-300/60" />
                                 <button
                                     onClick={(e) => {
+                                        e.stopPropagation();
+                                        onDelete(challenge);
+                                    }}
+                                    className="w-full text-left px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-lg flex items-center space-x-2"
+                                >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                    <span>Delete</span>
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                </div>
