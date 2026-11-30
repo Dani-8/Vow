@@ -142,3 +142,16 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                                 >
                                     {task.isPrivate ? (
                                         <>
+                                            <Unlock className="w-4 h-4 text-purple-600" />
+                                            <span>Make Public</span>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Lock className="w-4 h-4 text-purple-600" />
+                                            <span>Move to Growth Vault</span>
+                                        </>
+                                    )}
+                                </button>
+
+                                {/* Edit Task */}
+                                <button
