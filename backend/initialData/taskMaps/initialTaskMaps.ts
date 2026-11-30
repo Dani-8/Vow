@@ -122,3 +122,14 @@ export function buildInitialTaskMaps(
                     isCritical: true,
                 },
                 {
+                    id: 'conn_ru_4',
+                    fromNodeId: 'node_ru_2',
+                    toNodeId: 'node_ru_4',
+                    relationship: 'Supports',
+                    isCritical: false,
+                },
+
+                // Cooking progression
+                {
+                    id: 'conn_cook_1',
+                    fromNodeId: 'node_cook_root',
