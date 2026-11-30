@@ -35,3 +35,19 @@ interface ChallengeDetailHeaderProps {
     successRate: number;
     startDateObj: Date;
     targetEndDateObj: Date;
+    isTodayCompleted: boolean;
+}
+
+export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
+    challenge,
+    accentColor,
+    phaseTargetDays,
+    onBack,
+    onEdit,
+    onDelete,
+    onTogglePause,
+    onCheckIn,
+    isUpcoming,
+    daysUntilStart,
+    currentDayNumber,
+    completedDaysCount,
