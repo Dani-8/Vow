@@ -37,3 +37,16 @@ export async function seedInitialWorkspaceForUser(userId: string): Promise<void>
 
                 // Ensure subtask.taskId matches actual created task ID
                 if (Array.isArray(createdTask.subTasks) && createdTask.subTasks.length > 0) {
+                    createdTask.subTasks = createdTask.subTasks.map((st: any) => ({
+                        ...st,
+                        taskId: actualId,
+                    }));
+                    await createdTask.save();
+                }
+
+                if (payload.title.toLowerCase().includes('russian')) {
+                    russianTaskId = actualId;
+                } else {
+                    cookingTaskId = actualId;
+                }
+            }
