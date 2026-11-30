@@ -187,3 +187,30 @@ export const CanvasHeader: React.FC<CanvasHeaderProps> = ({
                         <span>{criticalCount} Critical Path</span>
                     </span>
                 </div>
+
+                {/* Search & Legend */}
+                <div className="flex items-center space-x-2">
+                    <div className="hidden lg:flex items-center space-x-2 neu-inset px-3 py-1.5 rounded-xl text-[11px] font-bold text-[#717699]">
+                        <span className="text-[#1a1c35]">Legend:</span>
+                        <span className="w-4 h-0.5 bg-[#549acb]" title="Enables / Primary" />
+                        <span className="w-4 h-0.5 bg-emerald-500 border-t border-dashed border-emerald-500" title="Supports" />
+                        <span className="w-4 h-0.5 bg-amber-500 border-t border-dashed border-amber-500" title="Blocks" />
+                        <span className="w-4 h-0.5 bg-purple-500 border-t border-dashed border-purple-500" title="Leads To" />
+                        <span className="w-4 h-0.5 bg-rose-500 border-t border-dashed border-rose-500" title="Critical Path" />
+                    </div>
+
+                    <div className="relative">
+                        <Search className="w-3.5 h-3.5 text-[#717699] absolute left-3 top-2.5" />
+                        <input
+                            type="text"
+                            value={searchQuery}
+                            onChange={(e) => onSearchChange(e.target.value)}
+                            placeholder="Search in map..."
+                            className="pl-8 pr-3 py-1.5 rounded-xl neu-input text-xs font-medium w-40 sm:w-48"
+                        />
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
