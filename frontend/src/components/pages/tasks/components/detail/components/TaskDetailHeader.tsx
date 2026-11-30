@@ -18,3 +18,15 @@ import {
 import { Task } from '../../../../../../types';
 import { StartFocusSessionModal } from '../../../../../modals/StartFocusSessionModal';
 import { useFocusTimer } from '../../../../../../context/FocusTimerContext';
+
+interface TaskDetailHeaderProps {
+    task: Task;
+    onBack: () => void;
+    onToggleComplete: (task: Task) => void;
+    completedCount: number;
+    totalCount: number;
+    progressPercent: number;
+    onTogglePrivate?: (task: Task) => void;
+    onEditTask?: (task: Task) => void;
+    onDeleteTask?: (task: Task) => void;
+}
