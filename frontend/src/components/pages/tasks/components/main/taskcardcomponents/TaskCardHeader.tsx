@@ -25,4 +25,15 @@ export const TaskCardHeader: React.FC<TaskCardHeaderProps> = ({
                         : 'text-[#717699] hover:text-[#549acb] hover:scale-110'
                     }`}
                 title={isCompleted ? 'Mark as incomplete' : 'Mark complete today'}
-            ></button>
+            >
+                {isCompleted ? (
+                    <CheckCircle2 className="w-5 h-5 text-white" />
+                ) : (
+                    <Circle className="w-5 h-5 text-[#717699]" />
+                )}
+            </button>
+
+            <div className="flex-1 min-w-0 group/click">
+                <div className="flex items-center space-x-2 flex-wrap gap-1.5">
+                    <h3
+             </button>
