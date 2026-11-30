@@ -81,3 +81,18 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
                 },
                 {
                     id: 'sub_ru_5',
+                    taskId: 'pending_ru',
+                    title: 'Read Short Russian Dialogues Aloud',
+                    description: 'Record a 2-minute spoken summary of a short everyday dialogue.',
+                    dateLabel: formatShortDate(daysFromNow(3, baseDate)),
+                    dueDate: formatFullDate(daysFromNow(3, baseDate)),
+                    timeLeft: '3 days',
+                    status: 'pending',
+                    priority: 'Low',
+                    masterStreak: '0 Days',
+                },
+            ],
+            stickyNotes: [
+                {
+                    id: 'sn_ru_1',
+                    title: 'Cyrillic Vowel Cheat Sheet',
