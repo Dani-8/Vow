@@ -50,3 +50,17 @@ export async function seedInitialWorkspaceForUser(userId: string): Promise<void>
                     cookingTaskId = actualId;
                 }
             }
+        } else {
+            const ru = existingTasks.find((t) => t.title.toLowerCase().includes('russian'));
+            const ck = existingTasks.find((t) => t.title.toLowerCase().includes('cook'));
+            russianTaskId = ru?._id || existingTasks[0]._id;
+            cookingTaskId = ck?._id || existingTasks[Math.min(1, existingTasks.length - 1)]._id;
+        }
+
+        // 2. Seed Challenges
+        if (existingChallenges.length === 0) {
+            const challengePayloads = buildInitialChallenges(cleanUserId, now);
+            for (const chPayload of challengePayloads) {
+                await Challenge.create(chPayload);
+            }
+        }
