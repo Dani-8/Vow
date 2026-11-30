@@ -340,3 +340,10 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                         sourceSubtitle: `Day ${currentDayNumber} Sprint`,
                         minutes,
                         dayNumber: currentDayNumber,
+                        dateStr: new Date().toISOString().split('T')[0],
+                    });
+                }}
+            />
+        </div>
+    );
+};
