@@ -129,3 +129,16 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                                     <Timer className="w-4 h-4 text-emerald-600" />
                                     <span>Start Focus Timer</span>
                                 </button>
+
+                                <div className="my-1.5 border-t border-gray-300/40" />
+
+                                {/* Move to Growth Vault / Make Public */}
+                                <button
+                                    onClick={() => {
+                                        setIsMenuOpen(false);
+                                        onTogglePrivate?.(task);
+                                    }}
+                                    className="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-[#1a1c35] hover:bg-white/60 flex items-center space-x-2.5 transition-colors"
+                                >
+                                    {task.isPrivate ? (
+                                        <>
