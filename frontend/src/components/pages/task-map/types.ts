@@ -29,3 +29,17 @@ export interface TaskMapNode {
     customStatus?: 'todo' | 'in_progress' | 'completed';
     customProgress?: number;
 }
+
+export interface TaskMap {
+    id: string;
+    name: string;
+    description: string;
+    category?: string;
+    icon?: string;
+    color: MapAccentColor;
+    isPrimary?: boolean;
+    isSample?: boolean;
+    updatedAt: string;
+    nodes: TaskMapNode[];
+    connections: TaskMapConnection[];
+}
