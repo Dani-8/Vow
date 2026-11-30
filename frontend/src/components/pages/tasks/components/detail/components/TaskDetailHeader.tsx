@@ -287,3 +287,14 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                         {/* Status Pill */}
                         <div className="neu-button px-4 py-2 rounded-2xl flex items-center space-x-2 text-xs font-bold text-[#1a1c35]">
                             <PlayCircle className="w-4 h-4 text-blue-500" />
+                            <span>
+                                Status:{' '}
+                                {task.status === 'completed'
+                                    ? 'Completed'
+                                    : task.status === 'in_progress'
+                                        ? 'In Progress'
+                                        : 'To Do'}
+                            </span>
+                        </div>
+                    </div>
+                </div>
