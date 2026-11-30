@@ -245,3 +245,18 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                                     {isUpcoming ? `In ${daysUntilStart}d` : `of ${activeDays}`}
                                 </span>
                             </div>
+
+                            <div className="neu-inset px-3 py-2 rounded-xl">
+                                <span className="text-[9px] font-extrabold text-[#717699] uppercase block">Completed</span>
+                                <span className="text-lg font-black text-emerald-600">{completedDaysCount}</span>
+                                <span className="text-[9px] text-emerald-700 block font-semibold">Days</span>
+                            </div>
+
+                            <div className="neu-inset px-3 py-2 rounded-xl bg-amber-50/30">
+                                <span className="text-[9px] font-extrabold text-amber-700 uppercase flex items-center justify-center space-x-0.5">
+                                    <Flame className="w-2.5 h-2.5 text-amber-500 fill-amber-500" />
+                                    <span>Streak</span>
+                                </span>
+                                <span className="text-lg font-black text-amber-600">{streak}</span>
+                                <span className="text-[9px] text-amber-700 block font-semibold">Days</span>
+                            </div>
