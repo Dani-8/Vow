@@ -124,6 +124,14 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                                     {challenge.sprints.length} {challenge.sprints.length === 1 ? 'Phase' : 'Phases'}
                                 </span>
                             )}
+                            {challenge.isSample && (
+                                <span
+                                    title="Starter sample challenge — edit or delete anytime"
+                                    className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-100/80 text-amber-800 border border-amber-200/80 shrink-0"
+                                >
+                                    Sample • Can Delete
+                                </span>
+                            )}
                         </div>
                     </div>
 
