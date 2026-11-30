@@ -349,3 +349,13 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                 onStart={(minutes) => {
                     requestStartSession({
                         sourceType: 'task',
+                        sourceId: task._id,
+                        sourceTitle: task.title,
+                        sourceSubtitle: task.priority ? `${task.priority} Priority Task` : undefined,
+                        minutes,
+                    });
+                }}
+            />
+        </div>
+    );
+};
