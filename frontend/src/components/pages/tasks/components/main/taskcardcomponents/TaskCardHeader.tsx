@@ -36,4 +36,18 @@ export const TaskCardHeader: React.FC<TaskCardHeaderProps> = ({
             <div className="flex-1 min-w-0 group/click">
                 <div className="flex items-center space-x-2 flex-wrap gap-1.5">
                     <h3
-             </button>
+                        className={`text-base font-bold text-[#1a1c35] group-hover/click:text-[#549acb] transition-colors break-words ${isCompleted ? 'line-through text-[#717699] font-normal' : ''
+                            }`}
+                    >
+                        {task.title}
+                    </h3>
+
+                    {task.isSample && (
+                        <span
+                            title="Starter sample item — edit or delete anytime"
+                            className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-100/80 text-amber-800 border border-amber-200/80 tracking-wide shrink-0"
+                        >
+                            Sample • Can Delete
+                        </span>
+                    )}
+</button>
