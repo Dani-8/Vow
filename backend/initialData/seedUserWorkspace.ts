@@ -11,3 +11,16 @@ export { buildInitialFeedPosts } from './feed/initialFeedPosts.js';
  * Uses relative dates anchored to the user's signup timestamp.
  * Never re-seeds deleted items on future logins or fetches.
  */
+export async function seedInitialWorkspaceForUser(userId: string): Promise<void> {
+    if (!userId) return;
+
+    try {
+        const cleanUserId = String(userId);
+        const now = new Date();
+
+        // Guard against duplicate seeding if the user already has items
+        const [existingTasks, existingChallenges, existingMaps] = await Promise.all([
+            Task.find({ userId: cleanUserId }),
+            Challenge.find({ userId: cleanUserId }),
+            TaskMap.find({ userId: cleanUserId }),
+        ]);
