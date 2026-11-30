@@ -109,3 +109,17 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
                     color: 'blue',
                     isPinned: false,
                     createdAt: threeDaysAgo.toISOString(),
+                    updatedAt: yesterday.toISOString(),
+                },
+                {
+                    id: 'sn_ru_3',
+                    title: 'Case Trigger Reminder',
+                    content: 'в / на + location = Prepositional (-е)\nв / на + direction = Accusative (-у / -ю)',
+                    color: 'purple',
+                    isPinned: false,
+                    createdAt: yesterday.toISOString(),
+                    updatedAt: yesterday.toISOString(),
+                },
+            ],
+        },
+        {
