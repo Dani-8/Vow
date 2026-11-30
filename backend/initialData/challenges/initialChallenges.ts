@@ -42,3 +42,22 @@ export function buildInitialChallenges(userId: string, baseDate: Date = new Date
         'Phase 2 checkpoint passed: 50 verbs and core noun cases locked in.',
     ];
 
+    const phase2Logs = phase2Notes.map((note, idx) => {
+        const d = daysAgo(17 - idx, baseDate);
+        const isRest = idx === 6;
+        return {
+            id: `log_ru_p2_${idx + 1}`,
+            dayNumber: idx + 1,
+            date: toDateISO(d),
+            status: (isRest ? 'rest' : 'completed') as 'completed' | 'rest',
+            note,
+            timeSpent: isRest ? '15m' : `${30 + (idx % 4) * 5}m`,
+            createdAt: d.toISOString(),
+        };
+    });
+
+    const phase3Notes = [
+        'Shadowed 15 minutes of slow Russian podcast dialogue during evening prep.',
+        'Practiced café ordering and grocery phrases aloud with native audio pacing.',
+        'Summarized what I cooked yesterday in 5 spoken Russian sentences.',
+    ];
