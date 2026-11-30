@@ -117,3 +117,13 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                             className="neu-button p-2.5 rounded-2xl text-[#717699] hover:text-[#1a1c35] transition-all"
                             title="More options"
                         >
+                            <MoreVertical className="w-4 h-4" />
+                        </button>
+
+                        {isMenuOpen && (
+                            <div
+                                onClick={(e) => e.stopPropagation()}
+                                className="absolute right-0 mt-2 w-48 rounded-2xl bg-[#E0E5EC] border border-white/60 shadow-xl p-2 z-30 animate-in fade-in zoom-in-95 duration-150"
+                            >
+                                <button
+                                    onClick={() => {
