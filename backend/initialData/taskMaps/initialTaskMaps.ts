@@ -169,3 +169,12 @@ export function buildInitialTaskMaps(
                 },
                 {
                     id: 'conn_pair_2',
+                    fromNodeId: 'node_ru_2',
+                    toNodeId: 'node_cook_1',
+                    relationship: 'Related To',
+                    isCritical: false,
+                },
+            ],
+        },
+    ];
+}
