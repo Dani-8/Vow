@@ -57,3 +57,16 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
                 },
                 {
                     id: 'sub_ru_3',
+                    taskId: 'pending_ru',
+                    title: 'Core Noun Cases & Verb Conjugations',
+                    description: 'Write 5 original sentences daily using Nominative, Accusative, and Prepositional cases.',
+                    dateLabel: 'Today',
+                    dueDate: formatFullDate(baseDate),
+                    timeLeft: 'Today',
+                    status: 'in_progress',
+                    priority: 'High',
+                    masterStreak: '5 Days',
+                },
+                {
+                    id: 'sub_ru_4',
+                    taskId: 'pending_ru',
