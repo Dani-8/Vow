@@ -196,3 +196,17 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                                 <span
                                     className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider neu-inset"
                                     style={{ color: accentColor, backgroundColor: `${accentColor}18` }}
+                                >
+                                    {challenge.category || 'General'}
+                                </span>
+                                {challenge.status === 'paused' && (
+                                    <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-100 text-amber-700 border border-amber-300">
+                                        Sprint Paused
+                                    </span>
+                                )}
+                                {challenge.isSample && (
+                                    <span className="px-3 py-1 rounded-lg text-[10px] font-bold tracking-wide bg-amber-100/80 text-amber-800 border border-amber-200/80">
+                                        Sample • Can Delete
+                                    </span>
+                                )}
+                            </div>
