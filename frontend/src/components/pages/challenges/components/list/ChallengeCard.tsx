@@ -250,3 +250,10 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                     </div>
                 </div>
 
+                <div className="w-8 h-8 rounded-xl neu-button flex items-center justify-center text-slate-500 group-hover:scale-110 transition-transform">
+                    <ChevronRight className="w-4 h-4" />
+                </div>
+            </div>
+        </div>
+    );
+};
