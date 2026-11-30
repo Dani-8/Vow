@@ -211,3 +211,13 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
                     id: 'sn_cook_1',
                     title: 'Pizza Dough Hydration & Heat Note',
                     content: '65% hydration dough felt easiest to stretch cleanly. Preheat baking steel/stone for at least 45 minutes before launching.',
+                    color: 'green',
+                    isPinned: true,
+                    createdAt: twoDaysAgo.toISOString(),
+                    updatedAt: twoDaysAgo.toISOString(),
+                },
+                {
+                    id: 'sn_cook_2',
+                    title: 'Spice & Aromatics Prep List',
+                    content: 'Stock up on whole cardamom, San Marzano tomatoes, Arborio rice, fresh basil, and mirin before weekend cooking.',
+                    color: 'rose',
