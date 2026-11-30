@@ -15,3 +15,14 @@ export function buildInitialTaskMaps(
     return [
         {
             id: 'map-ru7k2',
+            userId,
+            name: 'Russian & Culinary Growth Map',
+            description:
+                'Combined sample map linking Learning Russian Language and Learning to Cook Something Different — showing sequential milestones and how subtasks pair together.',
+            category: 'Starter Map',
+            icon: 'map',
+            color: 'purple',
+            isPrimary: true,
+            isSample: true,
+            updatedAt: formatShortDate(baseDate),
+            nodes: [
