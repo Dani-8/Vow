@@ -96,3 +96,16 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
                 {
                     id: 'sn_ru_1',
                     title: 'Cyrillic Vowel Cheat Sheet',
+                    content: 'Hard vowels: А, О, У, Э, Ы\nSoft vowels: Я, Ё, Ю, Е, И\nAlways practice reading syllables aloud instead of transliterating.',
+                    color: 'yellow',
+                    isPinned: true,
+                    createdAt: fiveDaysAgo.toISOString(),
+                    updatedAt: twoDaysAgo.toISOString(),
+                },
+                {
+                    id: 'sn_ru_2',
+                    title: 'Daily 20-Min Study Formula',
+                    content: '1) 10 min active flashcard recall\n2) 10 min audio shadowing while walking or cooking\nKeep it small so you never skip a day.',
+                    color: 'blue',
+                    isPinned: false,
+                    createdAt: threeDaysAgo.toISOString(),
