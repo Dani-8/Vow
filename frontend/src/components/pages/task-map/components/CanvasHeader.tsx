@@ -85,4 +85,18 @@ export const CanvasHeader: React.FC<CanvasHeaderProps> = ({
                                 <h1 className="text-lg sm:text-xl font-black text-[#1a1c35] truncate">
                                     {currentMap.name}
                                 </h1>
+                                {currentMap.category && (
+                                    <span className="hidden sm:inline-flex text-[9px] px-2.5 py-0.5 rounded-full font-extrabold uppercase neu-badge text-[#717699] tracking-wider">
+                                        {currentMap.category}
+                                    </span>
+                                )}
+                                <span className="hidden sm:inline-flex text-[10px] px-2.5 py-0.5 rounded-full font-extrabold uppercase neu-badge text-[#549acb]">
+                                    {currentMap.color}
+                                </span>
+                                {currentMap.isSample && (
+                                    <span className="text-[10px] px-2.5 py-0.5 rounded-lg font-bold bg-amber-100/80 text-amber-800 border border-amber-200/80 shrink-0">
+                                        Sample • Can Delete
+                                    </span>
+                                )}
+                            </div>
          
