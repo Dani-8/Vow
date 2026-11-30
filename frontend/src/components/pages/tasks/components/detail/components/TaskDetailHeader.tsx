@@ -263,3 +263,16 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                     <p className="text-sm text-[#54597d] leading-relaxed max-w-2xl font-medium pt-1">
                         {task.description || 'No description provided yet.'}
                     </p>
+
+                    {/* Info Pills Row */}
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                        {/* Due Date Pill */}
+                        <div className="neu-button px-4 py-2 rounded-2xl flex items-center space-x-2 text-xs font-bold text-[#1a1c35]">
+                            <Calendar className="w-4 h-4 text-[#549acb]" />
+                            <span>
+                                {task.endTime
+                                    ? `Due: ${new Date(task.endTime).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`
+                                    : 'No Due Date'}
+                            </span>
+                        </div>
+
