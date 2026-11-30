@@ -133,3 +133,14 @@ export function buildInitialTaskMaps(
                 {
                     id: 'conn_cook_1',
                     fromNodeId: 'node_cook_root',
+                    toNodeId: 'node_cook_1',
+                    relationship: 'Enables',
+                    isCritical: true,
+                },
+                {
+                    id: 'conn_cook_2',
+                    fromNodeId: 'node_cook_1',
+                    toNodeId: 'node_cook_2',
+                    relationship: 'Leads To',
+                    isCritical: false,
+                },
