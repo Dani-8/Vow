@@ -325,3 +325,18 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                     </div>
                 </div>
             </div>
+
+            {/* Focus Session Modal */}
+            <StartFocusSessionModal
+                isOpen={isFocusModalOpen}
+                onClose={() => setIsFocusModalOpen(false)}
+                title={challenge.title}
+                subtitle={`Day ${currentDayNumber} Challenge Sprint`}
+                onStart={(minutes) => {
+                    requestStartSession({
+                        sourceType: 'challenge',
+                        sourceId: challenge._id || challenge.id || '',
+                        sourceTitle: challenge.title,
+                        sourceSubtitle: `Day ${currentDayNumber} Sprint`,
+                        minutes,
+                        dayNumber: currentDayNumber,
