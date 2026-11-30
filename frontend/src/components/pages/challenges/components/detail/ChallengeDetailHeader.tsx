@@ -204,6 +204,11 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                                         Sprint Paused
                                     </span>
                                 )}
+                                {challenge.isSample && (
+                                    <span className="px-3 py-1 rounded-lg text-[10px] font-bold tracking-wide bg-amber-100/80 text-amber-800 border border-amber-200/80">
+                                        Sample • Can Delete
+                                    </span>
+                                )}
                             </div>
 
                             <h1 className="text-2xl sm:text-3xl font-black text-[#1a1c35] tracking-tight leading-tight">
