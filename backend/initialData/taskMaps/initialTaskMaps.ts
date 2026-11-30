@@ -47,3 +47,17 @@ export function buildInitialTaskMaps(
                     x: 640,
                     y: 40,
                 },
+                {
+                    id: 'node_ru_3',
+                    taskId: russianTaskId,
+                    subTaskId: 'sub_ru_3',
+                    x: 940,
+                    y: 40,
+                },
+                {
+                    id: 'node_ru_4',
+                    taskId: russianTaskId,
+                    subTaskId: 'sub_ru_4',
+                    x: 640,
+                    y: 210,
+                },
