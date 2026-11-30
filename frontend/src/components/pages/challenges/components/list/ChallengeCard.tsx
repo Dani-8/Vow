@@ -53,3 +53,13 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
     const challengeId = challenge.id || challenge._id || '';
 
     // Calculate dates & streak
+    const start = new Date(challenge.startDate || new Date());
+    const startMidnight = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    const nowMidnight = new Date();
+    nowMidnight.setHours(0, 0, 0, 0);
+
+    const diffMs = nowMidnight.getTime() - startMidnight.getTime();
+    const daysDiff = Math.floor(diffMs / 86400000);
+    const isUpcoming = daysDiff < 0;
+    const daysUntilStart = isUpcoming ? Math.abs(daysDiff) : 0;
+    const currentDay = isUpcoming ? 0 : Math.min(challenge.targetDays, daysDiff + 1);
