@@ -1,0 +1,5 @@
+export function daysAgo(days: number, baseDate: Date = new Date()): Date {
+    const d = new Date(baseDate);
+    d.setDate(d.getDate() - days);
+    return d;
+}
