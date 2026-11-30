@@ -183,3 +183,16 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
             <div className="neu-card p-6 sm:p-8 bg-[#E0E5EC]">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                     {/* Left Side: Challenge Info & Category */}
+                    <div className="flex items-start space-x-4">
+                        <div
+                            className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl neu-button flex items-center justify-center shrink-0 shadow-md"
+                            style={{ color: accentColor }}
+                        >
+                            <CategoryIcon className="w-7 h-7 sm:w-8 sm:h-8" />
+                        </div>
+
+                        <div className="space-y-1.5 min-w-0">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span
+                                    className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider neu-inset"
+                                    style={{ color: accentColor, backgroundColor: `${accentColor}18` }}
