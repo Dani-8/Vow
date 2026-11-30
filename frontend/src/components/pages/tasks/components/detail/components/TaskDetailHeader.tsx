@@ -203,3 +203,13 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                         >
                             {task.status === 'completed' ? (
                                 <CheckCircle2 className="w-8 h-8 text-emerald-500 fill-emerald-100" />
+                            ) : (
+                                <div className="w-8 h-8 rounded-full border-2 border-[#549acb] hover:bg-blue-50/50 flex items-center justify-center transition-all">
+                                    <Circle className="w-6 h-6 text-transparent" />
+                                </div>
+                            )}
+                        </button>
+
+                        {/* Title & Tags */}
+                        <div className="space-y-3">
+                            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1a1c35] tracking-tight leading-tight">
