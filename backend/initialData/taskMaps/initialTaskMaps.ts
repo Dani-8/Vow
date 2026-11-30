@@ -90,3 +90,11 @@ export function buildInitialTaskMaps(
                     x: 940,
                     y: 360,
                 },
+                {
+                    id: 'node_cook_5',
+                    taskId: cookingTaskId,
+                    subTaskId: 'sub_cook_5',
+                    x: 940,
+                    y: 520,
+                },
+            ],
