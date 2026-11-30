@@ -94,3 +94,11 @@ export function buildInitialChallenges(userId: string, baseDate: Date = new Date
             'Alphabet hesitation slows down every future reading and listening session',
             'First 50 core words fade before grammar practice begins',
         ],
+        status: 'completed' as const,
+        logs: [...phase1Logs].reverse(),
+        retrospective: {
+            completedAt: daysAgo(18, baseDate).toISOString(),
+            summary: 'Mastered reading Cyrillic smoothly and retained all 50 starter words.',
+            score: 5,
+            keyLearnings: 'Reading real words aloud on Day 2 accelerated letter recognition far faster than charts.',
+        },
