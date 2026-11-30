@@ -114,3 +114,13 @@ export function buildInitialChallenges(userId: string, baseDate: Date = new Date
         startDate: daysAgo(17, baseDate).toISOString(),
         targetEndDate: daysAgo(4, baseDate).toISOString(),
         rule: 'Practice 50 core verbs and apply Nominative, Accusative, and Prepositional cases in daily sentences.',
+        consequenceOfSkipping: 'Words remain isolated flashcards instead of forming real spoken sentences.',
+        consequencesOfSkipping: [
+            'Words remain isolated flashcards instead of forming real spoken sentences',
+            'Case endings become guesswork under speaking pressure',
+        ],
+        status: 'completed' as const,
+        logs: [...phase2Logs].reverse(),
+        retrospective: {
+            completedAt: daysAgo(4, baseDate).toISOString(),
+            summary: 'Locked in 50 core verbs and comfortable sentence framing with three key cases.',
