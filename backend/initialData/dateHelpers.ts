@@ -20,3 +20,11 @@ export function formatShortDate(date: Date): string {
         day: 'numeric',
     });
 }
+
+export function formatFullDate(date: Date): string {
+    return date.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+    });
+}
