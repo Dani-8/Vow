@@ -210,3 +210,12 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                                     </span>
                                 )}
                             </div>
+
+                            <h1 className="text-2xl sm:text-3xl font-black text-[#1a1c35] tracking-tight leading-tight">
+                                {challenge.title}
+                            </h1>
+
+                            <p className="text-xs font-semibold text-[#717699] max-w-xl">
+                                {challenge.description || 'Ship code. Learn AI. Build in public.'}
+                            </p>
+                            <div className="flex items-center space-x-2 pt-1 text-[11px] font-bold text-[#515777]">
