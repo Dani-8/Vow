@@ -144,3 +144,17 @@ export function buildInitialTaskMaps(
                     relationship: 'Leads To',
                     isCritical: false,
                 },
+                {
+                    id: 'conn_cook_3',
+                    fromNodeId: 'node_cook_2',
+                    toNodeId: 'node_cook_3',
+                    relationship: 'Leads To',
+                    isCritical: false,
+                },
+                {
+                    id: 'conn_cook_4',
+                    fromNodeId: 'node_cook_3',
+                    toNodeId: 'node_cook_5',
+                    relationship: 'Supports',
+                    isCritical: false,
+                },
