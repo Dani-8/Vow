@@ -13,3 +13,10 @@ export function daysFromNow(days: number, baseDate: Date = new Date()): Date {
 export function toDateISO(date: Date): string {
     return date.toISOString().split('T')[0];
 }
+
+export function formatShortDate(date: Date): string {
+    return date.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+    });
+}
