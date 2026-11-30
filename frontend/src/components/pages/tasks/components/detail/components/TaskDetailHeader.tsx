@@ -213,3 +213,14 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                         {/* Title & Tags */}
                         <div className="space-y-3">
                             <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1a1c35] tracking-tight leading-tight">
+                                {task.title || 'Draft Q3 Personal Growth Blueprint'}
+                            </h1>
+
+                            {/* Tags & Priority Row */}
+                            <div className="flex flex-wrap items-center gap-2">
+                                {task.tags && task.tags.length > 0 ? (
+                                    task.tags.map((tag, idx) => (
+                                        <span
+                                            key={idx}
+                                            className="px-3 py-1 rounded-xl text-[11px] font-bold uppercase tracking-wider text-[#549acb] bg-[#eef4f9] border border-blue-100/60 shadow-sm flex items-center space-x-1"
+                                        >
