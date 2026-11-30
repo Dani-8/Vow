@@ -61,3 +61,18 @@ export function buildInitialTaskMaps(
                     x: 640,
                     y: 210,
                 },
+
+                // Bottom Lane: Learning to Cook Something Different
+                {
+                    id: 'node_cook_root',
+                    taskId: cookingTaskId,
+                    x: 40,
+                    y: 380,
+                },
+                {
+                    id: 'node_cook_1',
+                    taskId: cookingTaskId,
+                    subTaskId: 'sub_cook_1',
+                    x: 340,
+                    y: 360,
+                },
