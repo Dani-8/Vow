@@ -64,4 +64,17 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
 
     const { requestStartSession, activeSession } = useFocusTimer();
 
-    const isThisChallen
+    const isThisChallengeActive =
+        activeSession?.sourceType === 'challenge' &&
+        activeSession.sourceId === (challenge._id || challenge.id);
+
+    useEffect(() => {
+        let timer: NodeJS.Timeout;
+        if (showShareToast) {
+            timer = setTimeout(() => setShowShareToast(false), 3000);
+        }
+        return () => clearTimeout(timer);
+    }, [showShareToast]);
+
+    const activeDays = phaseTargetDays || challenge.targetDays;
+    const CategoryIcon = getCategoryIconComponent(challenge.category || 'Focus');
