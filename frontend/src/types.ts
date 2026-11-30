@@ -23,3 +23,21 @@ export interface ChallengeSprint {
   phaseNumber: number;
   title: string;
   targetDays: number;
+  startDate: string;
+  targetEndDate?: string;
+  rule?: string;
+  consequenceOfSkipping?: string;
+  consequencesOfSkipping?: string[];
+  status: 'active' | 'completed' | 'paused';
+  logs: ChallengeLog[];
+  retrospective?: SprintRetrospective;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface Challenge {
+  _id: string;
+  id?: string;
+  userId: string;
+  title: string;
+  description: string;
