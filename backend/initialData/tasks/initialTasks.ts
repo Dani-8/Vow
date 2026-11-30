@@ -184,3 +184,17 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
                 {
                     id: 'sub_cook_4',
                     taskId: 'pending_cook',
+                    title: 'Crispy Herb-Crusted Salmon with Lemon Risotto',
+                    description: 'Pan-sear salmon skin-side down for crispiness alongside creamy arborio risotto finished with lemon zest.',
+                    dateLabel: formatShortDate(daysFromNow(5, baseDate)),
+                    dueDate: formatFullDate(daysFromNow(5, baseDate)),
+                    timeLeft: '5 days',
+                    status: 'pending',
+                    priority: 'Low',
+                    masterStreak: '0 Days',
+                },
+                {
+                    id: 'sub_cook_5',
+                    taskId: 'pending_cook',
+                    title: 'Traditional Beef Ramen with Marinated Soft-Boiled Egg',
+                    description: 'Build a rich aromatic broth with ginger, garlic, tare, seared beef slices, and 6-minute soy-marinated eggs.',
