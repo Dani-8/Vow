@@ -199,3 +199,17 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                         ))}
                     </div>
                 )}
+
+                {/* Title & Description */}
+                <div className="space-y-1 group-hover:text-indigo-900">
+                    <h3 className="text-base sm:text-lg font-black text-[#1a1c35] tracking-tight leading-snug">
+                        {challenge.title}
+                    </h3>
+                    <p className="text-xs font-medium text-[#717699] line-clamp-2">
+                        {challenge.description || 'Ship code. Learn AI. Build in public.'}
+                    </p>
+                </div>
+
+                {/* Date Span */}
+                <div className="flex items-center space-x-1.5 text-[11px] font-bold text-[#717699] mt-3">
+                    <Calendar className="w-3.5 h-3.5" style={{ color: cardAccent }} />
