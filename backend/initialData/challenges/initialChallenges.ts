@@ -124,3 +124,18 @@ export function buildInitialChallenges(userId: string, baseDate: Date = new Date
         retrospective: {
             completedAt: daysAgo(4, baseDate).toISOString(),
             summary: 'Locked in 50 core verbs and comfortable sentence framing with three key cases.',
+            score: 5,
+            keyLearnings: 'Writing 5 original daily sentences made verb conjugations feel natural.',
+        },
+        createdAt: daysAgo(17, baseDate).toISOString(),
+        updatedAt: daysAgo(4, baseDate).toISOString(),
+    };
+
+    const russianPhase3 = {
+        id: 'sprint_ru_phase_3',
+        phaseNumber: 3,
+        title: 'Phase 3: Daily Listening & Short Conversations',
+        targetDays: 14,
+        startDate: daysAgo(3, baseDate).toISOString(),
+        targetEndDate: daysFromNow(10, baseDate).toISOString(),
+        rule: 'Shadow 20 minutes of native Russian audio daily and speak short summaries aloud.',
