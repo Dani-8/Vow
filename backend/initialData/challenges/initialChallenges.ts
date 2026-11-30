@@ -27,3 +27,18 @@ export function buildInitialChallenges(userId: string, baseDate: Date = new Date
 
     const phase2Notes = [
         'Started first 10 essential verbs (быть, делать, знать, говорить, хотеть).',
+        'Practiced present tense endings for Group 1 verbs (-ать/-ять).',
+        'Added 10 movement and daily routine verbs plus simple sentences.',
+        'Studied Nominative vs. Accusative direct objects with real examples.',
+        'Wrote 6 original sentences pairing new verbs with kitchen and food nouns.',
+        'Practiced Group 2 verb conjugations (-ить) and listened to slow drills.',
+        'Active recovery review: skimmed flashcards and listened to Russian radio.',
+        'Reached 30 verbs and introduced Prepositional case (в / на + -е endings).',
+        'Drilled past tense verb endings (-л, -ла, -ло, -ли) with short stories.',
+        'Built 10 conversational question-and-answer pairs from memory.',
+        'Reached 45 core verbs and tested case switching between Accusative and Prepositional.',
+        'Spoke 5 minutes aloud describing my daily tasks using learned verbs.',
+        'Finalized 50 verbs list and fixed common preposition mistakes.',
+        'Phase 2 checkpoint passed: 50 verbs and core noun cases locked in.',
+    ];
+
