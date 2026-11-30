@@ -249,3 +249,17 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                                     <Flame className="w-3 h-3" />
                                     <span>{task.priority || 'High'}</span>
                                 </span>
+
+                                {task.isSample && (
+                                    <span className="px-3 py-1 rounded-xl text-[11px] font-bold tracking-wide bg-amber-100/80 text-amber-800 border border-amber-200/80">
+                                        Sample • Can Delete
+                                    </span>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Description */}
+                    <p className="text-sm text-[#54597d] leading-relaxed max-w-2xl font-medium pt-1">
+                        {task.description || 'No description provided yet.'}
+                    </p>
