@@ -111,3 +111,14 @@ export function buildInitialTaskMaps(
                     id: 'conn_ru_2',
                     fromNodeId: 'node_ru_1',
                     toNodeId: 'node_ru_2',
+                    relationship: 'Leads To',
+                    isCritical: true,
+                },
+                {
+                    id: 'conn_ru_3',
+                    fromNodeId: 'node_ru_2',
+                    toNodeId: 'node_ru_3',
+                    relationship: 'Enables',
+                    isCritical: true,
+                },
+                {
