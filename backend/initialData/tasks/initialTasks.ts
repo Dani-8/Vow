@@ -70,3 +70,14 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
                 {
                     id: 'sub_ru_4',
                     taskId: 'pending_ru',
+                    title: '20-Min Russian Audio Shadowing',
+                    description: 'Listen to slow native Russian audio and repeat phrases aloud to match cadence.',
+                    dateLabel: 'Today',
+                    dueDate: formatFullDate(daysFromNow(1, baseDate)),
+                    timeLeft: '1 day',
+                    status: 'in_progress',
+                    priority: 'Medium',
+                    masterStreak: '3 Days',
+                },
+                {
+                    id: 'sub_ru_5',
