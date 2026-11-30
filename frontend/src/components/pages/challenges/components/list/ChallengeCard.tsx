@@ -86,3 +86,13 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
             }
         }
     }
+
+    return (
+        <div
+            onClick={() => onSelect(challenge)}
+            className="neu-card p-6 bg-[#E0E5EC] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 relative group flex flex-col justify-between cursor-pointer select-none"
+        >
+            <div>
+                {/* Top Row: Category Badge & Menu */}
+                <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-3">
