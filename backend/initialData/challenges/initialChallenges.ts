@@ -102,3 +102,15 @@ export function buildInitialChallenges(userId: string, baseDate: Date = new Date
             score: 5,
             keyLearnings: 'Reading real words aloud on Day 2 accelerated letter recognition far faster than charts.',
         },
+        createdAt: daysAgo(24, baseDate).toISOString(),
+        updatedAt: daysAgo(18, baseDate).toISOString(),
+    };
+
+    const russianPhase2 = {
+        id: 'sprint_ru_phase_2',
+        phaseNumber: 2,
+        title: 'Phase 2: 50 Essential Verbs & Noun Cases',
+        targetDays: 14,
+        startDate: daysAgo(17, baseDate).toISOString(),
+        targetEndDate: daysAgo(4, baseDate).toISOString(),
+        rule: 'Practice 50 core verbs and apply Nominative, Accusative, and Prepositional cases in daily sentences.',
