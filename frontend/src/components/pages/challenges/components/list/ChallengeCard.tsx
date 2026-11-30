@@ -239,3 +239,14 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                     </div>
                     <div className="text-xs font-bold text-slate-800">
                         <span>{challenge.targetDays} Days Challenge</span>
+                        <span
+                            className="text-[10px] font-extrabold block"
+                            style={{ color: cardAccent }}
+                        >
+                            {isUpcoming
+                                ? `Starts in ${daysUntilStart} ${daysUntilStart === 1 ? 'day' : 'days'}`
+                                : `Day ${currentDay} Today (${completedDays} logged)`}
+                        </span>
+                    </div>
+                </div>
+
