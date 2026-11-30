@@ -170,3 +170,17 @@ export interface MasterStreakStats {
 }
 
 export interface AIChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  text: string;
+  timestamp: string;
+}
+
+export type FeedCategory = 'formula' | 'win' | 'insight' | 'discipline' | 'story';
+
+export interface FeedPost {
+  id: string;
+  authorName: string;
+  authorBadge?: string;
+  authorAvatar?: string;
+  category: FeedCategory;
