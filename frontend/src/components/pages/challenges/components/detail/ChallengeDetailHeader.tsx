@@ -141,3 +141,13 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                                         setIsMenuOpen(false);
                                         onEdit();
                                     }}
+                                    className="w-full text-left px-3 py-2 text-xs font-bold text-slate-700 hover:bg-white rounded-lg flex items-center space-x-2"
+                                >
+                                    <Edit3 className="w-3.5 h-3.5" />
+                                    <span>Edit Challenge</span>
+                                </button>
+                                <button
+                                    onClick={() => {
+                                        setIsMenuOpen(false);
+                                        onTogglePause();
+                                    }}
