@@ -232,3 +232,16 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                             </div>
                         </div>
                     </div>
+
+                    {/* Stats Metric Strip + Action Button */}
+                    <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center lg:items-end xl:items-center gap-4">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2.5 text-center">
+                            <div className="neu-inset px-3 py-2 rounded-xl">
+                                <span className="text-[9px] font-extrabold text-[#717699] uppercase block">Day</span>
+                                <span className="text-lg font-black text-[#1a1c35]">
+                                    {isUpcoming ? '—' : `#${currentDayNumber}`}
+                                </span>
+                                <span className="text-[9px] text-[#717699] block font-semibold">
+                                    {isUpcoming ? `In ${daysUntilStart}d` : `of ${activeDays}`}
+                                </span>
+                            </div>
