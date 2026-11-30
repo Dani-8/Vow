@@ -22,3 +22,15 @@ interface ChallengeCardProps {
     onToggleMenu: (id: string) => void;
 }
 
+const getAccentColor = (challenge?: Partial<Challenge>): string => {
+    if (!challenge?.color) return '#549acb';
+    if (challenge.color.startsWith('#')) return challenge.color;
+    const map: Record<string, string> = {
+        purple: '#8b5cf6',
+        blue: '#549acb',
+        indigo: '#6366f1',
+        emerald: '#10b981',
+        amber: '#f59e0b',
+        rose: '#f43f5e',
+        cyan: '#06b6d4',
+        pink: '#ec4899',
