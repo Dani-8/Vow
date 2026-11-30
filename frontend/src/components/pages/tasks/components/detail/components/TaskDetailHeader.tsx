@@ -189,3 +189,17 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                     </div>
                 </div>
             </div>
+
+            {/* Main Title & Progress Ring Layout */}
+            <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+                {/* Left Side: Completion Circle + Title + Badges */}
+                <div className="space-y-4 flex-1">
+                    <div className="flex items-start space-x-4">
+                        {/* Completion Toggle Circle */}
+                        <button
+                            onClick={() => onToggleComplete(task)}
+                            className="mt-1 flex-shrink-0 focus:outline-none transition-transform active:scale-95"
+                            title={task.status === 'completed' ? 'Mark as incomplete' : 'Mark as completed'}
+                        >
+                            {task.status === 'completed' ? (
+                                <CheckCircle2 className="w-8 h-8 text-emerald-500 fill-emerald-100" />
