@@ -30,3 +30,18 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
             bestStreak: 7,
             lastCompletedDate: yesterday,
             completionHistory: [fiveDaysAgo, fourDaysAgo, threeDaysAgo, twoDaysAgo, yesterday],
+            subTasks: [
+                {
+                    id: 'sub_ru_1',
+                    taskId: 'pending_ru',
+                    title: 'Cyrillic Alphabet & Sound Drills',
+                    description: 'Read and pronounce all 33 Cyrillic letters without relying on Latin transliteration.',
+                    dateLabel: 'Completed',
+                    dueDate: formatFullDate(fourDaysAgo),
+                    timeLeft: 'Completed',
+                    status: 'completed',
+                    priority: 'High',
+                    masterStreak: '5 Days',
+                },
+                {
+                    id: 'sub_ru_2',
