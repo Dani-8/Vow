@@ -339,3 +339,13 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                     </div>
                 </div>
             </div>
+
+            {/* Focus Session Config Modal */}
+            <StartFocusSessionModal
+                isOpen={isFocusModalOpen}
+                onClose={() => setIsFocusModalOpen(false)}
+                title={task.title}
+                subtitle={task.priority ? `Priority: ${task.priority}` : undefined}
+                onStart={(minutes) => {
+                    requestStartSession({
+                        sourceType: 'task',
