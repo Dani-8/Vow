@@ -38,6 +38,7 @@ export interface TaskMap {
     icon?: string;
     color: MapAccentColor;
     isPrimary?: boolean;
+    isSample?: boolean;
     updatedAt: string;
     nodes: TaskMapNode[];
     connections: TaskMapConnection[];
