@@ -171,3 +171,16 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
                 },
                 {
                     id: 'sub_cook_3',
+                    taskId: 'pending_cook',
+                    title: 'Slow-Simmered Butter Chicken with Garlic Naan',
+                    description: 'Marinate spiced chicken thighs in yogurt and sear before simmering in creamy tomato-butter gravy.',
+                    dateLabel: formatShortDate(daysFromNow(2, baseDate)),
+                    dueDate: formatFullDate(daysFromNow(2, baseDate)),
+                    timeLeft: '2 days',
+                    status: 'pending',
+                    priority: 'Medium',
+                    masterStreak: '0 Days',
+                },
+                {
+                    id: 'sub_cook_4',
+                    taskId: 'pending_cook',
