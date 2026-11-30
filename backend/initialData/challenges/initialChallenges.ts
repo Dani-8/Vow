@@ -196,3 +196,19 @@ export function buildInitialChallenges(userId: string, baseDate: Date = new Date
 
     return [
         {
+            userId,
+            title: 'Learning Russian Language',
+            description:
+                'Phase-by-phase fluency challenge progressing from Cyrillic alphabet and 50 starter words to verbs, noun cases, and real spoken dialogues.',
+            category: 'Language',
+            color: 'purple',
+            icon: 'languages',
+            targetDays: 35,
+            startDate: daysAgo(24, baseDate).toISOString(),
+            targetEndDate: daysFromNow(10, baseDate).toISOString(),
+            rule: 'Practice at least 25 minutes every day — vocabulary recall, grammar drills, or native audio shadowing.',
+            consequenceOfSkipping: 'Lose daily immersion momentum and let recently learned grammar fade.',
+            consequencesOfSkipping: [
+                'Lose daily immersion momentum and let recently learned grammar fade',
+                'Break a 24-day streak right before conversational fluency clicks',
+                'Fall back to translating word-by-word instead of thinking in phrases',
