@@ -144,3 +144,17 @@ export interface Task {
   isHabit: boolean;
   isSample?: boolean;
   currentStreak: number;
+  bestStreak: number;
+  effectiveCurrentStreak?: number;
+  effectiveBestStreak?: number;
+  completedToday?: boolean;
+  missedPreviousDays?: boolean;
+  lastCompletedDate?: string | null;
+  completionHistory?: string[];
+  createdAt: string;
+  updatedAt: string;
+  subTasks?: SubTask[];
+  stickyNotes?: TaskStickyNote[];
+  category?: string;
+  icon?: string;
+}
