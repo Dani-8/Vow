@@ -224,3 +224,14 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                                             key={idx}
                                             className="px-3 py-1 rounded-xl text-[11px] font-bold uppercase tracking-wider text-[#549acb] bg-[#eef4f9] border border-blue-100/60 shadow-sm flex items-center space-x-1"
                                         >
+                                            <Tag className="w-3 h-3" />
+                                            <span>{tag}</span>
+                                        </span>
+                                    ))
+                                ) : (
+                                    <>
+                                        <span className="px-3 py-1 rounded-xl text-[11px] font-bold uppercase tracking-wider text-[#549acb] bg-[#eef4f9] border border-blue-100/60 flex items-center space-x-1">
+                                            <Tag className="w-3 h-3" />
+                                            <span>GROWTH</span>
+                                        </span>
+                                        <span className="px-3 py-1 rounded-xl text-[11px] font-bold uppercase tracking-wider text-[#549acb] bg-[#eef4f9] border border-blue-100/60 flex items-center space-x-1">
