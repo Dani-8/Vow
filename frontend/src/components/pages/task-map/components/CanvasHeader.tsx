@@ -99,4 +99,21 @@ export const CanvasHeader: React.FC<CanvasHeaderProps> = ({
                                     </span>
                                 )}
                             </div>
+                            {currentMap.description && (
+                                <p className="text-xs text-[#717699] font-medium truncate max-w-md sm:max-w-xl">
+                                    {currentMap.description}
+                                </p>
+                            )}
+                        </div>
+                    </div>
+                </div>
+
+                {/* Map Switcher & Actions */}
+                <div className="flex items-center space-x-2 shrink-0">
+                    <div className="relative">
+                        <select
+                            value={currentMap.id}
+                            onChange={(e) => onSelectMap(e.target.value)}
+                            className="neu-button px-3.5 py-2 rounded-2xl text-xs font-black text-[#1a1c35] appearance-none pr-8 cursor-pointer bg-[#E0E5EC] focus:outline-none"
+                        >
          
