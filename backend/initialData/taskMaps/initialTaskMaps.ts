@@ -158,3 +158,14 @@ export function buildInitialTaskMaps(
                     relationship: 'Supports',
                     isCritical: false,
                 },
+
+                // Cross-task habit pairing ("with this sub-task I did this as well")
+                {
+                    id: 'conn_pair_1',
+                    fromNodeId: 'node_ru_4',
+                    toNodeId: 'node_cook_2',
+                    relationship: 'Supports',
+                    isCritical: false,
+                },
+                {
+                    id: 'conn_pair_2',
