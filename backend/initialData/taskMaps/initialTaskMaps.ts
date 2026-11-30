@@ -98,3 +98,16 @@ export function buildInitialTaskMaps(
                     y: 520,
                 },
             ],
+            connections: [
+                // Russian progression
+                {
+                    id: 'conn_ru_1',
+                    fromNodeId: 'node_ru_root',
+                    toNodeId: 'node_ru_1',
+                    relationship: 'Enables',
+                    isCritical: true,
+                },
+                {
+                    id: 'conn_ru_2',
+                    fromNodeId: 'node_ru_1',
+                    toNodeId: 'node_ru_2',
