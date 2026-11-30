@@ -156,3 +156,18 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
                     status: 'completed',
                     priority: 'High',
                     masterStreak: '2 Days',
+                },
+                {
+                    id: 'sub_cook_2',
+                    taskId: 'pending_cook',
+                    title: 'Baked Classic Spinach & Ricotta Lasagna from Scratch',
+                    description: 'Layer slow-simmered marinara, seasoned ricotta filling, and fresh mozzarella until bubbling.',
+                    dateLabel: 'Today',
+                    dueDate: formatFullDate(baseDate),
+                    timeLeft: 'Today',
+                    status: 'in_progress',
+                    priority: 'Medium',
+                    masterStreak: '1 Day',
+                },
+                {
+                    id: 'sub_cook_3',
