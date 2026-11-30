@@ -275,3 +275,23 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                                 </span>
                             </div>
                         </div>
+
+                        {/* Focus & Check-in Buttons */}
+                        <div className="flex items-center space-x-2 shrink-0">
+                            {/* Focus Button */}
+                            {!isUpcoming && (
+                                <button
+                                    onClick={() => setIsFocusModalOpen(true)}
+                                    className={`px-4 py-3 rounded-2xl font-bold text-xs flex items-center justify-center space-x-1.5 transition-all shadow-sm ${
+                                        isThisChallengeActive
+                                            ? 'neu-button bg-emerald-50 text-emerald-700 border border-emerald-300'
+                                            : 'neu-button text-[#549acb] hover:bg-white/60'
+                                    }`}
+                                    title="Start Focus Timer for this sprint"
+                                >
+                                    <Timer className={`w-4 h-4 ${isThisChallengeActive ? 'text-emerald-600 animate-spin-slow' : 'text-[#549acb]'}`} />
+                                    <span className="hidden sm:inline">
+                                        {isThisChallengeActive ? 'Focusing' : 'Focus'}
+                                    </span>
+                                </button>
+                            )}
