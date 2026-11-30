@@ -307,3 +307,12 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                             <circle
                                 cx="50"
                                 cy="50"
+                                r={radius}
+                                className="stroke-[#d1d9e6]"
+                                strokeWidth="8"
+                                fill="transparent"
+                            />
+                            {/* Progress Ring Gradient / Color */}
+                            <circle
+                                cx="50"
+                                cy="50"
