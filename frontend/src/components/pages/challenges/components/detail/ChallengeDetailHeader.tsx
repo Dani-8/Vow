@@ -78,3 +78,17 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
 
     const activeDays = phaseTargetDays || challenge.targetDays;
     const CategoryIcon = getCategoryIconComponent(challenge.category || 'Focus');
+
+    const handleShare = () => {
+        const shareText = `🔥 Day ${currentDayNumber} on my "${challenge.title}" challenge! Streak: ${streak} days, ${completedDaysCount} days completed. Keep grinding!`;
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(shareText);
+            setShowShareToast(true);
+        }
+    };
+
+    return (
+        <div className="space-y-4">
+            {/* Top Navigation Row: Back Button & Actions */}
+            <div className="flex items-center justify-between">
+                <button
