@@ -219,3 +219,16 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                                 {challenge.description || 'Ship code. Learn AI. Build in public.'}
                             </p>
                             <div className="flex items-center space-x-2 pt-1 text-[11px] font-bold text-[#515777]">
+                                <Calendar className="w-3.5 h-3.5" style={{ color: accentColor }} />
+                                <span>
+                                    {startDateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} –{' '}
+                                    {targetEndDateObj.toLocaleDateString('en-US', {
+                                        month: 'short',
+                                        day: 'numeric',
+                                        year: 'numeric',
+                                    })}{' '}
+                                    ({activeDays} Days)
+                                </span>
+                            </div>
+                        </div>
+                    </div>
