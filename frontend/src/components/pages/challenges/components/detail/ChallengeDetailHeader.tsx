@@ -151,3 +151,15 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                                         setIsMenuOpen(false);
                                         onTogglePause();
                                     }}
+                                    className="w-full text-left px-3 py-2 text-xs font-bold text-slate-700 hover:bg-white rounded-lg flex items-center space-x-2"
+                                >
+                                    <Coffee className="w-3.5 h-3.5" />
+                                    <span>{challenge.status === 'paused' ? 'Resume Sprint' : 'Pause Sprint'}</span>
+                                </button>
+                                <div className="my-1 border-t border-slate-300/60" />
+                                <button
+                                    onClick={() => {
+                                        setIsMenuOpen(false);
+                                        onDelete();
+                                    }}
+                                    className="w-full text-left px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-lg flex items-center space-x-2"
