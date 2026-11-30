@@ -20,3 +20,13 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
             isHabit: true,
             isSample: true,
             consequenceOfSkipping: 'Lose vocabulary retention and break your daily pronunciation rhythm.',
+            consequencesOfSkipping: [
+                'Lose vocabulary retention and break your daily pronunciation rhythm',
+                'Fall behind on noun case drills before speaking practice',
+            ],
+            startTime: daysAgo(14, baseDate),
+            endTime: daysFromNow(16, baseDate),
+            currentStreak: 5,
+            bestStreak: 7,
+            lastCompletedDate: yesterday,
+            completionHistory: [fiveDaysAgo, fourDaysAgo, threeDaysAgo, twoDaysAgo, yesterday],
