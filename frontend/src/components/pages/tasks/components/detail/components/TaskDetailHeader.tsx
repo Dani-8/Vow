@@ -105,3 +105,17 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                             <span>{isThisTaskActive ? 'Focus Running' : 'Start Focus Timer'}</span>
                         </button>
                     )}
+
+                    {/* 3-Dot Action Menu Dropdown */}
+                    <div className="relative" ref={menuRef}>
+                        <button
+                            onClick={() => setIsMenuOpen(!isMenuOpen)}
+                            className="neu-button w-10 h-10 rounded-2xl flex items-center justify-center text-[#717699] hover:text-[#1a1c35] transition-all"
+                            title="More options"
+                        >
+                            <MoreHorizontal className="w-5 h-5" />
+                        </button>
+
+                        {isMenuOpen && (
+                            <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-[#E0E5EC] border border-white/80 shadow-2xl p-2 z-30 animate-in fade-in zoom-in-95 duration-150">
+                                {/* Start Focus Session */}
