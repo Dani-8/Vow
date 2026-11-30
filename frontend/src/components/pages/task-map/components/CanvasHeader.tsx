@@ -163,3 +163,27 @@ export const CanvasHeader: React.FC<CanvasHeaderProps> = ({
                         />
                     </div>
                     <span className="text-xs font-black text-[#1a1c35] shrink-0 w-9 text-right">
+                        {overallProgress}%
+                    </span>
+                </div>
+            </div>
+
+            {/* Sub Bar: Stats, Search, Legend */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                {/* Stats Pills */}
+                <div className="flex items-center space-x-2 text-xs font-bold">
+                    <span className="neu-inset px-3 py-1.5 rounded-xl text-[#717699] flex items-center space-x-1.5">
+                        <Briefcase className="w-3.5 h-3.5 text-[#549acb]" />
+                        <span>{taskCount} Nodes</span>
+                    </span>
+
+                    <span className="neu-inset px-3 py-1.5 rounded-xl text-[#717699] flex items-center space-x-1.5">
+                        <GitFork className="w-3.5 h-3.5 text-emerald-600" />
+                        <span>{connectionCount} Connections</span>
+                    </span>
+
+                    <span className="neu-inset px-3 py-1.5 rounded-xl text-rose-600 font-extrabold flex items-center space-x-1.5">
+                        <AlertTriangle className="w-3.5 h-3.5 text-rose-500" />
+                        <span>{criticalCount} Critical Path</span>
+                    </span>
+                </div>
