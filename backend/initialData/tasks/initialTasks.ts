@@ -45,3 +45,15 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
                 },
                 {
                     id: 'sub_ru_2',
+                    taskId: 'pending_ru',
+                    title: 'Master 50 Essential Words & Flashcards',
+                    description: 'Practice high-frequency nouns, greetings, numbers, and kitchen/everyday words.',
+                    dateLabel: 'Completed',
+                    dueDate: formatFullDate(twoDaysAgo),
+                    timeLeft: 'Completed',
+                    status: 'completed',
+                    priority: 'High',
+                    masterStreak: '5 Days',
+                },
+                {
+                    id: 'sub_ru_3',
