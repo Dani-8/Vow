@@ -30,3 +30,13 @@ interface TaskDetailHeaderProps {
     onEditTask?: (task: Task) => void;
     onDeleteTask?: (task: Task) => void;
 }
+
+export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
+    task,
+    onBack,
+    onToggleComplete,
+    completedCount,
+    totalCount,
+    progressPercent,
+    onTogglePrivate,
+    onEditTask,
