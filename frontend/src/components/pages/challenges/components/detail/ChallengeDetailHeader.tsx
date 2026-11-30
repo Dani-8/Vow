@@ -295,3 +295,21 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                                     </span>
                                 </button>
                             )}
+
+                            {isUpcoming ? (
+                                <button
+                                    onClick={onCheckIn}
+                                    className="px-5 py-3 rounded-2xl font-bold text-xs flex items-center justify-center space-x-2 neu-button text-indigo-700 bg-indigo-50/60 hover:bg-indigo-50 shadow-sm transition-all shrink-0"
+                                >
+                                    <Clock className="w-4 h-4 text-indigo-600" />
+                                    <span>Starts in {daysUntilStart} {daysUntilStart === 1 ? 'Day' : 'Days'}</span>
+                                </button>
+                            ) : (
+                                <button
+                                    onClick={onCheckIn}
+                                    className={`px-5 py-3 rounded-2xl font-bold text-xs flex items-center justify-center space-x-2 shadow-md transition-all shrink-0 ${
+                                        isTodayCompleted
+                                            ? 'neu-button bg-emerald-50 text-emerald-700 border border-emerald-300'
+                                            : 'neu-button-primary text-white hover:scale-105'
+                                    }`}
+                                >
