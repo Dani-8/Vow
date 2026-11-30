@@ -40,3 +40,14 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
     progressPercent,
     onTogglePrivate,
     onEditTask,
+    onDeleteTask,
+}) => {
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isFocusModalOpen, setIsFocusModalOpen] = useState(false);
+    const menuRef = useRef<HTMLDivElement>(null);
+    const { requestStartSession, activeSession } = useFocusTimer();
+
+    // Close dropdown menu on click outside
+    useEffect(() => {
+        const handleClickOutside = (e: MouseEvent) => {
+            if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
