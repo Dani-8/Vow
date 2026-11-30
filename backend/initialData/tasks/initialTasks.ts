@@ -123,3 +123,20 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
             ],
         },
         {
+            userId,
+            title: 'Learning to Cook Something Different',
+            description:
+                'Step outside everyday meal routines by cooking distinct dishes from scratch — exploring dough fermentation, sauces, spices, and plating.',
+            tags: ['Cooking', 'Recipes', 'Creativity'],
+            priority: 'Medium' as const,
+            status: 'in_progress' as const,
+            isPrivate: false,
+            isHabit: false,
+            isSample: true,
+            consequenceOfSkipping: 'Default back to repetitive everyday meals instead of building new kitchen skills.',
+            consequencesOfSkipping: [
+                'Default back to repetitive everyday meals instead of building new kitchen skills',
+                'Miss practicing heat control, sauce balancing, and dough technique',
+            ],
+            startTime: daysAgo(7, baseDate),
+            endTime: daysFromNow(14, baseDate),
