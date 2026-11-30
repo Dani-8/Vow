@@ -119,3 +119,13 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                         {isMenuOpen && (
                             <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-[#E0E5EC] border border-white/80 shadow-2xl p-2 z-30 animate-in fade-in zoom-in-95 duration-150">
                                 {/* Start Focus Session */}
+                                <button
+                                    onClick={() => {
+                                        setIsMenuOpen(false);
+                                        setIsFocusModalOpen(true);
+                                    }}
+                                    className="w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold text-[#1a1c35] hover:bg-white/60 flex items-center space-x-2.5 transition-colors"
+                                >
+                                    <Timer className="w-4 h-4 text-emerald-600" />
+                                    <span>Start Focus Timer</span>
+                                </button>
