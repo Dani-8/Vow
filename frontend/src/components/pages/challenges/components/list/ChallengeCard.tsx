@@ -45,3 +45,11 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
     onEdit,
     onTogglePause,
     onDelete,
+    isMenuOpen,
+    onToggleMenu,
+}) => {
+    const IconComponent = getCategoryIconComponent(challenge.icon || challenge.category, Target);
+    const cardAccent = getAccentColor(challenge);
+    const challengeId = challenge.id || challenge._id || '';
+
+    // Calculate dates & streak
