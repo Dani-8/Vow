@@ -167,3 +167,17 @@ export function buildInitialChallenges(userId: string, baseDate: Date = new Date
             id: `log_fit_${idx + 1}`,
             dayNumber: idx + 1,
             date: toDateISO(d),
+            status: (isRest ? 'rest' : 'completed') as 'completed' | 'rest',
+            note,
+            timeSpent: isRest ? '30m' : '50m',
+            createdAt: d.toISOString(),
+        };
+    });
+
+    const fitnessSprint1 = {
+        id: 'sprint_fit_phase_1',
+        phaseNumber: 1,
+        title: 'Phase 1: Strength & Consistency Foundation',
+        targetDays: 60,
+        startDate: daysAgo(6, baseDate).toISOString(),
+        targetEndDate: daysFromNow(53, baseDate).toISOString(),
