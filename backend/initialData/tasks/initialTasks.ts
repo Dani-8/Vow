@@ -198,3 +198,16 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
                     taskId: 'pending_cook',
                     title: 'Traditional Beef Ramen with Marinated Soft-Boiled Egg',
                     description: 'Build a rich aromatic broth with ginger, garlic, tare, seared beef slices, and 6-minute soy-marinated eggs.',
+                    dateLabel: formatShortDate(daysFromNow(8, baseDate)),
+                    dueDate: formatFullDate(daysFromNow(8, baseDate)),
+                    timeLeft: '8 days',
+                    status: 'pending',
+                    priority: 'Medium',
+                    masterStreak: '0 Days',
+                },
+            ],
+            stickyNotes: [
+                {
+                    id: 'sn_cook_1',
+                    title: 'Pizza Dough Hydration & Heat Note',
+                    content: '65% hydration dough felt easiest to stretch cleanly. Preheat baking steel/stone for at least 45 minutes before launching.',
