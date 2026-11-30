@@ -9,3 +9,7 @@ export function daysFromNow(days: number, baseDate: Date = new Date()): Date {
     d.setDate(d.getDate() + days);
     return d;
 }
+
+export function toDateISO(date: Date): string {
+    return date.toISOString().split('T')[0];
+}
