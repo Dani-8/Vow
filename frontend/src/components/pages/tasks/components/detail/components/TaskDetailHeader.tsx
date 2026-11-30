@@ -75,3 +75,18 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                 return 'bg-amber-100/80 text-amber-700 border-amber-200';
         }
     };
+
+    const isThisTaskActive = activeSession?.sourceType === 'task' && activeSession.sourceId === task._id;
+
+    return (
+        <div className="neu-card p-6 sm:p-8 space-y-6">
+            {/* Action Row: Back Button, Quick Focus Button & 3-Dot Menu */}
+            <div className="flex items-center justify-between">
+                <button
+                    onClick={onBack}
+                    className="neu-button px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold text-[#54597d] hover:text-[#1a1c35] flex items-center space-x-2 transition-all"
+                >
+                    <ArrowLeft className="w-4 h-4 text-[#549acb]" />
+                    <span>Back</span>
+                </button>
+
