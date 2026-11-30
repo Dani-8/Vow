@@ -260,3 +260,18 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                                 <span className="text-lg font-black text-amber-600">{streak}</span>
                                 <span className="text-[9px] text-amber-700 block font-semibold">Days</span>
                             </div>
+
+                            <div className="neu-inset px-3 py-2 rounded-xl">
+                                <span className="text-[9px] font-extrabold text-[#717699] uppercase block">Remaining</span>
+                                <span className="text-lg font-black text-slate-700">{remainingDays}</span>
+                                <span className="text-[9px] text-[#717699] block font-semibold">Days</span>
+                            </div>
+
+                            <div className="neu-inset px-3 py-2 rounded-xl col-span-2 sm:col-span-1">
+                                <span className="text-[9px] font-extrabold text-[#717699] uppercase block">Success Rate</span>
+                                <span className="text-lg font-black text-[#1a1c35]">{successRate}%</span>
+                                <span className="text-[9px] font-bold text-emerald-600 flex items-center justify-center">
+                                    {isUpcoming ? 'Ready' : 'On Track ↗'}
+                                </span>
+                            </div>
+                        </div>
