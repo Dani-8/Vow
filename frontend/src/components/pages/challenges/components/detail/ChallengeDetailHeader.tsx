@@ -163,3 +163,12 @@ export const ChallengeDetailHeader: React.FC<ChallengeDetailHeaderProps> = ({
                                         onDelete();
                                     }}
                                     className="w-full text-left px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-lg flex items-center space-x-2"
+                                >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                    <span>Delete Challenge</span>
+                                </button>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
