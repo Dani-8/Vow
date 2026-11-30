@@ -42,6 +42,15 @@ export const TaskCardHeader: React.FC<TaskCardHeaderProps> = ({
                         {task.title}
                     </h3>
 
+                    {task.isSample && (
+                        <span
+                            title="Starter sample item — edit or delete anytime"
+                            className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-100/80 text-amber-800 border border-amber-200/80 tracking-wide shrink-0"
+                        >
+                            Sample • Can Delete
+                        </span>
+                    )}
+
                     {task.isHabit && (
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg neu-inset bg-[#E0E5EC] text-[#549acb] uppercase tracking-wide flex items-center space-x-1 shrink-0">
                             <Repeat className="w-3 h-3 text-[#549acb]" />

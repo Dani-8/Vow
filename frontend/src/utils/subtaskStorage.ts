@@ -12,9 +12,9 @@ export function getSubTasksForTaskId(taskId: string, initialSubTasks?: SubTask[]
     const storageKey = `vow_subtasks_${taskId}`;
     try {
         const saved = localStorage.getItem(storageKey);
-        if (saved) {
+        if (saved !== null) {
             const parsed = JSON.parse(saved);
-            if (Array.isArray(parsed) && parsed.length > 0) {
+            if (Array.isArray(parsed)) {
                 return parsed;
             }
         }

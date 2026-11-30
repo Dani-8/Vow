@@ -248,14 +248,19 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                                     <Flame className="w-3 h-3" />
                                     <span>{task.priority || 'High'}</span>
                                 </span>
+
+                                {task.isSample && (
+                                    <span className="px-3 py-1 rounded-xl text-[11px] font-bold tracking-wide bg-amber-100/80 text-amber-800 border border-amber-200/80">
+                                        Sample • Can Delete
+                                    </span>
+                                )}
                             </div>
                         </div>
                     </div>
 
                     {/* Description */}
                     <p className="text-sm text-[#54597d] leading-relaxed max-w-2xl font-medium pt-1">
-                        {task.description ||
-                            'Outline key milestones for skill acquisition and daily habit consistency for Q3.'}
+                        {task.description || 'No description provided yet.'}
                     </p>
 
                     {/* Info Pills Row */}
@@ -263,13 +268,19 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                         {/* Due Date Pill */}
                         <div className="neu-button px-4 py-2 rounded-2xl flex items-center space-x-2 text-xs font-bold text-[#1a1c35]">
                             <Calendar className="w-4 h-4 text-[#549acb]" />
-                            <span>Due: Aug 20, 2026</span>
+                            <span>
+                                {task.endTime
+                                    ? `Due: ${new Date(task.endTime).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`
+                                    : 'No Due Date'}
+                            </span>
                         </div>
 
-                        {/* Time Left Pill */}
+                        {/* Streak Pill */}
                         <div className="neu-button px-4 py-2 rounded-2xl flex items-center space-x-2 text-xs font-bold text-[#1a1c35]">
                             <Clock className="w-4 h-4 text-purple-500" />
-                            <span>Time Left: 1h 34m</span>
+                            <span>
+                                Streak: {task.effectiveCurrentStreak ?? task.currentStreak ?? 0}d
+                            </span>
                         </div>
 
                         {/* Status Pill */}
@@ -281,7 +292,7 @@ export const TaskDetailHeader: React.FC<TaskDetailHeaderProps> = ({
                                     ? 'Completed'
                                     : task.status === 'in_progress'
                                         ? 'In Progress'
-                                        : 'In Progress'}
+                                        : 'To Do'}
                             </span>
                         </div>
                     </div>
