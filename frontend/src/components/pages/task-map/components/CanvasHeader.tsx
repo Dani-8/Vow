@@ -116,4 +116,17 @@ export const CanvasHeader: React.FC<CanvasHeaderProps> = ({
                             onChange={(e) => onSelectMap(e.target.value)}
                             className="neu-button px-3.5 py-2 rounded-2xl text-xs font-black text-[#1a1c35] appearance-none pr-8 cursor-pointer bg-[#E0E5EC] focus:outline-none"
                         >
+                            {maps.map((m) => (
+                                <option key={m.id} value={m.id}>
+                                    Switch Map: {m.name}
+                                </option>
+                            ))}
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-[#717699] absolute right-2.5 top-2.5 pointer-events-none" />
+                    </div>
+
+                    {onAutoLayout && (
+                        <button
+                            onClick={onAutoLayout}
+                            className="neu-button px-3.5 py-2 rounded-2xl text-xs font-extrabold text-[#549acb] hover:text-[#1a1c35] flex items-center space-x-1.5 shadow-sm transition-transform hover:scale-105"
          
