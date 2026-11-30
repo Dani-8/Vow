@@ -222,3 +222,11 @@ export function buildInitialTasks(userId: string, baseDate: Date = new Date()) {
                     content: 'Stock up on whole cardamom, San Marzano tomatoes, Arborio rice, fresh basil, and mirin before weekend cooking.',
                     color: 'rose',
 
+                    isPinned: false,
+                    createdAt: yesterday.toISOString(),
+                    updatedAt: yesterday.toISOString(),
+                },
+            ],
+        },
+    ];
+}
