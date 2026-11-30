@@ -61,3 +61,23 @@ export function buildInitialChallenges(userId: string, baseDate: Date = new Date
         'Practiced café ordering and grocery phrases aloud with native audio pacing.',
         'Summarized what I cooked yesterday in 5 spoken Russian sentences.',
     ];
+
+    const phase3Logs = phase3Notes.map((note, idx) => {
+        const d = daysAgo(3 - idx, baseDate);
+        return {
+            id: `log_ru_p3_${idx + 1}`,
+            dayNumber: idx + 1,
+            date: toDateISO(d),
+            status: 'completed' as const,
+            note,
+            timeSpent: '30m',
+            createdAt: d.toISOString(),
+        };
+    });
+
+    const continuousRussianLogs = [
+        ...phase1Logs,
+        ...phase2Logs.map((l, i) => ({ ...l, id: `log_ru_all_${7 + i + 1}`, dayNumber: 7 + i + 1 })),
+        ...phase3Logs.map((l, i) => ({ ...l, id: `log_ru_all_${21 + i + 1}`, dayNumber: 21 + i + 1 })),
+    ].sort((a, b) => b.dayNumber - a.dayNumber);
+
