@@ -64,3 +64,18 @@ export async function seedInitialWorkspaceForUser(userId: string): Promise<void>
                 await Challenge.create(chPayload);
             }
         }
+
+        // 3. Seed Task Map connecting both Tasks and their sub-tasks
+        if (existingMaps.length === 0 && russianTaskId && cookingTaskId) {
+            const mapPayloads = buildInitialTaskMaps(cleanUserId, {
+                russianTaskId,
+                cookingTaskId,
+            }, now);
+            for (const mapPayload of mapPayloads) {
+                await TaskMap.create(mapPayload);
+            }
+        }
+    } catch (err) {
+        console.error('Failed to seed initial workspace for user:', userId, err);
+    }
+}
