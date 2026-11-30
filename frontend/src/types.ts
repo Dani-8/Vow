@@ -58,3 +58,19 @@ export interface Challenge {
   isSample?: boolean;
   createdAt?: string;
   updatedAt?: string;
+}
+
+export interface User {
+  id: string;
+  username: string;
+  name: string;
+  email?: string;
+  recoveryKey?: string;
+  createdAt?: string;
+  hasPinSet: boolean;
+}
+
+export interface SubTask {
+  id: string;
+  taskId: string;
+  title: string;
