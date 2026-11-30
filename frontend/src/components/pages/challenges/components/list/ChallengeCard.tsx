@@ -96,3 +96,15 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                 {/* Top Row: Category Badge & Menu */}
                 <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center space-x-3">
+                        <div
+                            className="w-12 h-12 rounded-2xl neu-button flex items-center justify-center shrink-0 shadow-sm group-hover:scale-105 transition-transform"
+                            style={{ color: cardAccent, backgroundColor: `${cardAccent}18` }}
+                        >
+                            <IconComponent className="w-6 h-6" style={{ color: cardAccent }} />
+                        </div>
+                        <div className="flex items-center space-x-2">
+                            <span
+                                className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full neu-inset"
+                                style={{ color: cardAccent, backgroundColor: `${cardAccent}18` }}
+                            >
+                                {challenge.category || 'Engineering'}
