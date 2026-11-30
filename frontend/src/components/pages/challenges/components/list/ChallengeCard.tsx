@@ -108,3 +108,13 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                                 style={{ color: cardAccent, backgroundColor: `${cardAccent}18` }}
                             >
                                 {challenge.category || 'Engineering'}
+                            </span>
+                            {isUpcoming ? (
+                                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full neu-inset text-indigo-700 bg-indigo-50/70">
+                                    Starts in {daysUntilStart} {daysUntilStart === 1 ? 'day' : 'days'}
+                                </span>
+                            ) : streak > 0 ? (
+                                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full neu-inset text-amber-700 bg-amber-50/70 flex items-center space-x-1">
+                                    <Flame className="w-3 h-3 text-amber-500 fill-amber-500" />
+                                    <span>{streak}d Streak</span>
+                                </span>
