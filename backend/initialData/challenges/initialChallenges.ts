@@ -181,3 +181,18 @@ export function buildInitialChallenges(userId: string, baseDate: Date = new Date
         targetDays: 60,
         startDate: daysAgo(6, baseDate).toISOString(),
         targetEndDate: daysFromNow(53, baseDate).toISOString(),
+        rule: 'Complete 45+ minutes of strength or cardio training and hit daily hydration and sleep goals.',
+        consequenceOfSkipping: 'Energy drops, posture worsens, and workout consistency slips before week 2.',
+        consequencesOfSkipping: [
+            'Energy drops and afternoon mental focus suffers',
+            'Breaks training rhythm before the 60-day habit becomes automatic',
+            'Loses progressive strength gains from earlier sessions',
+        ],
+        status: 'active' as const,
+        logs: [...fitnessLogs].reverse(),
+        createdAt: daysAgo(6, baseDate).toISOString(),
+        updatedAt: daysAgo(1, baseDate).toISOString(),
+    };
+
+    return [
+        {
