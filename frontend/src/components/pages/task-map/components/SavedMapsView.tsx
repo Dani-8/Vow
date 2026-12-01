@@ -301,3 +301,20 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                                             <MoreVertical className="w-4 h-4" />
                                         </button>
 
+                                        {activeMenuMapId === map.id && (
+                                            <div
+                                                onClick={(e) => e.stopPropagation()}
+                                                className="absolute right-0 top-10 z-30 w-44 p-1.5 rounded-2xl neu-card bg-[#E0E5EC] border border-white/80 shadow-xl animate-in fade-in zoom-in-95 duration-150 space-y-1"
+                                            >
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setActiveMenuMapId(null);
+                                                        setEditingMap(map);
+                                                    }}
+                                                    className="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-[#1a1c35] hover:bg-slate-200/60 flex items-center space-x-2 transition-colors"
+                                                >
+                                                    <Edit3 className="w-3.5 h-3.5 text-[#549acb]" />
+                                                    <span>Edit Details</span>
+                                                </button>
+
