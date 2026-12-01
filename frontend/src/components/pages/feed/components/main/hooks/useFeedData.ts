@@ -97,3 +97,12 @@ export function useFeedData() {
                 return p;
             })
         );
+
+        try {
+            await api.likeFeedPost(postId, !isCurrentlyLiked);
+        } catch (e) {
+            console.warn('Could not sync like with backend:', e);
+        }
+    }, [likedIds]);
+
+    const handleToggleSave = useCallback(async (postId: string) => {
