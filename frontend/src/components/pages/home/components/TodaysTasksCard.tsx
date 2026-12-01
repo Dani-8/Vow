@@ -79,3 +79,15 @@ export const TodaysTasksCard: React.FC<TodaysTasksCardProps> = ({
                                     <div className="flex items-center space-x-2 shrink-0">
                                         {t.isSample && (
                                             <span className="text-[9px] font-bold px-2 py-0.5 rounded-lg bg-amber-100/80 text-amber-800 border border-amber-200/80">
+                                                Sample • Can Delete
+                                            </span>
+                                        )}
+                                        <span
+                                            className={`text-[9px] font-extrabold px-2 py-0.5 rounded-full ${isCompleted
+                                                    ? 'bg-emerald-100 text-emerald-700'
+                                                    : 'bg-sky-100 text-sky-700'
+                                                }`}
+                                        >
+                                            {isCompleted ? 'Completed' : 'In Progress'}
+                                        </span>
+
