@@ -68,3 +68,14 @@ export const TodaysTasksCard: React.FC<TodaysTasksCardProps> = ({
                                         </button>
 
                                         <span
+                                            onClick={() => onViewTaskDetail(t)}
+                                            className={`text-xs font-bold truncate cursor-pointer ${isCompleted ? 'line-through text-[#717699]' : 'text-[#1a1c35]'
+                                                }`}
+                                        >
+                                            {t.title}
+                                        </span>
+                                    </div>
+
+                                    <div className="flex items-center space-x-2 shrink-0">
+                                        {t.isSample && (
+                                            <span className="text-[9px] font-bold px-2 py-0.5 rounded-lg bg-amber-100/80 text-amber-800 border border-amber-200/80">
