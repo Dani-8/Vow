@@ -12,3 +12,11 @@ let feedPostsStore: BackendFeedPost[] = buildInitialFeedPosts();
 router.get('/', (req: Request, res: Response) => {
     return res.json({ posts: feedPostsStore });
 });
+
+// POST /api/feed - create a new post
+router.post('/', (req: Request, res: Response) => {
+    const { authorName, authorBadge, category, title, content, tags } = req.body;
+
+    if (!title || !content) {
+        return res.status(400).json({ error: 'Title and content are required' });
+    }
