@@ -78,3 +78,10 @@ export function useFeedData() {
             console.error('Failed to sync liked posts', e);
         }
     }, [likedIds]);
+
+    const handleToggleLike = useCallback(async (postId: string) => {
+        const isCurrentlyLiked = likedIds.includes(postId);
+        const newLiked = isCurrentlyLiked
+            ? likedIds.filter((id) => id !== postId)
+            : [...likedIds, postId];
+        setLikedIds(newLiked);
