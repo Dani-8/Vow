@@ -48,3 +48,17 @@ const COLOR_MAP: Record<string, { border: string; bg: string; text: string; icon
         iconBg: 'bg-emerald-100 text-emerald-600',
         bar: 'bg-emerald-600',
     },
+    amber: {
+        border: 'border-l-amber-500',
+        bg: 'bg-amber-500/10',
+        text: 'text-amber-600',
+        iconBg: 'bg-amber-100 text-amber-600',
+        bar: 'bg-amber-600',
+    },
+    rose: {
+        border: 'border-l-rose-500',
+        bg: 'bg-rose-500/10',
+        text: 'text-rose-600',
+        iconBg: 'bg-rose-100 text-rose-600',
+        bar: 'bg-rose-600',
+    },
