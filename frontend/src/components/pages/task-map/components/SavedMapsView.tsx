@@ -429,4 +429,19 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                                         {renderMapIcon(map, 'w-5 h-5')}
                                     </div>
                                     <div className="min-w-0">
+                                        <div className="flex items-center space-x-2">
+                                            <h4 className="text-sm font-black text-[#1a1c35] truncate">{map.name}</h4>
+                                            {map.category && (
+                                                <span className="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-[#E0E5EC] neu-badge text-[#717699] uppercase tracking-wider shrink-0">
+                                                    {map.category}
+                                                </span>
+                                            )}
+                                            {map.isSample && (
+                                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-100/80 text-amber-800 border border-amber-200/80 shrink-0">
+                                                    Sample • Can Delete
+                                                </span>
+                                            )}
+                                        </div>
+                                        <p className="text-xs text-[#717699] truncate font-medium">{map.description}</p>
+                                    </div>
 
