@@ -23,3 +23,13 @@ import {
 } from '../../../../utils/subtaskStorage';
 import { getCategoryIconComponent } from '../../../common/categoryIcons';
 import { EditMapModal } from '../modals/EditMapModal';
+
+interface SavedMapsViewProps {
+    maps: TaskMap[];
+    tasks?: Task[];
+    onOpenMap: (mapId: string) => void;
+    onCreateMap: () => void;
+    onUpdateMap?: (updatedMap: TaskMap) => void;
+    onDeleteMap?: (mapId: string) => void;
+}
+
