@@ -482,4 +482,15 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                                                     className="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-[#1a1c35] hover:bg-slate-200/60 flex items-center space-x-2 transition-colors"
                                                 >
                                                     <Edit3 className="w-3.5 h-3.5 text-[#549acb]" />
+                                                    <span>Edit Details</span>
+                                                </button>
+
+                                                {onUpdateMap && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setActiveMenuMapId(null);
+                                                            onUpdateMap({ ...map, isPrimary: !map.isPrimary });
+                                                        }}
+                                                        className="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-[#1a1c35] hover:bg-slate-200/60 flex items-center space-x-2 transition-colors"
 
