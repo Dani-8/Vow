@@ -359,4 +359,15 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                                     <div className="flex items-center justify-between text-[10px] font-extrabold text-[#717699]">
                                         <span>Roadmap Progress</span>
                                         <span className="text-[#1a1c35]">{progress}%</span>
+                                    </div>
+                                    <div className="w-full h-1.5 bg-gray-200/80 rounded-full overflow-hidden">
+                                        <div
+                                            className={`h-full ${theme.bar} transition-all duration-500 rounded-full`}
+                                            style={{ width: `${progress}%` }}
+                                        />
+                                    </div>
+                                </div>
 
+                                <div className="pt-2 border-t border-white/60 grid grid-cols-4 gap-2 text-center text-xs">
+                                    <div className="neu-inset p-2 rounded-xl">
+                                        <span className="text-[10px] text-[#717699] font-bo
