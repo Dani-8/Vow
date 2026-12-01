@@ -85,3 +85,15 @@ export function useFeedData() {
             ? likedIds.filter((id) => id !== postId)
             : [...likedIds, postId];
         setLikedIds(newLiked);
+
+        setPosts((prev) =>
+            prev.map((p) => {
+                if (p.id === postId) {
+                    return {
+                        ...p,
+                        likesCount: isCurrentlyLiked ? Math.max(0, p.likesCount - 1) : p.likesCount + 1,
+                    };
+                }
+                return p;
+            })
+        );
