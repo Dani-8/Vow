@@ -68,3 +68,14 @@ The lesson that saved my life: You do not rise to the level of your goals. You f
 • Goal + deadline + plan = strategy
 • Goal + deadline + plan + consistent action = success
 
+Don't let your aspirations stay at stage one. Commit a date, map the roadmap, and execute daily.`,
+            likesCount: 143,
+            savesCount: 69,
+            createdAt: daysAgo(2, baseDate).toISOString(),
+            tags: ['strategy', 'execution', 'mindset'],
+        },
+        {
+            id: 'post_deepwork_rule',
+            authorName: 'Dr. Elena Vance',
+            authorBadge: 'Deep Work Researcher',
+            category: 'insight',
