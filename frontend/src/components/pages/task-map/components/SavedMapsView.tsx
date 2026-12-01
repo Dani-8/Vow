@@ -89,3 +89,18 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
     tasks = [],
     onOpenMap,
     onCreateMap,
+    onUpdateMap,
+    onDeleteMap,
+}) => {
+    const [searchQuery, setSearchQuery] = useState('');
+    const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+    const [activeMenuMapId, setActiveMenuMapId] = useState<string | null>(null);
+    const [editingMap, setEditingMap] = useState<TaskMap | null>(null);
+    const [, setTick] = useState(0);
+
+    // Close dropdown on outside click
+    useEffect(() => {
+        const handleClickOutside = () => setActiveMenuMapId(null);
+        window.addEventListener('click', handleClickOutside);
+        return () => window.removeEventListener('click', handleClickOutside);
+    }, []);
