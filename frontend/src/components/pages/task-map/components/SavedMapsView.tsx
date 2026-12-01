@@ -265,4 +265,24 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                                                 {map.category && (
                                                     <span className="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-[#E0E5EC] neu-badge text-[#717699] uppercase tracking-wider">
                                                         {map.category}
-              
+                                                    </span>
+                                                )}
+                                                {map.isPrimary && (
+                                                    <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 border border-purple-200">
+                                                        Primary
+                                                    </span>
+                                                )}
+                                                {map.isSample && (
+                                                    <span
+                                                        title="Starter sample roadmap — edit or delete anytime"
+                                                        className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-100/80 text-amber-800 border border-amber-200/80 shrink-0"
+                                                    >
+                                                        Sample • Can Delete
+                                                    </span>
+                                                )}
+                                            </div>
+                                            <p className="text-xs text-[#717699] line-clamp-2 font-medium">
+                                                {map.description}
+                                            </p>
+                                        </div>
+                                    </div>
