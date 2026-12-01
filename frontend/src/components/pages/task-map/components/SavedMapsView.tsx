@@ -104,3 +104,14 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
         window.addEventListener('click', handleClickOutside);
         return () => window.removeEventListener('click', handleClickOutside);
     }, []);
+
+    // Subscribe to real-time subtask changes
+    useEffect(() => {
+        const handleSubtaskUpdate = () => {
+            setTick((t) => t + 1);
+        };
+        window.addEventListener(SUBTASKS_UPDATED_EVENT, handleSubtaskUpdate);
+        return () => {
+            window.removeEventListener(SUBTASKS_UPDATED_EVENT, handleSubtaskUpdate);
+        };
+    }, []);
