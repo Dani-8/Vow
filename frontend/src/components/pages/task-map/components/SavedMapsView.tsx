@@ -255,3 +255,14 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                                             {renderMapIcon(map, 'w-6 h-6')}
                                         </div>
 
+
+                                        <div className="space-y-1">
+                                            <div className="flex items-center space-x-2 flex-wrap">
+                                                <span className={`w-2.5 h-2.5 rounded-full ${theme.bg}`} />
+                                                <h3 className="text-base font-black text-[#1a1c35] group-hover:text-[#549acb] transition-colors">
+                                                    {map.name}
+                                                </h3>
+                                                {map.category && (
+                                                    <span className="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-[#E0E5EC] neu-badge text-[#717699] uppercase tracking-wider">
+                                                        {map.category}
+              
