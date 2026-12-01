@@ -454,3 +454,17 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                                         <span className="text-[#717699] text-[11px]">{map.updatedAt}</span>
                                     </div>
 
+                                    {/* 3-Dot Action Menu for List View */}
+                                    <div className="relative">
+                                        <button
+                                            type="button"
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                setActiveMenuMapId((prev) => (prev === map.id ? null : map.id));
+                                            }}
+                                            className="p-1.5 rounded-xl neu-button text-[#717699] hover:text-[#1a1c35] transition-all hover:scale-105"
+                                            title="Map options"
+                                        >
+                                            <MoreVertical className="w-4 h-4" />
+                                        </button>
+
