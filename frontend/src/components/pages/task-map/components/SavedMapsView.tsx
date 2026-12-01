@@ -444,4 +444,13 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                                         </div>
                                         <p className="text-xs text-[#717699] truncate font-medium">{map.description}</p>
                                     </div>
+                                </div>
+
+                                <div className="flex items-center space-x-4 shrink-0">
+                                    <div className="hidden sm:flex items-center space-x-5 text-xs font-extrabold">
+                                        <span className="text-purple-600">{progress}% complete</span>
+                                        <span className="text-[#1a1c35]">{map.nodes.length} nodes</span>
+                                        <span className="text-emerald-600">{map.connections.length} links</span>
+                                        <span className="text-[#717699] text-[11px]">{map.updatedAt}</span>
+                                    </div>
 
