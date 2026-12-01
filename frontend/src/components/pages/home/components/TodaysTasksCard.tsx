@@ -84,8 +84,8 @@ export const TodaysTasksCard: React.FC<TodaysTasksCardProps> = ({
                                         )}
                                         <span
                                             className={`text-[9px] font-extrabold px-2 py-0.5 rounded-full ${isCompleted
-                                                    ? 'bg-emerald-100 text-emerald-700'
-                                                    : 'bg-sky-100 text-sky-700'
+                                                ? 'bg-emerald-100 text-emerald-700'
+                                                : 'bg-sky-100 text-sky-700'
                                                 }`}
                                         >
                                             {isCompleted ? 'Completed' : 'In Progress'}
