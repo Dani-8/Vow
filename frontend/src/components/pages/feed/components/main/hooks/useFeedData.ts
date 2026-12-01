@@ -37,3 +37,12 @@ export function useFeedData() {
             return [];
         }
     });
+
+    // UI filters
+    const [feedTab, setFeedTab] = useState<'all' | 'saved'>('all');
+    const [selectedCategory, setSelectedCategory] = useState<FeedCategory | 'all'>('all');
+    const [searchQuery, setSearchQuery] = useState('');
+    const [copiedId, setCopiedId] = useState<string | null>(null);
+
+    // Fetch live posts from backend
+    use
