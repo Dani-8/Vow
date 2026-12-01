@@ -150,3 +150,17 @@ export function useFeedData() {
             savesCount: 0,
             createdAt: new Date().toISOString(),
         };
+
+        setLikedIds((prev) => [...prev, localId]);
+        setPosts((prev) => [newPost, ...prev]);
+
+        try {
+            const res = await api.createFeedPost(newPostData);
+            if (res.post) {
+                setPosts((prev) => [res.post, ...prev.filter((p) => p.id !== localId)]);
+            }
+        } catch (e) {
+            console.warn('Could not sync post with backend:', e);
+        }
+    }, []);
+
