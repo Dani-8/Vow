@@ -192,3 +192,12 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                     </div>
                 </div>
             </div>
+
+            {/* Action Header & Search Bar */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="w-full sm:w-80 relative">
+                    <input
+                        type="text"
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        placeholder="Search roadmaps..."
