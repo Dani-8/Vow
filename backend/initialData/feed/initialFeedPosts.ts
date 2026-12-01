@@ -57,3 +57,14 @@ The lesson that saved my life: You do not rise to the level of your goals. You f
         },
         {
             id: 'post_reel_formula',
+            authorName: 'Alex Mercer',
+            authorBadge: 'Discipline Strategist',
+            category: 'formula',
+            title: 'The Formula that Changed Everything',
+            content: `Here's the exact framework that finally shifted my output:
+
+• Goal + no deadline = fantasy
+• Goal + deadline = objective
+• Goal + deadline + plan = strategy
+• Goal + deadline + plan + consistent action = success
+
