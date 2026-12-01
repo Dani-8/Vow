@@ -71,3 +71,9 @@ router.post('/:id/save', (req: Request, res: Response) => {
         found.savesCount = Math.max(0, found.savesCount - 1);
     } else {
         found.savesCount += 1;
+    }
+
+    return res.json({ post: found });
+});
+
+export default router;
