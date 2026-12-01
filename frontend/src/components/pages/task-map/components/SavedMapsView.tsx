@@ -134,3 +134,11 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
         return Math.round(sum / map.nodes.length);
     };
 
+    const filteredMaps = maps.filter((m) => {
+        if (!searchQuery.trim()) return true;
+        const q = searchQuery.toLowerCase();
+        return m.name.toLowerCase().includes(q) || m.description.toLowerCase().includes(q);
+    });
+
+    return (
+        <div className="space-y-6 animate-in fade-in duration-300">
