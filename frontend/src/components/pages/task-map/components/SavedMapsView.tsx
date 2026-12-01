@@ -405,4 +405,13 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                                             <span>Updated</span>
                                         </span>
                                         <span className="text-[11px] font-bold text-[#1a1c35]">
+                                            {map.updatedAt}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+            ) : (
 
