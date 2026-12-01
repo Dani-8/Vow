@@ -55,3 +55,16 @@ export const TodaysTasksCard: React.FC<TodaysTasksCardProps> = ({
                                             onClick={(e) => {
                                                 e.stopPropagation();
                                                 onToggleComplete(t);
+                                            }}
+                                            className="shrink-0 transition-transform active:scale-95"
+                                        >
+                                            {isCompleted ? (
+                                                <div className="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center">
+                                                    <Check className="w-3.5 h-3.5 stroke-[3]" />
+                                                </div>
+                                            ) : (
+                                                <Circle className="w-5 h-5 text-[#717699] hover:text-[#549acb]" />
+                                            )}
+                                        </button>
+
+                                        <span
