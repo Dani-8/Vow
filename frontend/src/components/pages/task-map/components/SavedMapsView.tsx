@@ -526,4 +526,16 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                 </div>
             )}
 
+            {/* Edit Map Modal */}
+            {editingMap && (
+                <EditMapModal
+                    isOpen={!!editingMap}
+                    onClose={() => setEditingMap(null)}
+                    map={editingMap}
+                    onUpdateMap={(updated) => {
+                        if (onUpdateMap) onUpdateMap(updated);
+                        setEditingMap(null);
+                    }}
+                />
+            )}
 
