@@ -231,3 +231,15 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                     >
                         <Plus className="w-4 h-4" />
                         <span>Create Map</span>
+                    </button>
+                </div>
+            </div>
+
+            {/* Map Cards Grid / List */}
+            {viewMode === 'grid' ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    {filteredMaps.map((map, idx) => {
+                        const theme = COLOR_MAP[map.color] || COLOR_MAP.purple;
+                        const criticalCount = map.connections.filter((c) => c.isCritical).length;
+                        const progress = calculateMapProgress(map);
+
