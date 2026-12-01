@@ -243,3 +243,15 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                         const criticalCount = map.connections.filter((c) => c.isCritical).length;
                         const progress = calculateMapProgress(map);
 
+                        return (
+                            <div
+                                key={map.id}
+                                onClick={() => onOpenMap(map.id)}
+                                className={`neu-card p-6 rounded-3xl border-l-4 ${theme.border} cursor-pointer hover:scale-[1.01] transition-all space-y-4 group relative overflow-hidden`}
+                            >
+                                <div className="flex items-start justify-between">
+                                    <div className="flex items-center space-x-4">
+                                        <div className="w-14 h-14 rounded-2xl neu-inset p-2.5 flex items-center justify-center bg-[#E0E5EC] shrink-0 group-hover:scale-105 transition-transform">
+                                            {renderMapIcon(map, 'w-6 h-6')}
+                                        </div>
+
