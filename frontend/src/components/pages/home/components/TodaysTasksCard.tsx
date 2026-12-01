@@ -21,4 +21,16 @@ export const TodaysTasksCard: React.FC<TodaysTasksCardProps> = ({
                 <div className="flex items-center justify-between mb-1">
                     <div className="flex items-center space-x-2">
                         <CheckCircle2 className="w-4 h-4 text-[#549acb]" />
- 
+                        <h3 className="text-sm font-extrabold text-[#1a1c35]">Today's Tasks</h3>
+                    </div>
+                    <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full neu-badge text-[#549acb]">
+                        {todayTasks.length} Tasks
+                    </span>
+                </div>
+                <p className="text-[11px] text-[#717699] font-medium mb-4">
+                    Tasks & sub-tasks scheduled for today
+                </p>
+
+                <div className="space-y-2.5">
+                    {todayTasks.length === 0 ? (
+                        <div className="text-center py-6 text-xs text-[#717699] font-medium neu-inset rounded-2xl p-4">
