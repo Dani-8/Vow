@@ -91,3 +91,14 @@ export const TodaysTasksCard: React.FC<TodaysTasksCardProps> = ({
                                             {isCompleted ? 'Completed' : 'In Progress'}
                                         </span>
 
+                                        <span className="text-[10px] font-semibold text-[#717699] hidden sm:inline">
+                                            {idx === 0 ? '09:00 AM' : idx === 1 ? '02:00 PM' : '05:00 PM'}
+                                        </span>
+                                    </div>
+                                </div>
+                            );
+                        })
+                    )}
+                </div>
+            </div>
+        </div>
