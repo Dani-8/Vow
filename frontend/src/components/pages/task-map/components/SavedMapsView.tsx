@@ -516,4 +516,14 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                                                         </button>
                                                     </div>
                                                 )}
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        );
+                    })}
+                </div>
+            )}
+
 
