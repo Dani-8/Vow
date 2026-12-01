@@ -118,3 +118,16 @@ export function useFeedData() {
                     return {
                         ...p,
                         savesCount: isCurrentlySaved ? Math.max(0, p.savesCount - 1) : p.savesCount + 1,
+                    };
+                }
+                return p;
+            })
+        );
+
+        try {
+            await api.saveFeedPost(postId, !isCurrentlySaved);
+        } catch (e) {
+            console.warn('Could not sync save with backend:', e);
+        }
+    }, [savedIds]);
+
