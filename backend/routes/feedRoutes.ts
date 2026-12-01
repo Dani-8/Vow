@@ -31,3 +31,10 @@ router.post('/', (req: Request, res: Response) => {
         likesCount: 1,
         savesCount: 0,
         createdAt: new Date().toISOString(),
+        tags: Array.isArray(tags) && tags.length > 0 ? tags : ['mindset', category || 'formula'],
+    };
+
+    feedPostsStore.unshift(newPost);
+    return res.status(201).json({ post: newPost });
+});
+
