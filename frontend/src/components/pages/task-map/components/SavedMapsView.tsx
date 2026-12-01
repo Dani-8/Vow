@@ -79,3 +79,13 @@ const COLOR_MAP: Record<string, { border: string; bg: string; text: string; icon
 };
 
 const renderMapIcon = (map: TaskMap, sizeClass = 'w-6 h-6') => {
+    const IconComp = getCategoryIconComponent(map.icon || map.category, Network);
+    const theme = COLOR_MAP[map.color] || COLOR_MAP.purple;
+    return <IconComp className={`${sizeClass} ${theme.text}`} />;
+};
+
+export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
+    maps,
+    tasks = [],
+    onOpenMap,
+    onCreateMap,
