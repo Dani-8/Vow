@@ -43,3 +43,15 @@ export const TodaysTasksCard: React.FC<TodaysTasksCardProps> = ({
                             </button>
                         </div>
                     ) : (
+                        todayTasks.map((t, idx) => {
+                            const isCompleted = t.status === 'completed';
+                            return (
+                                <div
+                                    key={t._id}
+                                    className="neu-inset p-3 rounded-2xl flex items-center justify-between gap-3 group hover:border-[#549acb] transition-all"
+                                >
+                                    <div className="flex items-center space-x-3 min-w-0">
+                                        <button
+                                            onClick={(e) => {
+                                                e.stopPropagation();
+                                                onToggleComplete(t);
