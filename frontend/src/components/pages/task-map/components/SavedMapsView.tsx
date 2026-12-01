@@ -255,7 +255,6 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                                             {renderMapIcon(map, 'w-6 h-6')}
                                         </div>
 
-
                                         <div className="space-y-1">
                                             <div className="flex items-center space-x-2 flex-wrap">
                                                 <span className={`w-2.5 h-2.5 rounded-full ${theme.bg}`} />
@@ -549,4 +548,3 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
         </div>
     );
 };
-
