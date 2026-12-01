@@ -34,3 +34,12 @@ export const TodaysTasksCard: React.FC<TodaysTasksCardProps> = ({
                 <div className="space-y-2.5">
                     {todayTasks.length === 0 ? (
                         <div className="text-center py-6 text-xs text-[#717699] font-medium neu-inset rounded-2xl p-4">
+                            No tasks scheduled for today yet.
+                            <button
+                                onClick={onOpenCreateModal}
+                                className="block mx-auto mt-2 text-[#549acb] font-bold hover:underline"
+                            >
+                                + Add a Task for Today
+                            </button>
+                        </div>
+                    ) : (
