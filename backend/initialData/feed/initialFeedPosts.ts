@@ -88,3 +88,16 @@ Two 45-minute distraction-free blocks with a real timer consistently produces mo
             createdAt: daysAgo(3, baseDate).toISOString(),
             tags: ['focus', 'habits', 'productivity'],
         },
+        {
+            id: 'post_streak_win',
+            authorName: 'Marcus Sterling',
+            authorBadge: '30-Day Finisher',
+            category: 'win',
+            title: 'Completed My 30-Day TypeScript Mastery Sprint! 🏆',
+            content: `Just logged Day 30 without a single skipped day. Started from feeling intimidated by advanced generics and utility types to building a full enterprise compiler plugin. 
+
+The secret wasn't willpower—it was locking down 30 minutes every morning right after coffee before touching any emails. Onward to the next challenge!`,
+            likesCount: 176,
+            savesCount: 42,
+            createdAt: daysAgo(4, baseDate).toISOString(),
+            tags: ['challenge', 'coding', 'consistency'],
