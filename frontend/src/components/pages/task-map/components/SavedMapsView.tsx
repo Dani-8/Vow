@@ -346,4 +346,17 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                                                         >
                                                             <Trash2 className="w-3.5 h-3.5 text-rose-500" />
                                                             <span>Delete Map</span>
+                                                        </button>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+
+                                {/* Progress Bar */}
+                                <div className="space-y-1 pt-1">
+                                    <div className="flex items-center justify-between text-[10px] font-extrabold text-[#717699]">
+                                        <span>Roadmap Progress</span>
+                                        <span className="text-[#1a1c35]">{progress}%</span>
 
