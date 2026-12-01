@@ -79,3 +79,12 @@ Don't let your aspirations stay at stage one. Commit a date, map the roadmap, an
             authorName: 'Dr. Elena Vance',
             authorBadge: 'Deep Work Researcher',
             category: 'insight',
+            title: 'Why 45 Minutes of Flow Beats 6 Hours of Multitasking',
+            content: `Every time you switch tabs or glance at notifications, your brain suffers "attention residue". It takes up to 23 minutes to regain deep immersion. 
+
+Two 45-minute distraction-free blocks with a real timer consistently produces more high-value output than an entire day of fragmented half-working. Protect your focus window like your life depends on it.`,
+            likesCount: 99,
+            savesCount: 53,
+            createdAt: daysAgo(3, baseDate).toISOString(),
+            tags: ['focus', 'habits', 'productivity'],
+        },
