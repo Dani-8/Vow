@@ -112,3 +112,9 @@ The secret wasn't willpower—it was locking down 30 minutes every morning right
 
 If life gets in the way today, do at least the micro-version (even 5 minutes). Keep the identity alive so tomorrow isn't an uphill battle.`,
             likesCount: 121,
+            savesCount: 64,
+            createdAt: daysAgo(5, baseDate).toISOString(),
+            tags: ['discipline', 'momentum', 'resilience'],
+        },
+    ];
+}
