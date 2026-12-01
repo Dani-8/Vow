@@ -20,3 +20,14 @@ router.post('/', (req: Request, res: Response) => {
     if (!title || !content) {
         return res.status(400).json({ error: 'Title and content are required' });
     }
+
+    const newPost: BackendFeedPost = {
+        id: `post_${Date.now()}`,
+        authorName: authorName || 'Anonymous Builder',
+        authorBadge: authorBadge || 'Community Member',
+        category: category || 'formula',
+        title: title.trim(),
+        content: content.trim(),
+        likesCount: 1,
+        savesCount: 0,
+        createdAt: new Date().toISOString(),
