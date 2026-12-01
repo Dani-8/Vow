@@ -333,4 +333,17 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
                                                 )}
 
                                                 {onDeleteMap && (
+                                                    <div className="pt-1 border-t border-slate-300/60">
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setActiveMenuMapId(null);
+                                                                if (confirm(`Delete roadmap "${map.name}"?`)) {
+                                                                    onDeleteMap(map.id);
+                                                                }
+                                                            }}
+                                                            className="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-rose-600 hover:bg-rose-50 flex items-center space-x-2 transition-colors"
+                                                        >
+                                                            <Trash2 className="w-3.5 h-3.5 text-rose-500" />
+                                                            <span>Delete Map</span>
 
