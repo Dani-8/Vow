@@ -131,3 +131,12 @@ export function useFeedData() {
         }
     }, [savedIds]);
 
+    const handleShare = useCallback((postId: string, title: string) => {
+        try {
+            navigator.clipboard.writeText(`${title} - Shared from Vow Mindset Feed`);
+            setCopiedId(postId);
+            setTimeout(() => setCopiedId(null), 2500);
+        } catch {
+            // fallback
+        }
+    }, []);
