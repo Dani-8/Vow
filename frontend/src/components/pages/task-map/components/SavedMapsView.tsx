@@ -124,3 +124,13 @@ export const SavedMapsView: React.FC<SavedMapsViewProps> = ({
         0
     );
 
+    const calculateMapProgress = (map: TaskMap): number => {
+        if (!map.nodes || map.nodes.length === 0) return 0;
+        let sum = 0;
+        map.nodes.forEach((node) => {
+            const dynamic = getNodeDynamicStatusAndProgress(node, tasks);
+            sum += dynamic.progress;
+        });
+        return Math.round(sum / map.nodes.length);
+    };
+
