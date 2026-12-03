@@ -270,3 +270,14 @@ export const TaskMapCard: React.FC<TaskMapCardProps> = ({
                 </div>
             </div>
 
+            <div className="pt-2 border-t border-white/60 grid grid-cols-4 gap-2 text-center text-xs">
+                <div className="neu-inset p-2 rounded-xl">
+                    <span className="text-[10px] text-[#717699] font-bold block flex items-center justify-center space-x-1">
+                        <Briefcase className="w-3 h-3 text-[#549acb]" />
+                        <span>Nodes</span>
+                    </span>
+                    <span className="text-xs font-extrabold text-[#1a1c35]">
+                        {map.nodes.length}
+                    </span>
+                </div>
+
