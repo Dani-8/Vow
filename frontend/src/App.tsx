@@ -264,3 +264,9 @@ export default function App() {
               taskData.navigate(`/app/task/${getTaskSlug(found)}`);
             } else {
               navigateToView('home');
+            }
+          } else if (sourceType === 'challenge') {
+            const foundCh = challengeState.challenges.find(
+              (c) => c._id === sourceId || c.id === sourceId
+            );
+            if (foundCh) {
