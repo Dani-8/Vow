@@ -12,3 +12,11 @@ export const slugifyText = (text: string): string => {
 // -------------------- Tasks --------------------
 
 export const getTaskSlug = (task: Task): string => {
+  const shortId = task._id ? task._id.replace(/^task_/, '').slice(-5) : '';
+  if (!task.title) return task._id;
+  const slug = slugifyText(task.title);
+  return slug ? (shortId ? `${slug}-${shortId}` : slug) : task._id;
+};
+
+export const findTaskBySlugParam = (tasks: Task[], param: string): Task | undefined => {
+  const paramLower = param.toLowerCase();
