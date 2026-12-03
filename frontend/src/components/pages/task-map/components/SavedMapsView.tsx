@@ -1,30 +1,3 @@
-                                                            <span>Delete Map</span>
-                                                        </button>
-                                                    </div>
-                                                )}
-                                            </div>
-                                        )}
-                                    </div>
-                                </div>
-
-                                {/* Progress Bar */}
-                                <div className="space-y-1 pt-1">
-                                    <div className="flex items-center justify-between text-[10px] font-extrabold text-[#717699]">
-                                        <span>Roadmap Progress</span>
-                                        <span className="text-[#1a1c35]">{progress}%</span>
-                                    </div>
-                                    <div className="w-full h-1.5 bg-gray-200/80 rounded-full overflow-hidden">
-                                        <div
-                                            className={`h-full ${theme.bar} transition-all duration-500 rounded-full`}
-                                            style={{ width: `${progress}%` }}
-                                        />
-                                    </div>
-                                </div>
-
-                                <div className="pt-2 border-t border-white/60 grid grid-cols-4 gap-2 text-center text-xs">
-                                    <div className="neu-inset p-2 rounded-xl">
-                                        <span className="text-[10px] text-[#717699] font-bold block flex items-center justify-center space-x-1">
-                                            <Briefcase className="w-3 h-3 text-[#549acb]" />
                                             <span>Nodes</span>
                                         </span>
                                         <span className="text-xs font-extrabold text-[#1a1c35]">
