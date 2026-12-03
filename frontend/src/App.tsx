@@ -179,3 +179,9 @@ export default function App() {
               modalState.selectedTaskForDetail &&
               modalState.selectedTaskForDetail._id === t._id
             ) {
+              modalState.setSelectedTaskForDetail({ ...t, status: status as any });
+            }
+          })
+        }
+        onTogglePrivate={(task) =>
+          taskData.handleTogglePrivate(task, () =>
