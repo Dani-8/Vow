@@ -30,3 +30,9 @@ export default function App() {
   const {
     activeMap,
     navigateToMap,
+    navigateToMapById,
+    navigateToMapsList,
+  } = useTaskMapRouting(taskMaps);
+  const { createMap } = useCreateTaskMap(setTaskMaps, navigateToMap);
+  const { updateMap } = useUpdateTaskMap(setTaskMaps);
+  const { deleteMap } = useDeleteTaskMap(setTaskMaps, activeMap, navigateToMapsList);
