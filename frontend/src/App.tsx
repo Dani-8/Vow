@@ -143,3 +143,10 @@ export default function App() {
         } else {
           navigateToView(view);
         }
+      }}
+      onOpenCreateModal={modalState.openCreateTaskModal}
+      onOpenAuthModal={() => navigateToView('auth')}
+      onOpenProfileModal={() => setIsProfileModalOpen(true)}
+      onOpenPinModal={() => {
+        modalState.setIsPinModalOpen(true);
+        navigateToView('private');
