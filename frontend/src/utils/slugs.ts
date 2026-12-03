@@ -31,3 +31,8 @@ export const findTaskBySlugParam = (tasks: Task[], param: string): Task | undefi
 
 // -------------------- Challenges --------------------
 
+export const getChallengeSlug = (challenge: Challenge): string => {
+  const rawId = challenge.id || challenge._id || '';
+  const shortId = rawId.replace(/^challenge_/, '').slice(-5);
+  if (!challenge.title) return rawId;
+  const slug = slugifyText(challenge.title);
