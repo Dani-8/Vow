@@ -142,3 +142,8 @@ export const findMapBySlugParam = (
       const titleSlug = slugifyText(m.name);
       const shortId = getMapShortId(m).toLowerCase();
       const directSlug = `${titleSlug}-${shortId}`;
+
+      return (
+        m.id.toLowerCase() === paramLower ||
+        paramLower === directSlug ||
+        paramLower.endsWith(`-${shortId}`) ||
