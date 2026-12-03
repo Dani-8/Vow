@@ -108,3 +108,17 @@ export const TaskMapCard: React.FC<TaskMapCardProps> = ({
                 <Edit3 className="w-3.5 h-3.5 text-[#549acb]" />
                 <span>Edit Details</span>
             </button>
+
+            {onUpdateMap && (
+                <button
+                    type="button"
+                    onClick={() => {
+                        onCloseMenu();
+                        onUpdateMap({ ...map, isPrimary: !map.isPrimary });
+                    }}
+                    className="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-[#1a1c35] hover:bg-slate-200/60 flex items-center space-x-2 transition-colors"
+                >
+                    <Star className={`w-3.5 h-3.5 ${map.isPrimary ? 'text-amber-500 fill-amber-500' : 'text-[#717699]'}`} />
+                    <span>{map.isPrimary ? 'Remove Primary' : 'Set as Primary'}</span>
+                </button>
+            )}
