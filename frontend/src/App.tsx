@@ -289,3 +289,7 @@ export default function App() {
         onConfirmSwitch={confirmConflictSwitch}
       />
 
+      <FocusZenModeModal
+        isOpen={isZenModeOpen}
+        onClose={closeZenMode}
+      />
