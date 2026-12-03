@@ -67,3 +67,10 @@ export const generateRandom5CharId = (): string => {
   }
   return id;
 };
+
+export const hashStringTo5CharId = (str: string): string => {
+  let hash = 5381;
+  for (let i = 0; i < str.length; i++) {
+    hash = (hash * 33) ^ str.charCodeAt(i);
+  }
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
