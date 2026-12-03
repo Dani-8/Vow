@@ -319,3 +319,9 @@ export default function App() {
             await challengeState.logDay(currentCh._id, {
               dayNumber: calculatedDay,
               date: dateStr || new Date().toISOString().split('T')[0],
+              status: 'completed',
+              note: `Completed ${minutes}m deep focus session.`,
+              timeSpent: `${minutes}m`,
+            });
+          }
+        }}
