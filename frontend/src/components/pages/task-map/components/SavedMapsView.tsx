@@ -1,21 +1,3 @@
-                       }`}
-                            title="List View"
-                        >
-                            <List className="w-4 h-4" />
-                        </button>
-                    </div>
-
-                    <button
-                        onClick={onCreateMap}
-                        className="neu-button-primary px-4 py-2.5 rounded-2xl font-extrabold text-xs text-white shadow-md flex items-center space-x-2 hover:scale-105 transition-transform"
-                    >
-                        <Plus className="w-4 h-4" />
-                        <span>Create Map</span>
-                    </button>
-                </div>
-            </div>
-
-            {/* Map Cards Grid / List */}
             {viewMode === 'grid' ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     {filteredMaps.map((map, idx) => {
