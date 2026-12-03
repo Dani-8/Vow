@@ -216,3 +216,10 @@ export default function App() {
         onDeleteTaskMap={deleteMap}
       />
 
+      <GlobalModals
+        user={user}
+        activeView={activeView}
+        isTaskModalOpen={modalState.isTaskModalOpen}
+        onCloseTaskModal={() => modalState.setIsTaskModalOpen(false)}
+        onSubmitTask={async (data) => {
+          await taskData.handleCreateOrUpdateTask(
