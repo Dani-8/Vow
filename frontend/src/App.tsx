@@ -150,3 +150,10 @@ export default function App() {
       onOpenPinModal={() => {
         modalState.setIsPinModalOpen(true);
         navigateToView('private');
+      }}
+      onLogout={taskData.handleLogout}
+      onBypassAuth={handleBypassAuth}
+    >
+      <AppRouter
+        activeView={activeView}
+        location={taskData.location}
