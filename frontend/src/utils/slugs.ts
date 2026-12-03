@@ -147,3 +147,8 @@ export const findMapBySlugParam = (
         m.id.toLowerCase() === paramLower ||
         paramLower === directSlug ||
         paramLower.endsWith(`-${shortId}`) ||
+        paramLower === shortId
+      );
+    }) || null
+  );
+};
