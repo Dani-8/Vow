@@ -81,3 +81,10 @@ export default function App() {
             navigateToView('auth');
           } else {
             navigateToView('home');
+          }
+        }}
+        onOpenAuth={() => navigateToView('auth')}
+        onBypassAuth={handleBypassAuth}
+      />
+    );
+  }
