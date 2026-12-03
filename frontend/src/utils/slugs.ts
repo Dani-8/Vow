@@ -83,3 +83,11 @@ export const hashStringTo5CharId = (str: string): string => {
   return result;
 };
 
+export const getMapShortId = (map: TaskMap | string): string => {
+  const idStr = typeof map === 'string' ? map : map.id || '';
+  const nameStr = typeof map === 'string' ? '' : (map.name || '').toLowerCase().trim();
+  const cleaned = idStr.replace(/^map-/, '').trim().toLowerCase();
+
+  if (/^[a-z0-9]{5}$/.test(cleaned) && !/^\d+$/.test(cleaned)) {
+    return cleaned;
+  }
