@@ -202,3 +202,8 @@ export default function App() {
         onCreateChallenge={challengeState.createChallenge}
         onUpdateChallenge={challengeState.updateChallenge}
         onDeleteChallenge={challengeState.deleteChallenge}
+        onLogChallengeDay={challengeState.logDay}
+        onDeleteChallengeLog={challengeState.deleteLog}
+        onStartNextSprint={challengeState.startNextSprint}
+        onCompleteSprint={challengeState.completeSprint}
+        onUpdateSprintRule={challengeState.updateSprintRule}
