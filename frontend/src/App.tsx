@@ -228,3 +228,11 @@ export default function App() {
           );
           modalState.setIsTaskModalOpen(false);
         }}
+        editingTask={modalState.editingTask}
+        isPinModalOpen={modalState.isPinModalOpen}
+        onClosePinModal={() => modalState.setIsPinModalOpen(false)}
+        onSuccessPinUnlocked={async () => {
+          setIsPrivateUnlocked(true);
+          navigateToView('private');
+          try {
+            const privRes = await (await import('./api')).api.getPrivateTasks();
