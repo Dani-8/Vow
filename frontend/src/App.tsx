@@ -223,3 +223,8 @@ export default function App() {
         onCloseTaskModal={() => modalState.setIsTaskModalOpen(false)}
         onSubmitTask={async (data) => {
           await taskData.handleCreateOrUpdateTask(
+            data,
+            modalState.editingTask?._id
+          );
+          modalState.setIsTaskModalOpen(false);
+        }}
