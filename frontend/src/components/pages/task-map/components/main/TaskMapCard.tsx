@@ -76,3 +76,17 @@ const renderMapIcon = (map: TaskMap, sizeClass = 'w-6 h-6') => {
     const theme = COLOR_MAP[map.color] || COLOR_MAP.purple;
     return <IconComp className={`${sizeClass} ${theme.text}`} />;
 };
+
+export const TaskMapCard: React.FC<TaskMapCardProps> = ({
+    map,
+    progress,
+    viewMode,
+    isMenuOpen,
+    onToggleMenu,
+    onCloseMenu,
+    onOpenMap,
+    onEditMap,
+    onUpdateMap,
+    onDeleteMap,
+}) => {
+  
