@@ -130,3 +130,11 @@ export default function App() {
     <MainLayout
       user={user}
       stats={taskData.stats}
+      activeView={activeView}
+      sidebarCollapsed={taskData.sidebarCollapsed}
+      onToggleSidebarCollapse={() =>
+        taskData.setSidebarCollapsed(!taskData.sidebarCollapsed)
+      }
+      isPrivateUnlocked={taskData.isPrivateUnlocked}
+      onNavigate={(view) => {
+        if (view === 'private' && !taskData.isPrivateUnlocked) {
