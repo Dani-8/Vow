@@ -68,3 +68,11 @@ export default function App() {
     handleBypassAuth,
     refreshData,
     privateTasks,
+    setPrivateTasks,
+    setIsPrivateUnlocked,
+  } = taskData;
+
+  // Standalone Landing View
+  if (activeView === 'landing') {
+    return (
+      <LandingPage
