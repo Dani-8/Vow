@@ -47,3 +47,12 @@ export const findChallengeBySlugParam = (
   return challenges.find((c) => {
     const rawId = (c.id || c._id || '').toLowerCase();
     return (
+      (c.id && c.id.toLowerCase() === paramLower) ||
+      (c._id && c._id.toLowerCase() === paramLower) ||
+      getChallengeSlug(c).toLowerCase() === paramLower ||
+      (c.title && slugifyText(c.title) === paramLower) ||
+      (c.title && c.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') === paramLower) ||
+      (rawId && paramLower.endsWith(`-${rawId.slice(-5)}`))
+    );
+  });
+};
