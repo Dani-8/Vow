@@ -74,3 +74,12 @@ export const hashStringTo5CharId = (str: string): string => {
     hash = (hash * 33) ^ str.charCodeAt(i);
   }
   const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let result = '';
+  let val = Math.abs(hash);
+  for (let i = 0; i < 5; i++) {
+    result += chars[(val + i * 13) % chars.length];
+    val = Math.floor(val / chars.length) + (str.charCodeAt(i % str.length) || 1);
+  }
+  return result;
+};
+
