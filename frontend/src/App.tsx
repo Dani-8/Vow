@@ -195,3 +195,10 @@ export default function App() {
         onOpenPinModal={() => {
           modalState.setIsPinModalOpen(true);
           navigateToView('private');
+        }}
+        challenges={challengeState.challenges}
+        selectedChallenge={challengeState.selectedChallenge}
+        setSelectedChallenge={challengeState.setSelectedChallenge}
+        onCreateChallenge={challengeState.createChallenge}
+        onUpdateChallenge={challengeState.updateChallenge}
+        onDeleteChallenge={challengeState.deleteChallenge}
