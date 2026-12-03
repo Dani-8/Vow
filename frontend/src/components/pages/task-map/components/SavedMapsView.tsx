@@ -1,11 +1,3 @@
-        bar: 'bg-[#549acb]',
-    },
-    indigo: {
-        border: 'border-l-indigo-500',
-        bg: 'bg-indigo-500/10',
-        text: 'text-indigo-600',
-        iconBg: 'bg-indigo-100 text-indigo-600',
-        bar: 'bg-indigo-600',
     },
 };
 
