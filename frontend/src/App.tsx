@@ -20,3 +20,7 @@ import { FocusZenModeModal } from './components/pages/home/components/FocusZenMo
 import { useFocusTimer } from './context/FocusTimerContext';
 import { getTaskSlug, getChallengeSlug } from './utils/slugs';
 import { PrivateKeySignupModal } from './components/modals/PrivateKeySignupModal';
+import { AccountProfileModal } from './components/modals/AccountProfileModal';
+
+export default function App() {
+  const taskData = useTaskData();
