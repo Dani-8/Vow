@@ -138,3 +138,8 @@ export default function App() {
       isPrivateUnlocked={taskData.isPrivateUnlocked}
       onNavigate={(view) => {
         if (view === 'private' && !taskData.isPrivateUnlocked) {
+          modalState.setIsPinModalOpen(true);
+          navigateToView('private');
+        } else {
+          navigateToView(view);
+        }
