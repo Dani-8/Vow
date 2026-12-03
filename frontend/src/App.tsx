@@ -24,3 +24,9 @@ import { AccountProfileModal } from './components/modals/AccountProfileModal';
 
 export default function App() {
   const taskData = useTaskData();
+  const modalState = useModalState();
+  const challengeState = useChallenges(taskData.user);
+  const { maps: taskMaps, setMaps: setTaskMaps } = useFetchTaskMaps(taskData.user);
+  const {
+    activeMap,
+    navigateToMap,
