@@ -185,3 +185,8 @@ export default function App() {
         }
         onTogglePrivate={(task) =>
           taskData.handleTogglePrivate(task, () =>
+            modalState.setIsPinModalOpen(true)
+          )
+        }
+        onEditTask={modalState.openEditTaskModal}
+        onDeleteTask={taskData.handleDeleteTask}
