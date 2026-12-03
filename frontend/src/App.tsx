@@ -88,3 +88,9 @@ export default function App() {
       />
     );
   }
+
+  // Standalone Auth View
+  if (activeView === 'auth') {
+    return (
+      <>
+        <AuthPage
