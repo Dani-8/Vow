@@ -143,3 +143,31 @@ export const TaskMapCard: React.FC<TaskMapCardProps> = ({
         </div>
     );
 
+    if (viewMode === 'list') {
+        return (
+            <div
+                onClick={() => onOpenMap(map.id)}
+                className={`neu-card p-4 rounded-2xl border-l-4 ${theme.border} cursor-pointer hover:scale-[1.005] transition-all flex items-center justify-between gap-4`}
+            >
+                <div className="flex items-center space-x-3 min-w-0">
+                    <div className="w-10 h-10 rounded-xl neu-inset flex items-center justify-center shrink-0">
+                        {renderMapIcon(map, 'w-5 h-5')}
+                    </div>
+                    <div className="min-w-0">
+                        <div className="flex items-center space-x-2">
+                            <h4 className="text-sm font-black text-[#1a1c35] truncate">{map.name}</h4>
+                            {map.category && (
+                                <span className="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-[#E0E5EC] neu-badge text-[#717699] uppercase tracking-wider shrink-0">
+                                    {map.category}
+                                </span>
+                            )}
+                            {map.isSample && (
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-100/80 text-amber-800 border border-amber-200/80 shrink-0">
+                                    Sample • Can Delete
+                                </span>
+                            )}
+                        </div>
+                        <p className="text-xs text-[#717699] truncate font-medium">{map.description}</p>
+                    </div>
+                </div>
+
