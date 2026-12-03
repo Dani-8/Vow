@@ -157,3 +157,10 @@ export default function App() {
       <AppRouter
         activeView={activeView}
         location={taskData.location}
+        user={user}
+        tasks={taskData.tasks}
+        privateTasks={privateTasks}
+        filteredTasks={taskData.filteredTasks}
+        stats={taskData.stats}
+        isPrivateUnlocked={taskData.isPrivateUnlocked}
+        selectedTaskForDetail={modalState.selectedTaskForDetail}
