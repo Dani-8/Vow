@@ -250,3 +250,11 @@ export default function App() {
           setUser(loggedUser);
           await refreshData();
           navigateToView('visible');
+        }}
+      />
+
+      <GlobalFloatingTimerBar
+        activeView={activeView}
+        onNavigateToTarget={(sourceType, sourceId) => {
+          if (sourceType === 'task') {
+            const allTasks = [...taskData.tasks, ...privateTasks];
