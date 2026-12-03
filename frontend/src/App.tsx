@@ -10,3 +10,9 @@ import { useDeleteTaskMap } from './components/pages/task-map/hooks/useDeleteTas
 
 import { LandingPage } from './components/pages/landing/LandingPage';
 import { AuthPage } from './components/pages/auth/AuthPage';
+import { MainLayout } from './components/layout/MainLayout';
+import { AppRouter } from './components/pages/router/AppRouter';
+import { GlobalModals } from './components/modals/GlobalModals';
+import { GlobalFloatingTimerBar } from './components/common/GlobalFloatingTimerBar';
+import { FocusFinishedModal } from './components/modals/FocusFinishedModal';
+import { ActiveTimerConflictModal } from './components/modals/ActiveTimerConflictModal';
