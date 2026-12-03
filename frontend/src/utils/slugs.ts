@@ -36,3 +36,9 @@ export const getChallengeSlug = (challenge: Challenge): string => {
   const shortId = rawId.replace(/^challenge_/, '').slice(-5);
   if (!challenge.title) return rawId;
   const slug = slugifyText(challenge.title);
+  return slug ? (shortId ? `${slug}-${shortId}` : slug) : rawId;
+};
+
+export const findChallengeBySlugParam = (
+  challenges: Challenge[],
+  param: string
