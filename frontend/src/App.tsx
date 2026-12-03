@@ -190,3 +190,8 @@ export default function App() {
         }
         onEditTask={modalState.openEditTaskModal}
         onDeleteTask={taskData.handleDeleteTask}
+        onOpenAIAssist={modalState.openAIAssistModal}
+        onOpenCreateModal={modalState.openCreateTaskModal}
+        onOpenPinModal={() => {
+          modalState.setIsPinModalOpen(true);
+          navigateToView('private');
