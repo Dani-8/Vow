@@ -126,3 +126,9 @@ export const normalizeTaskMaps = (loaded: TaskMap[]): TaskMap[] => {
         !/^\d+$/.test(stripped);
       return {
         ...m,
+        id: hasProperId ? m.id : `map-${shortId}`,
+      };
+    });
+};
+
+export const findMapBySlugParam = (
