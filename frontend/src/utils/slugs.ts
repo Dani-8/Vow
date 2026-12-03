@@ -56,3 +56,9 @@ export const findChallengeBySlugParam = (
     );
   });
 };
+
+// -------------------- Task Maps --------------------
+
+export const generateRandom5CharId = (): string => {
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let id = '';
