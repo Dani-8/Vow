@@ -50,3 +50,12 @@ export default function App() {
   } = useFocusTimer();
 
   const [isProfileModalOpen, setIsProfileModalOpen] = React.useState(false);
+  const [newSignupKeyModal, setNewSignupKeyModal] = React.useState<{
+    isOpen: boolean;
+    user: any;
+    recoveryKey: string;
+  }>({
+    isOpen: false,
+    user: null,
+    recoveryKey: '',
+  });
