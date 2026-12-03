@@ -197,3 +197,45 @@ export const TaskMapCard: React.FC<TaskMapCardProps> = ({
             </div>
         );
     }
+
+    return (
+        <div
+            onClick={() => onOpenMap(map.id)}
+            className={`neu-card p-6 rounded-3xl border-l-4 ${theme.border} cursor-pointer hover:scale-[1.01] transition-all space-y-4 group relative overflow-hidden`}
+        >
+            <div className="flex items-start justify-between">
+                <div className="flex items-center space-x-4">
+                    <div className="w-14 h-14 rounded-2xl neu-inset p-2.5 flex items-center justify-center bg-[#E0E5EC] shrink-0 group-hover:scale-105 transition-transform">
+                        {renderMapIcon(map, 'w-6 h-6')}
+                    </div>
+
+                    <div className="space-y-1">
+                        <div className="flex items-center space-x-2 flex-wrap">
+                            <span className={`w-2.5 h-2.5 rounded-full ${theme.bg}`} />
+                            <h3 className="text-base font-black text-[#1a1c35] group-hover:text-[#549acb] transition-colors">
+                                {map.name}
+                            </h3>
+                            {map.category && (
+                                <span className="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-[#E0E5EC] neu-badge text-[#717699] uppercase tracking-wider">
+                                    {map.category}
+                                </span>
+                            )}
+                            {map.isPrimary && (
+                                <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 border border-purple-200">
+                                    Primary
+                                </span>
+                            )}
+                            {map.isSample && (
+                                <span
+                                    title="Starter sample roadmap — edit or delete anytime"
+                                    className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-100/80 text-amber-800 border border-amber-200/80 shrink-0"
+                                >
+                                    Sample • Can Delete
+                                </span>
+                            )}
+                        </div>
+                        <p className="text-xs text-[#717699] line-clamp-2 font-medium">
+                            {map.description}
+                        </p>
+                    </div>
+                </div>
