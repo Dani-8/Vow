@@ -1,34 +1,3 @@
-            {viewMode === 'grid' ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    {filteredMaps.map((map, idx) => {
-                        const theme = COLOR_MAP[map.color] || COLOR_MAP.purple;
-                        const criticalCount = map.connections.filter((c) => c.isCritical).length;
-                        const progress = calculateMapProgress(map);
-
-                        return (
-                            <div
-                                key={map.id}
-                                onClick={() => onOpenMap(map.id)}
-                                className={`neu-card p-6 rounded-3xl border-l-4 ${theme.border} cursor-pointer hover:scale-[1.01] transition-all space-y-4 group relative overflow-hidden`}
-                            >
-                                <div className="flex items-start justify-between">
-                                    <div className="flex items-center space-x-4">
-                                        <div className="w-14 h-14 rounded-2xl neu-inset p-2.5 flex items-center justify-center bg-[#E0E5EC] shrink-0 group-hover:scale-105 transition-transform">
-                                            {renderMapIcon(map, 'w-6 h-6')}
-                                        </div>
-
-                                        <div className="space-y-1">
-                                            <div className="flex items-center space-x-2 flex-wrap">
-                                                <span className={`w-2.5 h-2.5 rounded-full ${theme.bg}`} />
-                                                <h3 className="text-base font-black text-[#1a1c35] group-hover:text-[#549acb] transition-colors">
-                                                    {map.name}
-                                                </h3>
-                                                {map.category && (
-                                                    <span className="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-[#E0E5EC] neu-badge text-[#717699] uppercase tracking-wider">
-                                                        {map.category}
-                                                    </span>
-                                                )}
-                                                {map.isPrimary && (
                                                     <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 border border-purple-200">
                                                         Primary
                                                     </span>
