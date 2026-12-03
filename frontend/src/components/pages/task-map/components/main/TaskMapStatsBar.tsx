@@ -58,3 +58,12 @@ export const TaskMapStatsBar: React.FC<TaskMapStatsBarProps> = ({ maps }) => {
                     <AlertTriangle className="w-5 h-5" />
                 </div>
                 <div>
+                    <span className="text-[10px] font-extrabold text-[#717699] uppercase block">
+                        Critical Paths
+                    </span>
+                    <span className="text-xl font-black text-rose-600">{totalCriticalPaths}</span>
+                </div>
+            </div>
+        </div>
+    );
+};
