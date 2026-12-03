@@ -300,3 +300,17 @@ export const TaskMapCard: React.FC<TaskMapCardProps> = ({
                         {criticalCount}
                     </span>
                 </div>
+
+                <div className="neu-inset p-2 rounded-xl">
+                    <span className="text-[10px] text-[#717699] font-bold block flex items-center justify-center space-x-1">
+                        <Clock className="w-3 h-3 text-[#717699]" />
+                        <span>Updated</span>
+                    </span>
+                    <span className="text-[11px] font-bold text-[#1a1c35]">
+                        {map.updatedAt}
+                    </span>
+                </div>
+            </div>
+        </div>
+    );
+};
