@@ -76,3 +76,8 @@ export default function App() {
   if (activeView === 'landing') {
     return (
       <LandingPage
+        onEnterApp={() => {
+          if (!user) {
+            navigateToView('auth');
+          } else {
+            navigateToView('home');
