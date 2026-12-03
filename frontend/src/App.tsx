@@ -94,3 +94,9 @@ export default function App() {
     return (
       <>
         <AuthPage
+          onSuccess={async (loggedUser, token, recoveryKey) => {
+            setUser(loggedUser);
+            await refreshData();
+            if (recoveryKey) {
+              // Newly registered account: show the "Save Your Private Key" modal first
+              setNewSignupKeyModal({
