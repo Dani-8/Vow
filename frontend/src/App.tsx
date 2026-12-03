@@ -106,3 +106,10 @@ export default function App() {
               });
             } else {
               navigateToView('home');
+            }
+          }}
+          onBypass={handleBypassAuth}
+          onBackToHome={() => navigateToView('landing')}
+        />
+
+        {/* Modal shown immediately on registration */}
