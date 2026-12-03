@@ -97,3 +97,8 @@ export const getMapShortId = (map: TaskMap | string): string => {
     if (/^[a-z0-9]{5}$/.test(tail) && !/^\d+$/.test(tail)) {
       return tail;
     }
+  }
+
+  return hashStringTo5CharId(`${idStr}_${nameStr}`);
+};
+
