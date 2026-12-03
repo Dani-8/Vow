@@ -102,3 +102,8 @@ export const getMapShortId = (map: TaskMap | string): string => {
   return hashStringTo5CharId(`${idStr}_${nameStr}`);
 };
 
+export const generateShortAlphanumericId = (seed?: string): string => {
+  if (seed) return getMapShortId(seed);
+  return generateRandom5CharId();
+};
+
