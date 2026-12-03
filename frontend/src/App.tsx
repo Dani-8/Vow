@@ -171,3 +171,11 @@ export default function App() {
         setFilter={taskData.setFilter}
         navigate={taskData.navigate}
         navigateToView={navigateToView}
+        setIsPrivateUnlocked={setIsPrivateUnlocked}
+        onCheckInToday={taskData.handleDirectCheckIn}
+        onToggleComplete={(task) =>
+          taskData.handleToggleComplete(task, (t, status) => {
+            if (
+              modalState.selectedTaskForDetail &&
+              modalState.selectedTaskForDetail._id === t._id
+            ) {
