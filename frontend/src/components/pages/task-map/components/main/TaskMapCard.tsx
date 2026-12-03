@@ -171,3 +171,29 @@ export const TaskMapCard: React.FC<TaskMapCardProps> = ({
                     </div>
                 </div>
 
+                <div className="flex items-center space-x-4 shrink-0">
+                    <div className="hidden sm:flex items-center space-x-5 text-xs font-extrabold">
+                        <span className="text-purple-600">{progress}% complete</span>
+                        <span className="text-[#1a1c35]">{map.nodes.length} nodes</span>
+                        <span className="text-emerald-600">{map.connections.length} links</span>
+                        <span className="text-[#717699] text-[11px]">{map.updatedAt}</span>
+                    </div>
+
+                    <div className="relative">
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onToggleMenu();
+                            }}
+                            className="p-1.5 rounded-xl neu-button text-[#717699] hover:text-[#1a1c35] transition-all hover:scale-105"
+                            title="Map options"
+                        >
+                            <MoreVertical className="w-4 h-4" />
+                        </button>
+                        {actionMenu}
+                    </div>
+                </div>
+            </div>
+        );
+    }
