@@ -70,3 +70,9 @@ const COLOR_MAP: Record<string, { border: string; bg: string; text: string; icon
         bar: 'bg-indigo-600',
     },
 };
+
+const renderMapIcon = (map: TaskMap, sizeClass = 'w-6 h-6') => {
+    const IconComp = getCategoryIconComponent(map.icon || map.category, Network);
+    const theme = COLOR_MAP[map.color] || COLOR_MAP.purple;
+    return <IconComp className={`${sizeClass} ${theme.text}`} />;
+};
