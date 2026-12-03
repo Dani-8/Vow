@@ -306,3 +306,11 @@ export default function App() {
               if (
                 modalState.selectedTaskForDetail &&
                 modalState.selectedTaskForDetail._id === t._id
+              ) {
+                modalState.setSelectedTaskForDetail({ ...t, status: status as any });
+              }
+            });
+          }
+        }}
+        onLogChallenge={async (challengeId, minutes, dayNumber, dateStr) => {
+          const currentCh = challengeState.challenges.find((c) => c._id === challengeId || c.id === challengeId);
