@@ -16,3 +16,7 @@ import { GlobalModals } from './components/modals/GlobalModals';
 import { GlobalFloatingTimerBar } from './components/common/GlobalFloatingTimerBar';
 import { FocusFinishedModal } from './components/modals/FocusFinishedModal';
 import { ActiveTimerConflictModal } from './components/modals/ActiveTimerConflictModal';
+import { FocusZenModeModal } from './components/pages/home/components/FocusZenModeModal';
+import { useFocusTimer } from './context/FocusTimerContext';
+import { getTaskSlug, getChallengeSlug } from './utils/slugs';
+import { PrivateKeySignupModal } from './components/modals/PrivateKeySignupModal';
