@@ -20,3 +20,7 @@ export const getTaskSlug = (task: Task): string => {
 
 export const findTaskBySlugParam = (tasks: Task[], param: string): Task | undefined => {
   const paramLower = param.toLowerCase();
+  return tasks.find(
+    (t) =>
+      t._id === param ||
+      getTaskSlug(t).toLowerCase() === paramLower ||
