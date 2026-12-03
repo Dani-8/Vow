@@ -6,3 +6,7 @@ import { useFetchTaskMaps } from './components/pages/task-map/hooks/useFetchTask
 import { useTaskMapRouting } from './components/pages/task-map/hooks/useTaskMapRouting';
 import { useCreateTaskMap } from './components/pages/task-map/hooks/useCreateTaskMap';
 import { useUpdateTaskMap } from './components/pages/task-map/hooks/useUpdateTaskMap';
+import { useDeleteTaskMap } from './components/pages/task-map/hooks/useDeleteTaskMap';
+
+import { LandingPage } from './components/pages/landing/LandingPage';
+import { AuthPage } from './components/pages/auth/AuthPage';
