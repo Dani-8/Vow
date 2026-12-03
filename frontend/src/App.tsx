@@ -207,3 +207,12 @@ export default function App() {
         onStartNextSprint={challengeState.startNextSprint}
         onCompleteSprint={challengeState.completeSprint}
         onUpdateSprintRule={challengeState.updateSprintRule}
+        taskMaps={taskMaps}
+        activeTaskMap={activeMap}
+        onOpenTaskMap={navigateToMapById}
+        onBackToTaskMaps={navigateToMapsList}
+        onCreateTaskMap={createMap}
+        onUpdateTaskMap={updateMap}
+        onDeleteTaskMap={deleteMap}
+      />
+
