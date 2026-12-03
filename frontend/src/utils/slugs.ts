@@ -107,3 +107,7 @@ export const generateShortAlphanumericId = (seed?: string): string => {
   return generateRandom5CharId();
 };
 
+export const getMapSlug = (map: TaskMap): string => {
+  const shortId = getMapShortId(map);
+  if (!map.name) return map.id;
+  const slug = slugifyText(map.name);
