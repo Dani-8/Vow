@@ -1,14 +1,4 @@
-                            onClick={() => setViewMode('grid')}
-                            className={`p-1.5 rounded-xl transition-all ${viewMode === 'grid' ? 'neu-button text-[#549acb]' : 'text-[#717699]'
-                                }`}
-                            title="Grid View"
-                        >
-                            <LayoutGrid className="w-4 h-4" />
-                        </button>
-                        <button
-                            onClick={() => setViewMode('list')}
-                            className={`p-1.5 rounded-xl transition-all ${viewMode === 'list' ? 'neu-button text-[#549acb]' : 'text-[#717699]'
-                                }`}
+                       }`}
                             title="List View"
                         >
                             <List className="w-4 h-4" />
