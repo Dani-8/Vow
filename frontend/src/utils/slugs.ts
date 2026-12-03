@@ -111,3 +111,12 @@ export const getMapSlug = (map: TaskMap): string => {
   const shortId = getMapShortId(map);
   if (!map.name) return map.id;
   const slug = slugifyText(map.name);
+  return slug ? `${slug}-${shortId}` : map.id;
+};
+
+export const normalizeTaskMaps = (loaded: TaskMap[]): TaskMap[] => {
+  return loaded
+    .filter((m) => !!m && !!m.name)
+    .map((m) => {
+      const shortId = getMapShortId(m);
+      const stripped = m.id.replace(/^map-/, '');
