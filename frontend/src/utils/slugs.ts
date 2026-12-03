@@ -91,3 +91,9 @@ export const getMapShortId = (map: TaskMap | string): string => {
   if (/^[a-z0-9]{5}$/.test(cleaned) && !/^\d+$/.test(cleaned)) {
     return cleaned;
   }
+
+  if (cleaned.length >= 5) {
+    const tail = cleaned.slice(-5);
+    if (/^[a-z0-9]{5}$/.test(tail) && !/^\d+$/.test(tail)) {
+      return tail;
+    }
