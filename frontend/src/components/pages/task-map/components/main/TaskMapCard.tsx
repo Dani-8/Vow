@@ -89,4 +89,22 @@ export const TaskMapCard: React.FC<TaskMapCardProps> = ({
     onUpdateMap,
     onDeleteMap,
 }) => {
-  
+    const theme = COLOR_MAP[map.color] || COLOR_MAP.purple;
+    const criticalCount = map.connections.filter((c) => c.isCritical).length;
+
+    const actionMenu = isMenuOpen && (
+        <div
+            onClick={(e) => e.stopPropagation()}
+            className={`absolute right-0 ${viewMode === 'grid' ? 'top-10' : 'top-9'} z-30 w-44 p-1.5 rounded-2xl neu-card bg-[#E0E5EC] border border-white/80 shadow-xl animate-in fade-in zoom-in-95 duration-150 space-y-1`}
+        >
+            <button
+                type="button"
+                onClick={() => {
+                    onCloseMenu();
+                    onEditMap(map);
+                }}
+                className="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-[#1a1c35] hover:bg-slate-200/60 flex items-center space-x-2 transition-colors"
+            >
+                <Edit3 className="w-3.5 h-3.5 text-[#549acb]" />
+                <span>Edit Details</span>
+            </button>
