@@ -43,3 +43,10 @@ export default function App() {
     activeSession,
     isConflictModalOpen,
     conflictPendingSession,
+    closeConflictModal,
+    confirmConflictSwitch,
+    isZenModeOpen,
+    closeZenMode,
+  } = useFocusTimer();
+
+  const [isProfileModalOpen, setIsProfileModalOpen] = React.useState(false);
