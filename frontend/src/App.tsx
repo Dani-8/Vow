@@ -270,3 +270,8 @@ export default function App() {
               (c) => c._id === sourceId || c.id === sourceId
             );
             if (foundCh) {
+              challengeState.setSelectedChallenge(foundCh);
+              navigateToView('challenge-detail', getChallengeSlug(foundCh));
+            } else {
+              navigateToView('challenges');
+            }
