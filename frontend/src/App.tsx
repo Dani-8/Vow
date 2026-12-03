@@ -36,3 +36,10 @@ export default function App() {
   const { createMap } = useCreateTaskMap(setTaskMaps, navigateToMap);
   const { updateMap } = useUpdateTaskMap(setTaskMaps);
   const { deleteMap } = useDeleteTaskMap(setTaskMaps, activeMap, navigateToMapsList);
+  const {
+    isFinishedModalOpen,
+    closeFinishedModal,
+    justFinishedSession,
+    activeSession,
+    isConflictModalOpen,
+    conflictPendingSession,
