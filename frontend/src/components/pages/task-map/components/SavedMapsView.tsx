@@ -1,34 +1,3 @@
-                                                    <Edit3 className="w-3.5 h-3.5 text-[#549acb]" />
-                                                    <span>Edit Details</span>
-                                                </button>
-
-                                                {onUpdateMap && (
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => {
-                                                            setActiveMenuMapId(null);
-                                                            onUpdateMap({ ...map, isPrimary: !map.isPrimary });
-                                                        }}
-                                                        className="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-[#1a1c35] hover:bg-slate-200/60 flex items-center space-x-2 transition-colors"
-                                                    >
-                                                        <Star className={`w-3.5 h-3.5 ${map.isPrimary ? 'text-amber-500 fill-amber-500' : 'text-[#717699]'}`} />
-                                                        <span>{map.isPrimary ? 'Remove Primary' : 'Set as Primary'}</span>
-                                                    </button>
-                                                )}
-
-                                                {onDeleteMap && (
-                                                    <div className="pt-1 border-t border-slate-300/60">
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => {
-                                                                setActiveMenuMapId(null);
-                                                                if (confirm(`Delete roadmap "${map.name}"?`)) {
-                                                                    onDeleteMap(map.id);
-                                                                }
-                                                            }}
-                                                            className="w-full px-3 py-2 rounded-xl text-left text-xs font-bold text-rose-600 hover:bg-rose-50 flex items-center space-x-2 transition-colors"
-                                                        >
-                                                            <Trash2 className="w-3.5 h-3.5 text-rose-500" />
                                                             <span>Delete Map</span>
                                                         </button>
                                                     </div>
