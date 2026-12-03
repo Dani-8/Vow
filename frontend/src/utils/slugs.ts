@@ -42,3 +42,8 @@ export const getChallengeSlug = (challenge: Challenge): string => {
 export const findChallengeBySlugParam = (
   challenges: Challenge[],
   param: string
+): Challenge | undefined => {
+  const paramLower = param.toLowerCase();
+  return challenges.find((c) => {
+    const rawId = (c.id || c._id || '').toLowerCase();
+    return (
