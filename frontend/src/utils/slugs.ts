@@ -24,3 +24,10 @@ export const findTaskBySlugParam = (tasks: Task[], param: string): Task | undefi
     (t) =>
       t._id === param ||
       getTaskSlug(t).toLowerCase() === paramLower ||
+      t.title.toLowerCase() === paramLower ||
+      slugifyText(t.title) === paramLower
+  );
+};
+
+// -------------------- Challenges --------------------
+
