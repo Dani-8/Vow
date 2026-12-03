@@ -132,3 +132,13 @@ export const normalizeTaskMaps = (loaded: TaskMap[]): TaskMap[] => {
 };
 
 export const findMapBySlugParam = (
+  maps: TaskMap[],
+  param: string | null
+): TaskMap | null => {
+  if (!param) return null;
+  const paramLower = param.toLowerCase();
+  return (
+    maps.find((m) => {
+      const titleSlug = slugifyText(m.name);
+      const shortId = getMapShortId(m).toLowerCase();
+      const directSlug = `${titleSlug}-${shortId}`;
