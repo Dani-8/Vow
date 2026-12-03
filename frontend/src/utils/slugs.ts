@@ -120,3 +120,9 @@ export const normalizeTaskMaps = (loaded: TaskMap[]): TaskMap[] => {
     .map((m) => {
       const shortId = getMapShortId(m);
       const stripped = m.id.replace(/^map-/, '');
+      const hasProperId =
+        m.id.startsWith('map-') &&
+        /^[a-z0-9]{5}$/i.test(stripped) &&
+        !/^\d+$/.test(stripped);
+      return {
+        ...m,
