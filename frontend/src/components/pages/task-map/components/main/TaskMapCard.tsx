@@ -255,3 +255,18 @@ export const TaskMapCard: React.FC<TaskMapCardProps> = ({
                     {actionMenu}
                 </div>
             </div>
+
+            {/* Progress Bar */}
+            <div className="space-y-1 pt-1">
+                <div className="flex items-center justify-between text-[10px] font-extrabold text-[#717699]">
+                    <span>Roadmap Progress</span>
+                    <span className="text-[#1a1c35]">{progress}%</span>
+                </div>
+                <div className="w-full h-1.5 bg-gray-200/80 rounded-full overflow-hidden">
+                    <div
+                        className={`h-full ${theme.bar} transition-all duration-500 rounded-full`}
+                        style={{ width: `${progress}%` }}
+                    />
+                </div>
+            </div>
+
