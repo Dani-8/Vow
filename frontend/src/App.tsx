@@ -293,3 +293,10 @@ export default function App() {
         isOpen={isZenModeOpen}
         onClose={closeZenMode}
       />
+
+      <FocusFinishedModal
+        isOpen={isFinishedModalOpen}
+        onClose={closeFinishedModal}
+        session={justFinishedSession}
+        onCompleteTask={(taskId) => {
+          const allTasks = [...taskData.tasks, ...privateTasks];
