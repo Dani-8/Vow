@@ -164,3 +164,10 @@ export default function App() {
         stats={taskData.stats}
         isPrivateUnlocked={taskData.isPrivateUnlocked}
         selectedTaskForDetail={modalState.selectedTaskForDetail}
+        setSelectedTaskForDetail={modalState.setSelectedTaskForDetail}
+        searchQuery={taskData.searchQuery}
+        setSearchQuery={taskData.setSearchQuery}
+        filter={taskData.filter}
+        setFilter={taskData.setFilter}
+        navigate={taskData.navigate}
+        navigateToView={navigateToView}
