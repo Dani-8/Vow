@@ -136,3 +136,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   setSelectedChallenge,
   onCreateChallenge,
   onUpdateChallenge,
+  onDeleteChallenge,
+  onLogChallengeDay,
+  onDeleteChallengeLog,
