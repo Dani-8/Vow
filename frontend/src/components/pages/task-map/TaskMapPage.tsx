@@ -51,3 +51,20 @@ export const TaskMapPage: React.FC<TaskMapPageProps> = ({
     window.addEventListener('click', handleClickOutside);
     return () => window.removeEventListener('click', handleClickOutside);
   }, []);
+
+  useEffect(() => {
+    const handleSubtaskUpdate = () => setTick((t) => t + 1);
+    window.addEventListener(SUBTASKS_UPDATED_EVENT, handleSubtaskUpdate);
+    return () => {
+      window.removeEventListener(SUBTASKS_UPDATED_EVENT, handleSubtaskUpdate);
+    };
+  }, []);
+
+  const calculateMapProgress = (map: TaskMap): number => {
+    if (!map.nodes || map.nodes.length === 0) return 0;
+    let sum = 0;
+    map.nodes.forEach((node) => {
+      const dynamic = getNodeDynamicStatusAndProgress(node, tasks);
+      sum += dynamic.progress;
+    });
+    return Math.round(sum / map.nodes.length);
