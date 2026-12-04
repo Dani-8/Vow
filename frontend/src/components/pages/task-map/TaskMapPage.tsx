@@ -104,3 +104,13 @@ export const TaskMapPage: React.FC<TaskMapPageProps> = ({
             onViewModeChange={setViewMode}
             onCreateMap={() => setIsCreateModalOpen(true)}
           />
+
+          <div
+            className={
+              viewMode === 'grid'
+                ? 'grid grid-cols-1 md:grid-cols-2 gap-5'
+                : 'space-y-3'
+            }
+          >
+            {filteredMaps.map((map) => (
+              <TaskMapCard
