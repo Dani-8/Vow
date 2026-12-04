@@ -29,3 +29,14 @@ interface TaskMapPageProps {
   onUpdateMap: (updatedMap: TaskMap) => void;
   onDeleteMap: (mapId: string) => void;
 }
+
+export const TaskMapPage: React.FC<TaskMapPageProps> = ({
+  maps,
+  tasks,
+  onOpenMap,
+  onCreateMap,
+  onUpdateMap,
+  onDeleteMap,
+}) => {
+  const [searchQuery, setSearchQuery] = useState('');
+ 
