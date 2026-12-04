@@ -238,3 +238,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   }
 
   if (activeView === 'stats') {
+    return (
+      <StatsView
+        stats={stats}
+        tasks={tasks}
+        privateTasks={privateTasks}
