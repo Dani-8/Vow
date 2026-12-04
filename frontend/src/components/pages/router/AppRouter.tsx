@@ -227,3 +227,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   }
 
   if (activeView === 'feed-post' || location.pathname.startsWith('/app/feed/')) {
+    const postIdParam = decodeURIComponent(location.pathname.replace('/app/feed/', ''));
+    return (
+      <FeedPostPageWrapper
+        postId={postIdParam}
