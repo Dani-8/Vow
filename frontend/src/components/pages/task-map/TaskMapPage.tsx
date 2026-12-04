@@ -39,4 +39,15 @@ export const TaskMapPage: React.FC<TaskMapPageProps> = ({
   onDeleteMap,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
- 
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [activeMenuMapId, setActiveMenuMapId] = useState<string | null>(null);
+  const [editingMap, setEditingMap] = useState<TaskMap | null>(null);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isLearnModalOpen, setIsLearnModalOpen] = useState(false);
+  const [, setTick] = useState(0);
+
+  useEffect(() => {
+    const handleClickOutside = () => setActiveMenuMapId(null);
+    window.addEventListener('click', handleClickOutside);
+    return () => window.removeEventListener('click', handleClickOutside);
+  }, []);
