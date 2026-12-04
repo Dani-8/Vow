@@ -196,3 +196,12 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           }
         }}
       />
+    );
+  }
+
+  if (activeView === 'home') {
+    return (
+      <HomeView
+        tasks={tasks}
+        stats={stats}
+        onToggleComplete={onToggleComplete}
