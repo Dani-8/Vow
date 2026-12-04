@@ -71,3 +71,6 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                             const mapSlug = getMapSlug(map);
 
                             return (
+                                <div
+                                    key={map._id || map.id}
+                                    onClick={() => onNavigateToView?.('task-map', mapSlug)}
