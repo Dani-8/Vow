@@ -205,3 +205,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         tasks={tasks}
         stats={stats}
         onToggleComplete={onToggleComplete}
+        onCheckInToday={onCheckInToday}
+        onOpenCreateModal={onOpenCreateModal}
+        onOpenAIAssist={onOpenAIAssist}
