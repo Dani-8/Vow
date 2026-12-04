@@ -30,3 +30,7 @@ interface AppRouterProps {
   location: Location;
   user: User | null;
   tasks: Task[];
+  privateTasks: Task[];
+  filteredTasks: Task[];
+  stats: MasterStreakStats | null;
+  isPrivateUnlocked: boolean;
