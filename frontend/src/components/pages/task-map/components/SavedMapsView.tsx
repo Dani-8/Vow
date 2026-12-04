@@ -1,11 +1,3 @@
-        iconBg: 'bg-rose-100 text-rose-600',
-        bar: 'bg-rose-600',
-    },
-    sky: {
-        border: 'border-l-[#549acb]',
-        bg: 'bg-[#549acb]/10',
-        text: 'text-[#549acb]',
-        iconBg: 'bg-sky-100 text-[#549acb]',
         bar: 'bg-[#549acb]',
     },
     indigo: {
