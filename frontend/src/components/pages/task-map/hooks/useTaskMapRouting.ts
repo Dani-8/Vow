@@ -19,3 +19,6 @@ export function useUpdateTaskMap(
           console.warn('Failed to update task map in cloud:', err);
         });
       }, 500);
+    }
+  };
+
