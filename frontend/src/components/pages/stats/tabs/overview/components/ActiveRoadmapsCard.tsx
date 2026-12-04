@@ -101,3 +101,7 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                                     </div>
 
                                     <div className="space-y-1">
+                                        <div className="flex justify-between text-[10px] font-bold text-[#717699]">
+                                            <span className="flex items-center space-x-1">
+                                                <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                                                <span>{completedNodes} conquered</span>
