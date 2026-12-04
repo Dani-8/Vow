@@ -50,3 +50,9 @@ interface AppRouterProps {
   onDeleteTask: (task: Task) => void;
   onOpenAIAssist: (task?: Task) => void;
   onOpenCreateModal: () => void;
+  onOpenPinModal: () => void;
+  challenges: Challenge[];
+  selectedChallenge: Challenge | null;
+  setSelectedChallenge: (challenge: Challenge | null) => void;
+  onCreateChallenge: (data: Partial<Challenge>) => Promise<void>;
+  onUpdateChallenge: (id: string, updates: Partial<Challenge>) => Promise<void>;
