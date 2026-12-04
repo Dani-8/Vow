@@ -85,3 +85,7 @@ interface AppRouterProps {
       completedAt: string;
       summary: string;
       score?: number;
+      keyLearnings?: string;
+    },
+    markChallengeCompleted?: boolean
+  ) => Promise<void>;
