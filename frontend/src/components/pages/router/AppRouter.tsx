@@ -359,3 +359,11 @@ function FeedPostPageWrapper({
 }) {
   const {
     posts,
+    savedIds,
+    likedIds,
+    copiedId,
+    handleToggleLike,
+    handleToggleSave,
+    handleShare,
+  } = useFeedData();
+
