@@ -16,3 +16,7 @@ export function useTaskMapRouting(maps: TaskMap[]) {
   };
 
   const navigateToMapById = (mapId: string) => {
+    const target = maps.find((m) => m.id === mapId);
+    if (target) {
+      navigateToMap(target);
+    } else {
