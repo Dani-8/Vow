@@ -24,3 +24,9 @@ export function useCreateTaskMap(
       updatedAt: 'Just now',
       nodes: [],
       connections: [],
+    };
+
+    setMaps((prev) => [newMap, ...prev]);
+    navigateToMap(newMap);
+
+    if (getToken()) {
