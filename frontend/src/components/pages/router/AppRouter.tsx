@@ -158,3 +158,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       findTaskBySlugParam(allTasks, activeTaskParam) ||
       selectedTaskForDetail ||
       allTasks[0] || {
+        _id: 'default',
+        userId: user?.id || 'demo',
+        title: 'Draft Q3 Personal Growth Blueprint',
+        description:
+          'Outline key milestones for skill acquisition and daily habit consistency for Q3.',
