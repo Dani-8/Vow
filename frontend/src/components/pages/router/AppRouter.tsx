@@ -16,3 +16,6 @@ import { TasksPage } from '../tasks/TasksPage';
 import { StatsView } from '../stats/StatsView';
 import { HomeView } from '../home/HomeView';
 import { TaskMapPage } from '../task-map/TaskMapPage';
+import { TaskMapCanvasPage } from '../task-map/TaskMapCanvasPage';
+import { ChallengesPage } from '../challenges/ChallengesPage';
+import { ChallengeDetailPage } from '../challenges/ChallengeDetailPage';
