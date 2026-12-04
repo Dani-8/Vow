@@ -30,3 +30,10 @@ export function useCreateTaskMap(
     navigateToMap(newMap);
 
     if (getToken()) {
+      api
+        .createTaskMap(newMap)
+        .catch((err) => console.warn('Failed to persist new map to cloud:', err));
+    }
+  };
+
+  return { createMap };
