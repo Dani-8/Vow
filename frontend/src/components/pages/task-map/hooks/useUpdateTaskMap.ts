@@ -20,3 +20,7 @@ export function useUpdateTaskMap(
         });
       }, 500);
     }
+  };
+
+  return { updateMap };
+}
