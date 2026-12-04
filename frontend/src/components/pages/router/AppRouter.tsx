@@ -76,3 +76,8 @@ interface AppRouterProps {
       startDate: string;
       targetEndDate?: string;
       rule?: string;
+    }
+  ) => Promise<void>;
+  onCompleteSprint?: (
+    challengeId: string,
+    sprintId: string,
