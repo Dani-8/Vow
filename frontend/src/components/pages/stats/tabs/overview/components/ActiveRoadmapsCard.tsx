@@ -105,3 +105,8 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                                             <span className="flex items-center space-x-1">
                                                 <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                                                 <span>{completedNodes} conquered</span>
+                                            </span>
+                                            <span>{totalNodes - completedNodes} remaining</span>
+                                        </div>
+                                        <div className="w-full h-2 rounded-full neu-inset overflow-hidden p-0.5">
+                                            <div
