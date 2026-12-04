@@ -9,3 +9,10 @@ interface ActiveRoadmapsCardProps {
         view: 'home' | 'landing' | 'visible' | 'private' | 'stats' | 'auth' | 'task-map' | 'challenges' | 'challenge-detail',
         param?: string
     ) => void;
+}
+
+export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
+    taskMaps,
+    onNavigateToView,
+}) => {
+    const primaryMaps = taskMaps.slice(0, 3);
