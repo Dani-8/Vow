@@ -22,3 +22,6 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
             <div className="space-y-4">
                 <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
+                        <div className="w-10 h-10 rounded-2xl neu-button flex items-center justify-center text-[#549acb] bg-[#E0E5EC]">
+                            <Compass className="w-5 h-5" />
+                        </div>
