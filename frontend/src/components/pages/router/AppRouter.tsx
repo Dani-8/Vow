@@ -110,3 +110,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   location,
   user,
   tasks,
+  privateTasks,
+  filteredTasks,
+  stats,
+  isPrivateUnlocked,
+  selectedTaskForDetail,
