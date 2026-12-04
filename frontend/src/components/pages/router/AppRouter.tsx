@@ -384,3 +384,4 @@ function FeedPostPageWrapper({
       onSelectPost={(p) => onNavigateToView('feed-post', p.id)}
     />
   );
+};
