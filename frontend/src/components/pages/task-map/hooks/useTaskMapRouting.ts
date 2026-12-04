@@ -12,3 +12,6 @@ export function useUpdateTaskMap(
 
     if (getToken()) {
       if (saveTimeoutRef.current[updatedMap.id]) {
+        clearTimeout(saveTimeoutRef.current[updatedMap.id]);
+      }
+      saveTimeoutRef.current[updatedMap.id] = setTimeout(() => {
