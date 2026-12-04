@@ -61,3 +61,8 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                                 Open Task Maps
                             </button>
                         )}
+                    </div>
+                ) : (
+                    <div className="space-y-3">
+                        {primaryMaps.map((map) => {
+                            const totalNodes = (map.nodes || []).length;
