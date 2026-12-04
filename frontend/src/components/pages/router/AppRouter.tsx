@@ -97,3 +97,10 @@ interface AppRouterProps {
   onCreateTaskMap: (
     name: string,
     description?: string,
+    color?: MapAccentColor,
+    category?: string,
+    icon?: string
+  ) => void;
+  onUpdateTaskMap: (updatedMap: TaskMap) => void;
+  onDeleteTaskMap: (mapId: string) => void;
+}
