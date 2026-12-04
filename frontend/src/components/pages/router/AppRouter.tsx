@@ -367,3 +367,10 @@ function FeedPostPageWrapper({
     handleShare,
   } = useFeedData();
 
+  const currentPost = posts.find((p) => p.id === postId) || null;
+
+  return (
+    <FeedPostPage
+      post={currentPost}
+      postId={postId}
+      allPosts={posts}
