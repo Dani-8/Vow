@@ -299,3 +299,9 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           onCompleteSprint={onCompleteSprint}
           onUpdateSprintRule={onUpdateSprintRule}
         />
+      );
+    }
+  }
+
+  if (activeView === 'challenges') {
+    return (
