@@ -16,3 +16,7 @@ export function useFetchTaskMaps(user: User | null) {
 
     try {
       setLoading(true);
+      const res = await api.getTaskMaps();
+      if (res.maps && Array.isArray(res.maps) && res.maps.length > 0) {
+        setMaps(normalizeTaskMaps(res.maps));
+      } else {
