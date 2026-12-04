@@ -56,3 +56,7 @@ interface AppRouterProps {
   setSelectedChallenge: (challenge: Challenge | null) => void;
   onCreateChallenge: (data: Partial<Challenge>) => Promise<void>;
   onUpdateChallenge: (id: string, updates: Partial<Challenge>) => Promise<void>;
+  onDeleteChallenge: (id: string) => Promise<void>;
+  onLogChallengeDay: (
+    id: string,
+    logData: {
