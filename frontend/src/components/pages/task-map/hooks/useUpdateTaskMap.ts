@@ -15,3 +15,8 @@ export function useUpdateTaskMap(
         clearTimeout(saveTimeoutRef.current[updatedMap.id]);
       }
       saveTimeoutRef.current[updatedMap.id] = setTimeout(() => {
+        api.updateTaskMap(updatedMap.id, updatedMap).catch((err) => {
+          console.warn('Failed to update task map in cloud:', err);
+        });
+      }, 500);
+    }
