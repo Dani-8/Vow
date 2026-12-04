@@ -1,6 +1,7 @@
 import React from 'react';
 import { TaskMap, MapAccentColor } from '../../../../types';
 import { api, getToken } from '../../../../api';
+import { generateRandom5CharId } from '../../../../utils/slugs';
 
 export function useCreateTaskMap(
   setMaps: React.Dispatch<React.SetStateAction<TaskMap[]>>,
@@ -37,3 +38,4 @@ export function useCreateTaskMap(
   };
 
   return { createMap };
+}
