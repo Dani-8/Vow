@@ -251,3 +251,11 @@ export const AppRouter: React.FC<AppRouterProps> = ({
 
   if (activeView === 'task-map-detail' && activeTaskMap) {
     return (
+      <TaskMapCanvasPage
+        currentMap={activeTaskMap}
+        maps={taskMaps}
+        tasks={[...tasks, ...privateTasks]}
+        onSelectMap={onOpenTaskMap}
+        onBackToMaps={onBackToTaskMaps}
+        onCreateMap={onCreateTaskMap}
+        onUpdateMap={onUpdateTaskMap}
