@@ -312,3 +312,11 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           navigateToView('challenge-detail', getChallengeSlug(ch));
         }}
         onCreateChallenge={onCreateChallenge}
+        onUpdateChallenge={onUpdateChallenge}
+        onDeleteChallenge={onDeleteChallenge}
+      />
+    );
+  }
+
+  return (
+    <TasksPage
