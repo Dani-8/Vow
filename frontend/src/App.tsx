@@ -2,6 +2,11 @@ import React from 'react';
 import { useTaskData } from './hooks/useTaskData';
 import { useModalState } from './hooks/useModalState';
 import { useChallenges } from './hooks/useChallenges';
+import { useFetchTaskMaps } from './components/pages/task-map/hooks/useFetchTaskMaps';
+import { useTaskMapRouting } from './components/pages/task-map/hooks/useTaskMapRouting';
+import { useCreateTaskMap } from './components/pages/task-map/hooks/useCreateTaskMap';
+import { useUpdateTaskMap } from './components/pages/task-map/hooks/useUpdateTaskMap';
+import { useDeleteTaskMap } from './components/pages/task-map/hooks/useDeleteTaskMap';
 
 import { LandingPage } from './components/pages/landing/LandingPage';
 import { AuthPage } from './components/pages/auth/AuthPage';
@@ -13,7 +18,7 @@ import { FocusFinishedModal } from './components/modals/FocusFinishedModal';
 import { ActiveTimerConflictModal } from './components/modals/ActiveTimerConflictModal';
 import { FocusZenModeModal } from './components/pages/home/components/FocusZenModeModal';
 import { useFocusTimer } from './context/FocusTimerContext';
-import { getTaskSlug } from './components/pages/router/AppRouter';
+import { getTaskSlug, getChallengeSlug } from './utils/slugs';
 import { PrivateKeySignupModal } from './components/modals/PrivateKeySignupModal';
 import { AccountProfileModal } from './components/modals/AccountProfileModal';
 
@@ -21,6 +26,16 @@ export default function App() {
   const taskData = useTaskData();
   const modalState = useModalState();
   const challengeState = useChallenges(taskData.user);
+  const { maps: taskMaps, setMaps: setTaskMaps } = useFetchTaskMaps(taskData.user);
+  const {
+    activeMap,
+    navigateToMap,
+    navigateToMapById,
+    navigateToMapsList,
+  } = useTaskMapRouting(taskMaps);
+  const { createMap } = useCreateTaskMap(setTaskMaps, navigateToMap);
+  const { updateMap } = useUpdateTaskMap(setTaskMaps);
+  const { deleteMap } = useDeleteTaskMap(setTaskMaps, activeMap, navigateToMapsList);
   const {
     isFinishedModalOpen,
     closeFinishedModal,
@@ -192,6 +207,13 @@ export default function App() {
         onStartNextSprint={challengeState.startNextSprint}
         onCompleteSprint={challengeState.completeSprint}
         onUpdateSprintRule={challengeState.updateSprintRule}
+        taskMaps={taskMaps}
+        activeTaskMap={activeMap}
+        onOpenTaskMap={navigateToMapById}
+        onBackToTaskMaps={navigateToMapsList}
+        onCreateTaskMap={createMap}
+        onUpdateTaskMap={updateMap}
+        onDeleteTaskMap={deleteMap}
       />
 
       <GlobalModals
@@ -249,7 +271,7 @@ export default function App() {
             );
             if (foundCh) {
               challengeState.setSelectedChallenge(foundCh);
-              navigateToView('challenge-detail', foundCh.id || foundCh._id);
+              navigateToView('challenge-detail', getChallengeSlug(foundCh));
             } else {
               navigateToView('challenges');
             }
