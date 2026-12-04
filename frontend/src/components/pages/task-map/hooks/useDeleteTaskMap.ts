@@ -19,3 +19,6 @@ export function useDeleteTaskMap(
         .catch((err) => console.warn('Failed to delete map from cloud:', err));
     }
   };
+
+  return { deleteMap };
+}
