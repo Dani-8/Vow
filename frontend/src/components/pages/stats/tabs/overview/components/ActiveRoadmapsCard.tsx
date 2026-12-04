@@ -41,3 +41,9 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                         </button>
                     )}
                 </div>
+
+                {primaryMaps.length === 0 ? (
+                    <div className="neu-inset p-6 rounded-2xl text-center space-y-3 border border-dashed border-slate-300">
+                        <div className="w-12 h-12 mx-auto rounded-2xl neu-button flex items-center justify-center text-[#549acb] bg-[#E0E5EC]">
+                            <Compass className="w-6 h-6" />
+                        </div>
