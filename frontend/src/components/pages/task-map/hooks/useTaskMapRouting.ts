@@ -22,3 +22,5 @@ export function useUpdateTaskMap(
     }
   };
 
+  return { updateMap };
+}
