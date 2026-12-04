@@ -90,3 +90,10 @@ export const TaskMapPage: React.FC<TaskMapPageProps> = ({
         <div className="space-y-6">
           <TaskMapStatsBar maps={maps} />
 
+          <TaskMapControlsBar
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            viewMode={viewMode}
+            onViewModeChange={setViewMode}
+            onCreateMap={() => setIsCreateModalOpen(true)}
+          />
