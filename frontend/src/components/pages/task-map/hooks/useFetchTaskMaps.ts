@@ -20,3 +20,8 @@ export function useFetchTaskMaps(user: User | null) {
       if (res.maps && Array.isArray(res.maps) && res.maps.length > 0) {
         setMaps(normalizeTaskMaps(res.maps));
       } else {
+        setMaps([]);
+      }
+    } catch (err) {
+      console.warn('Could not fetch task maps from backend:', err);
+      setMaps([]);
