@@ -25,3 +25,8 @@ import { useFeedData } from '../feed/components/main/hooks/useFeedData';
 
 import { FilterCategory } from '../tasks/components/main/TaskControlsBar';
 
+interface AppRouterProps {
+  activeView: ActiveView;
+  location: Location;
+  user: User | null;
+  tasks: Task[];
