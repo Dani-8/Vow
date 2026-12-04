@@ -19,3 +19,8 @@ export function useCreateTaskMap(
       name,
       description,
       category: category?.trim() || undefined,
+      icon: icon || undefined,
+      color,
+      updatedAt: 'Just now',
+      nodes: [],
+      connections: [],
