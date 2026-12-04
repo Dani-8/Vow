@@ -24,3 +24,7 @@ export function useTaskMapRouting(maps: TaskMap[]) {
     }
   };
 
+  const navigateToMapsList = () => {
+    navigate('/app/map');
+  };
+
