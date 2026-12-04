@@ -81,3 +81,7 @@ interface AppRouterProps {
   onCompleteSprint?: (
     challengeId: string,
     sprintId: string,
+    retrospective: {
+      completedAt: string;
+      summary: string;
+      score?: number;
