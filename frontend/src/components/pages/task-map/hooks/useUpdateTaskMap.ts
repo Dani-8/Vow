@@ -7,3 +7,7 @@ export function useDeleteTaskMap(
   activeMap: TaskMap | null,
   navigateToMapsList: () => void
 ) {
+  const deleteMap = (mapId: string) => {
+    setMaps((prev) => prev.filter((m) => m.id !== mapId));
+    if (activeMap && activeMap.id === mapId) {
+   
