@@ -7,3 +7,9 @@ import { Task, User, MasterStreakStats, ActiveView, Challenge, TaskMap, MapAccen
 import {
   getTaskSlug,
   findTaskBySlugParam,
+  getChallengeSlug,
+  findChallengeBySlugParam,
+} from '../../../utils/slugs';
+
+import { TaskDetailPage } from '../tasks/TaskDetailPage';
+import { TasksPage } from '../tasks/TasksPage';
