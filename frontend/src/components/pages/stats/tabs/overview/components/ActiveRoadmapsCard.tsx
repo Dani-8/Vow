@@ -50,3 +50,14 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                         <div className="space-y-1">
                             <h4 className="text-xs font-black text-[#1a1c35]">No Roadmaps Initialized</h4>
                             <p className="text-[11px] font-medium text-[#717699] max-w-xs mx-auto">
+                                Transform multi-step goals into interactive visual blueprints in the Task Map module.
+                            </p>
+                        </div>
+                        {onNavigateToView && (
+                            <button
+                                onClick={() => onNavigateToView('task-map')}
+                                className="px-4 py-2 rounded-2xl neu-button text-xs font-black text-[#549acb] bg-[#E0E5EC] hover:scale-105 transition-all shadow-sm"
+                            >
+                                Open Task Maps
+                            </button>
+                        )}
