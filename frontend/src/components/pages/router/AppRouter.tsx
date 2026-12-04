@@ -39,3 +39,8 @@ interface AppRouterProps {
   searchQuery: string;
   setSearchQuery: (query: string) => void;
   filter: FilterCategory;
+  setFilter: (filter: FilterCategory) => void;
+  navigate: NavigateFunction;
+  navigateToView: (view: 'home' | 'landing' | 'visible' | 'private' | 'stats' | 'auth' | 'task-map' | 'challenges' | 'challenge-detail', param?: string) => void;
+  setIsPrivateUnlocked: (unlocked: boolean) => void;
+  onCheckInToday: () => void;
