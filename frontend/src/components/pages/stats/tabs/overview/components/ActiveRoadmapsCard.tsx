@@ -66,3 +66,8 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                     <div className="space-y-3">
                         {primaryMaps.map((map) => {
                             const totalNodes = (map.nodes || []).length;
+                            const completedNodes = (map.nodes || []).filter((n) => n.status === 'completed').length;
+                            const percent = totalNodes > 0 ? Math.round((completedNodes / totalNodes) * 100) : 0;
+                            const mapSlug = getMapSlug(map);
+
+                            return (
