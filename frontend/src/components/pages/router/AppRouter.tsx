@@ -132,3 +132,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   onOpenCreateModal,
   onOpenPinModal,
   challenges,
+  selectedChallenge,
+  setSelectedChallenge,
+  onCreateChallenge,
+  onUpdateChallenge,
