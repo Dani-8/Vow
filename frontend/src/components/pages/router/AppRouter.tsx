@@ -269,3 +269,11 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         maps={taskMaps}
         tasks={[...tasks, ...privateTasks]}
         onOpenMap={onOpenTaskMap}
+        onCreateMap={onCreateTaskMap}
+        onUpdateMap={onUpdateTaskMap}
+        onDeleteMap={onDeleteTaskMap}
+      />
+    );
+  }
+
+  if (activeView === 'challenge-detail' || (selectedChallenge && activeView === 'challenges' && location.pathname.startsWith('/app/challenges/'))) {
