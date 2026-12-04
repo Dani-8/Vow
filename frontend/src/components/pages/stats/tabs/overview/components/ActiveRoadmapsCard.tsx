@@ -74,3 +74,7 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                                 <div
                                     key={map._id || map.id}
                                     onClick={() => onNavigateToView?.('task-map', mapSlug)}
+                                    className="neu-inset p-4 rounded-2xl flex flex-col space-y-2.5 cursor-pointer hover:border-[#549acb]/40 border border-transparent transition-all group"
+                                >
+                                    <div className="flex items-center justify-between">
+                                        <div className="flex items-center space-x-3 min-w-0">
