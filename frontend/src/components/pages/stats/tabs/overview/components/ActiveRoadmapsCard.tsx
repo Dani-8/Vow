@@ -5,3 +5,7 @@ import { getMapSlug } from '../../../../../../utils/slugs';
 
 interface ActiveRoadmapsCardProps {
     taskMaps: TaskMap[];
+    onNavigateToView?: (
+        view: 'home' | 'landing' | 'visible' | 'private' | 'stats' | 'auth' | 'task-map' | 'challenges' | 'challenge-detail',
+        param?: string
+    ) => void;
