@@ -28,3 +28,6 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                         <div>
                             <h3 className="text-base font-black text-[#1a1c35]">Visual Roadmaps & Blueprints</h3>
                             <p className="text-xs text-[#717699] font-medium">Strategic multi-stage architectures</p>
+                        </div>
+                    </div>
+
