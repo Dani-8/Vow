@@ -12,3 +12,7 @@ export function useTaskMapRouting(maps: TaskMap[]) {
 
   const navigateToMap = (map: TaskMap) => {
     const slug = getMapSlug(map);
+    navigate(`/app/map/${encodeURIComponent(slug)}`);
+  };
+
+  const navigateToMapById = (mapId: string) => {
