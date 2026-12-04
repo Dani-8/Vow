@@ -12,3 +12,7 @@ export function useFetchTaskMaps(user: User | null) {
     if (!user && !token) {
       setMaps([]);
       return;
+    }
+
+    try {
+      setLoading(true);
