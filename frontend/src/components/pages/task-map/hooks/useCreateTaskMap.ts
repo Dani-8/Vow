@@ -12,4 +12,11 @@ export function useCreateTaskMap(
     color: MapAccentColor = 'sky',
     category?: string,
     icon?: string
+  ) => {
+    const shortId = generateRandom5CharId();
+    const newMap: TaskMap = {
+      id: `map-${shortId}`,
+      name,
+      description,
+      category: category?.trim() || undefined,
 import { generateRandom5CharId } from '../../../../utils/slugs';
