@@ -8,3 +8,7 @@ export function useFetchTaskMaps(user: User | null) {
   const [loading, setLoading] = useState(false);
 
   const fetchTaskMaps = useCallback(async () => {
+    const token = getToken();
+    if (!user && !token) {
+      setMaps([]);
+      return;
