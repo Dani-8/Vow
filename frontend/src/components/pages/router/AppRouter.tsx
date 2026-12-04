@@ -64,3 +64,8 @@ interface AppRouterProps {
       date?: string;
       status?: 'completed' | 'rest' | 'missed';
       note?: string;
+      timeSpent?: string;
+    }
+  ) => Promise<void>;
+  onDeleteChallengeLog: (challengeId: string, logId: string) => Promise<void>;
+  onStartNextSprint?: (
