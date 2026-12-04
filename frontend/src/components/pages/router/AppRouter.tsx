@@ -222,3 +222,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         currentUser={user}
         onNavigateToView={navigateToView}
         onViewPostPage={(post) => navigateToView('feed-post', post.id)}
+      />
+    );
+  }
+
+  if (activeView === 'feed-post' || location.pathname.startsWith('/app/feed/')) {
