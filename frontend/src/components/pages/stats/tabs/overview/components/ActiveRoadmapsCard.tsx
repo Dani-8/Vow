@@ -78,3 +78,8 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                                 >
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center space-x-3 min-w-0">
+                                            <div className="w-9 h-9 rounded-xl neu-button flex items-center justify-center text-[#549acb] bg-[#E0E5EC] shrink-0 group-hover:scale-105 transition-transform">
+                                                <Layers className="w-4 h-4" />
+                                            </div>
+                                            <div className="min-w-0 flex-1">
+                                                <h4 className="text-xs font-black text-[#1a1c35] group-hover:text-[#549acb] transition-colors truncate">
