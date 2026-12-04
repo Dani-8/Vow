@@ -320,3 +320,12 @@ export const AppRouter: React.FC<AppRouterProps> = ({
 
   return (
     <TasksPage
+      tasks={filteredTasks}
+      searchQuery={searchQuery}
+      onSearchChange={setSearchQuery}
+      activeFilter={filter}
+      onFilterChange={setFilter}
+      onToggleComplete={onToggleComplete}
+      onTogglePrivate={(t) => onTogglePrivate(t)}
+      onOpenAIAssist={onOpenAIAssist}
+      onEditTask={onEditTask}
