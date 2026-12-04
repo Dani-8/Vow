@@ -34,4 +34,10 @@ const COLOR_MAP: Record<string, { border: string; bg: string; text: string; icon
         iconBg: 'bg-purple-100 text-purple-600',
         bar: 'bg-purple-600',
     },
- 
+    emerald: {
+        border: 'border-l-emerald-500',
+        bg: 'bg-emerald-500/10',
+        text: 'text-emerald-600',
+        iconBg: 'bg-emerald-100 text-emerald-600',
+        bar: 'bg-emerald-600',
+    },
