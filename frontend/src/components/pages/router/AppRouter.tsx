@@ -44,3 +44,9 @@ interface AppRouterProps {
   navigateToView: (view: 'home' | 'landing' | 'visible' | 'private' | 'stats' | 'auth' | 'task-map' | 'challenges' | 'challenge-detail', param?: string) => void;
   setIsPrivateUnlocked: (unlocked: boolean) => void;
   onCheckInToday: () => void;
+  onToggleComplete: (task: Task) => void;
+  onTogglePrivate: (task: Task) => void;
+  onEditTask: (task: Task) => void;
+  onDeleteTask: (task: Task) => void;
+  onOpenAIAssist: (task?: Task) => void;
+  onOpenCreateModal: () => void;
