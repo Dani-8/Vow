@@ -243,3 +243,11 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         stats={stats}
         tasks={tasks}
         privateTasks={privateTasks}
+        challenges={challenges}
+        onNavigateToView={navigateToView}
+      />
+    );
+  }
+
+  if (activeView === 'task-map-detail' && activeTaskMap) {
+    return (
