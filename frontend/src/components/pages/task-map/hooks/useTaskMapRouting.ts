@@ -20,3 +20,7 @@ export function useTaskMapRouting(maps: TaskMap[]) {
     if (target) {
       navigateToMap(target);
     } else {
+      navigate(`/app/map/${mapId}`);
+    }
+  };
+
