@@ -231,3 +231,10 @@ export const AppRouter: React.FC<AppRouterProps> = ({
     return (
       <FeedPostPageWrapper
         postId={postIdParam}
+        onBack={() => navigateToView('feed')}
+        onNavigateToView={navigateToView}
+      />
+    );
+  }
+
+  if (activeView === 'stats') {
