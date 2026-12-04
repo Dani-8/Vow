@@ -1,18 +1,4 @@
 
-                                    {/* 3-Dot Action Menu */}
-                                    <div className="relative">
-                                        <button
-                                            type="button"
-                                            onClick={(e) => {
-                                                e.stopPropagation();
-                                                setActiveMenuMapId((prev) => (prev === map.id ? null : map.id));
-                                            }}
-                                            className="p-2 rounded-xl neu-button text-[#717699] hover:text-[#1a1c35] transition-all hover:scale-105"
-                                            title="Map options"
-                                        >
-                                            <MoreVertical className="w-4 h-4" />
-                                        </button>
-
                                         {activeMenuMapId === map.id && (
                                             <div
                                                 onClick={(e) => e.stopPropagation()}
