@@ -97,3 +97,10 @@ export const TaskMapPage: React.FC<TaskMapPageProps> = ({
             onViewModeChange={setViewMode}
             onCreateMap={() => setIsCreateModalOpen(true)}
           />
+          <TaskMapControlsBar
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            viewMode={viewMode}
+            onViewModeChange={setViewMode}
+            onCreateMap={() => setIsCreateModalOpen(true)}
+          />
