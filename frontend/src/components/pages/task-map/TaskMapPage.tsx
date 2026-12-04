@@ -114,3 +114,22 @@ export const TaskMapPage: React.FC<TaskMapPageProps> = ({
           >
             {filteredMaps.map((map) => (
               <TaskMapCard
+                key={map.id}
+                map={map}
+                progress={calculateMapProgress(map)}
+                viewMode={viewMode}
+                isMenuOpen={activeMenuMapId === map.id}
+                onToggleMenu={() =>
+                  setActiveMenuMapId((prev) =>
+                    prev === map.id ? null : map.id
+                  )
+                }
+                onCloseMenu={() => setActiveMenuMapId(null)}
+                onOpenMap={onOpenMap}
+                onEditMap={setEditingMap}
+                onUpdateMap={onUpdateMap}
+                onDeleteMap={onDeleteMap}
+              />
+            ))}
+          </div>
+
