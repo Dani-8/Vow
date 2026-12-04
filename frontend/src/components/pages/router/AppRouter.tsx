@@ -3,3 +3,7 @@ import { Location, NavigateFunction } from 'react-router-dom';
 import { Unlock } from 'lucide-react';
 import { clearStoredPin } from '../../../api';
 import { Task, User, MasterStreakStats, ActiveView, Challenge, TaskMap, MapAccentColor } from '../../../types';
+
+import {
+  getTaskSlug,
+  findTaskBySlugParam,
