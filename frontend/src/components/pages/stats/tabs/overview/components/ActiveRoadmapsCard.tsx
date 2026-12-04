@@ -47,3 +47,6 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                         <div className="w-12 h-12 mx-auto rounded-2xl neu-button flex items-center justify-center text-[#549acb] bg-[#E0E5EC]">
                             <Compass className="w-6 h-6" />
                         </div>
+                        <div className="space-y-1">
+                            <h4 className="text-xs font-black text-[#1a1c35]">No Roadmaps Initialized</h4>
+                            <p className="text-[11px] font-medium text-[#717699] max-w-xs mx-auto">
