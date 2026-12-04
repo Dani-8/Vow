@@ -7,3 +7,8 @@ export function useTaskMapRouting(maps: TaskMap[]) {
   const location = useLocation();
 
   const match = location.pathname.match(/^\/app\/map\/(.+)$/);
+  const activeMapSlugParam = match ? decodeURIComponent(match[1]) : null;
+  const activeMap = findMapBySlugParam(maps, activeMapSlugParam);
+
+  const navigateToMap = (map: TaskMap) => {
+    const slug = getMapSlug(map);
