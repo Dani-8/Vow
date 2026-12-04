@@ -25,3 +25,6 @@ export function useFetchTaskMaps(user: User | null) {
     } catch (err) {
       console.warn('Could not fetch task maps from backend:', err);
       setMaps([]);
+    } finally {
+      setLoading(false);
+    }
