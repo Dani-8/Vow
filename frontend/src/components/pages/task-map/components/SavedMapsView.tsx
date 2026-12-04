@@ -1,28 +1,3 @@
-                    <div>
-                        <span className="text-[10px] font-extrabold text-[#717699] uppercase block">
-                            Total Connections
-                        </span>
-                        <span className="text-xl font-black text-emerald-600">{totalConnections}</span>
-                    </div>
-                </div>
-
-                <div className="neu-card p-4 flex items-center space-x-3.5">
-                    <div className="w-10 h-10 rounded-2xl neu-inset flex items-center justify-center text-rose-500 bg-rose-50/50 shrink-0">
-                        <AlertTriangle className="w-5 h-5" />
-                    </div>
-                    <div>
-                        <span className="text-[10px] font-extrabold text-[#717699] uppercase block">
-                            Critical Paths
-                        </span>
-                        <span className="text-xl font-black text-rose-600">{totalCriticalPaths}</span>
-                    </div>
-                </div>
-            </div>
-
-            {/* Action Header & Search Bar */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="w-full sm:w-80 relative">
-                    <input
                         type="text"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
