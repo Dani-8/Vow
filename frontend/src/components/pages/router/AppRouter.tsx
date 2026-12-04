@@ -13,3 +13,6 @@ import {
 
 import { TaskDetailPage } from '../tasks/TaskDetailPage';
 import { TasksPage } from '../tasks/TasksPage';
+import { StatsView } from '../stats/StatsView';
+import { HomeView } from '../home/HomeView';
+import { TaskMapPage } from '../task-map/TaskMapPage';
