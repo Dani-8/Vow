@@ -14,3 +14,18 @@ import { TaskMapCard } from './components/main/TaskMapCard';
 import { CreateMapModal } from './modals/CreateMapModal';
 import { EditMapModal } from './modals/EditMapModal';
 import { LearnTaskMapModal } from './modals/LearnTaskMapModal';
+
+interface TaskMapPageProps {
+  maps: TaskMap[];
+  tasks: Task[];
+  onOpenMap: (mapId: string) => void;
+  onCreateMap: (
+    name: string,
+    description?: string,
+    color?: MapAccentColor,
+    category?: string,
+    icon?: string
+  ) => void;
+  onUpdateMap: (updatedMap: TaskMap) => void;
+  onDeleteMap: (mapId: string) => void;
+}
