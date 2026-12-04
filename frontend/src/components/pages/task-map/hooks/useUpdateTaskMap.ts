@@ -5,3 +5,7 @@ import { api, getToken } from '../../../../api';
 export function useUpdateTaskMap(
   setMaps: React.Dispatch<React.SetStateAction<TaskMap[]>>
 ) {
+  const saveTimeoutRef = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
+
+  const updateMap = (updatedMap: TaskMap) => {
+    setMaps((prev) => prev.map((m) => (m.id === updatedMap.id ? updatedMap : m)));
