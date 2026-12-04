@@ -28,3 +28,6 @@ export function useTaskMapRouting(maps: TaskMap[]) {
     navigate('/app/map');
   };
 
+  return {
+    activeMapSlugParam,
+    activeMap,
