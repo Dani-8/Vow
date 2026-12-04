@@ -31,3 +31,8 @@ export function useTaskMapRouting(maps: TaskMap[]) {
   return {
     activeMapSlugParam,
     activeMap,
+    navigateToMap,
+    navigateToMapById,
+    navigateToMapsList,
+  };
+}
