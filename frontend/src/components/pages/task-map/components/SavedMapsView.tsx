@@ -1,13 +1,3 @@
-import { getCategoryIconComponent } from '../../../common/categoryIcons';
-import { EditMapModal } from '../modals/EditMapModal';
-
-interface SavedMapsViewProps {
-    maps: TaskMap[];
-    tasks?: Task[];
-    onOpenMap: (mapId: string) => void;
-    onCreateMap: () => void;
-    onUpdateMap?: (updatedMap: TaskMap) => void;
-    onDeleteMap?: (mapId: string) => void;
 }
 
 const COLOR_MAP: Record<string, { border: string; bg: string; text: string; iconBg: string; bar: string }> = {
