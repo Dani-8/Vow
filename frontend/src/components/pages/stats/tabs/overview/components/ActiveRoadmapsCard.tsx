@@ -31,3 +31,8 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                         </div>
                     </div>
 
+                    {onNavigateToView && (
+                        <button
+                            onClick={() => onNavigateToView('task-map')}
+                            className="text-xs font-bold text-[#549acb] hover:text-[#44476A] flex items-center space-x-1"
+                        >
