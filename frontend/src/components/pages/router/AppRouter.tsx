@@ -286,3 +286,10 @@ export const AppRouter: React.FC<AppRouterProps> = ({
     if (currentChallenge) {
       return (
         <ChallengeDetailPage
+          challenge={currentChallenge}
+          onBack={() => {
+            setSelectedChallenge(null);
+            navigateToView('challenges');
+          }}
+          onUpdateChallenge={onUpdateChallenge}
+          onDeleteChallenge={onDeleteChallenge}
