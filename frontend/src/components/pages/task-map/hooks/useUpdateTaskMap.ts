@@ -12,3 +12,10 @@ export function useDeleteTaskMap(
     if (activeMap && activeMap.id === mapId) {
       navigateToMapsList();
     }
+
+    if (getToken()) {
+      api
+        .deleteTaskMap(mapId)
+        .catch((err) => console.warn('Failed to delete map from cloud:', err));
+    }
+  };
