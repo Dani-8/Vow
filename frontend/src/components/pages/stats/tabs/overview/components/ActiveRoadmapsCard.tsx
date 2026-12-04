@@ -95,3 +95,9 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                                             </div>
                                         </div>
 
+                                        <span className="px-2 py-0.5 rounded-full neu-inset text-[10px] font-extrabold text-[#44476A] shrink-0">
+                                            {percent}%
+                                        </span>
+                                    </div>
+
+                                    <div className="space-y-1">
