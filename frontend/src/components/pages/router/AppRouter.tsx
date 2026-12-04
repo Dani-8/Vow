@@ -329,3 +329,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       onTogglePrivate={(t) => onTogglePrivate(t)}
       onOpenAIAssist={onOpenAIAssist}
       onEditTask={onEditTask}
+      onDeleteTask={onDeleteTask}
+      onViewDetails={(t) => {
+        setSelectedTaskForDetail(t);
+        navigate(`/app/task/${getTaskSlug(t)}`);
+      }}
