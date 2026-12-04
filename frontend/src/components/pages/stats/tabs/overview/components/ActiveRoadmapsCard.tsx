@@ -16,3 +16,9 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
     onNavigateToView,
 }) => {
     const primaryMaps = taskMaps.slice(0, 3);
+
+    return (
+        <div className="neu-card p-6 rounded-3xl space-y-4 border border-white/60 flex flex-col justify-between">
+            <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-3">
