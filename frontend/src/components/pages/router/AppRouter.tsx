@@ -34,3 +34,8 @@ interface AppRouterProps {
   filteredTasks: Task[];
   stats: MasterStreakStats | null;
   isPrivateUnlocked: boolean;
+  selectedTaskForDetail: Task | null;
+  setSelectedTaskForDetail: (task: Task | null) => void;
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
+  filter: FilterCategory;
