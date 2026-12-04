@@ -152,3 +152,9 @@ export const AppRouter: React.FC<AppRouterProps> = ({
 }) => {
   if (activeView === 'task-detail') {
     const activeTaskParam = decodeURIComponent(location.pathname.replace('/app/task/', ''));
+
+    const allTasks = [...tasks, ...privateTasks];
+    const currentTask =
+      findTaskBySlugParam(allTasks, activeTaskParam) ||
+      selectedTaskForDetail ||
+      allTasks[0] || {
