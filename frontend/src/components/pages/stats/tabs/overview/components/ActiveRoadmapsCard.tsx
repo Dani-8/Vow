@@ -83,3 +83,7 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                                             </div>
                                             <div className="min-w-0 flex-1">
                                                 <h4 className="text-xs font-black text-[#1a1c35] group-hover:text-[#549acb] transition-colors truncate">
+                                                    {map.title}
+                                                </h4>
+                                                <div className="flex items-center space-x-1.5 text-[10px] font-bold text-[#717699]">
+                                                    <span>{map.category || 'Roadmap'}</span>
