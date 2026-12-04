@@ -69,3 +69,10 @@ interface AppRouterProps {
   ) => Promise<void>;
   onDeleteChallengeLog: (challengeId: string, logId: string) => Promise<void>;
   onStartNextSprint?: (
+    challengeId: string,
+    sprintData: {
+      title: string;
+      targetDays: number;
+      startDate: string;
+      targetEndDate?: string;
+      rule?: string;
