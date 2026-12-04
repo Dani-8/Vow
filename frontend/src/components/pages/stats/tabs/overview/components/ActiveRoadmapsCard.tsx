@@ -91,3 +91,7 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                                                     <span className="text-[#549acb]">
                                                         {completedNodes}/{totalNodes} Milestones
                                                     </span>
+                                                </div>
+                                            </div>
+                                        </div>
+
