@@ -68,3 +68,13 @@ export const TaskMapPage: React.FC<TaskMapPageProps> = ({
       sum += dynamic.progress;
     });
     return Math.round(sum / map.nodes.length);
+  };
+
+  const filteredMaps = maps.filter((m) => {
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    return (
+      m.name.toLowerCase().includes(q) ||
+      (m.description || '').toLowerCase().includes(q)
+    );
+  });
