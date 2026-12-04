@@ -9,3 +9,9 @@ export function useUpdateTaskMap(
 
   const updateMap = (updatedMap: TaskMap) => {
     setMaps((prev) => prev.map((m) => (m.id === updatedMap.id ? updatedMap : m)));
+
+    if (getToken()) {
+      if (saveTimeoutRef.current[updatedMap.id]) {
+        clearTimeout(saveTimeoutRef.current[updatedMap.id]);
+      }
+      saveTimeoutRef.current[updatedMap.id] = setTimeout(() => {
