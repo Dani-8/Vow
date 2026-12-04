@@ -1,11 +1,3 @@
-    },
-    emerald: {
-        border: 'border-l-emerald-500',
-        bg: 'bg-emerald-500/10',
-        text: 'text-emerald-600',
-        iconBg: 'bg-emerald-100 text-emerald-600',
-        bar: 'bg-emerald-600',
-    },
     amber: {
         border: 'border-l-amber-500',
         bg: 'bg-amber-500/10',
