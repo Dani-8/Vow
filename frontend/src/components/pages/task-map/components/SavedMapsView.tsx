@@ -1,19 +1,3 @@
-                                            <span>Nodes</span>
-                                        </span>
-                                        <span className="text-xs font-extrabold text-[#1a1c35]">
-                                            {map.nodes.length}
-                                        </span>
-                                    </div>
-
-                                    <div className="neu-inset p-2 rounded-xl">
-                                        <span className="text-[10px] text-[#717699] font-bold block flex items-center justify-center space-x-1">
-                                            <GitFork className="w-3 h-3 text-emerald-600" />
-                                            <span>Connections</span>
-                                        </span>
-                                        <span className="text-xs font-extrabold text-emerald-600">
-                                            {map.connections.length}
-                                        </span>
-                                    </div>
 
                                     <div className="neu-inset p-2 rounded-xl">
                                         <span className="text-[10px] text-[#717699] font-bold block flex items-center justify-center space-x-1">
