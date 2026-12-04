@@ -87,3 +87,7 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                                                 </h4>
                                                 <div className="flex items-center space-x-1.5 text-[10px] font-bold text-[#717699]">
                                                     <span>{map.category || 'Roadmap'}</span>
+                                                    <span>•</span>
+                                                    <span className="text-[#549acb]">
+                                                        {completedNodes}/{totalNodes} Milestones
+                                                    </span>
