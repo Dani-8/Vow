@@ -127,3 +127,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   onToggleComplete,
   onTogglePrivate,
   onEditTask,
+  onDeleteTask,
+  onOpenAIAssist,
+  onOpenCreateModal,
+  onOpenPinModal,
+  challenges,
