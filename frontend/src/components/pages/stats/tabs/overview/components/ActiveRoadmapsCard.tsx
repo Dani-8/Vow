@@ -110,3 +110,10 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                                         </div>
                                         <div className="w-full h-2 rounded-full neu-inset overflow-hidden p-0.5">
                                             <div
+                                                className="h-full rounded-full bg-gradient-to-r from-sky-400 to-[#549acb] transition-all duration-300"
+                                                style={{ width: `${percent}%` }}
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                            );
