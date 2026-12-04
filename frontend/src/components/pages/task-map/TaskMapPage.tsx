@@ -78,3 +78,15 @@ export const TaskMapPage: React.FC<TaskMapPageProps> = ({
       (m.description || '').toLowerCase().includes(q)
     );
   });
+
+  return (
+    <div className="space-y-6 animate-in fade-in duration-300">
+      {maps.length === 0 ? (
+        <EmptyTaskMapsState
+          onCreateFirstMap={() => setIsCreateModalOpen(true)}
+          onOpenLearnModal={() => setIsLearnModalOpen(true)}
+        />
+      ) : (
+        <div className="space-y-6">
+          <TaskMapStatsBar maps={maps} />
+
