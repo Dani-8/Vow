@@ -145,3 +145,10 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   taskMaps,
   activeTaskMap,
   onOpenTaskMap,
+  onBackToTaskMaps,
+  onCreateTaskMap,
+  onUpdateTaskMap,
+  onDeleteTaskMap,
+}) => {
+  if (activeView === 'task-detail') {
+    const activeTaskParam = decodeURIComponent(location.pathname.replace('/app/task/', ''));
