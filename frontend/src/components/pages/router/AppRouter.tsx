@@ -94,3 +94,6 @@ interface AppRouterProps {
   activeTaskMap: TaskMap | null;
   onOpenTaskMap: (mapId: string) => void;
   onBackToTaskMaps: () => void;
+  onCreateTaskMap: (
+    name: string,
+    description?: string,
