@@ -36,3 +36,8 @@ export const ActiveRoadmapsCard: React.FC<ActiveRoadmapsCardProps> = ({
                             onClick={() => onNavigateToView('task-map')}
                             className="text-xs font-bold text-[#549acb] hover:text-[#44476A] flex items-center space-x-1"
                         >
+                            <span>Map Hub</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
+                        </button>
+                    )}
+                </div>
