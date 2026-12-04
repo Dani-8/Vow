@@ -60,3 +60,7 @@ interface AppRouterProps {
   onLogChallengeDay: (
     id: string,
     logData: {
+      dayNumber: number;
+      date?: string;
+      status?: 'completed' | 'rest' | 'missed';
+      note?: string;
