@@ -104,3 +104,9 @@ interface AppRouterProps {
   onUpdateTaskMap: (updatedMap: TaskMap) => void;
   onDeleteTaskMap: (mapId: string) => void;
 }
+
+export const AppRouter: React.FC<AppRouterProps> = ({
+  activeView,
+  location,
+  user,
+  tasks,
