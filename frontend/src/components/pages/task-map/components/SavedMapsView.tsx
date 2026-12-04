@@ -1,12 +1,3 @@
-}
-
-const COLOR_MAP: Record<string, { border: string; bg: string; text: string; iconBg: string; bar: string }> = {
-    purple: {
-        border: 'border-l-purple-500',
-        bg: 'bg-purple-500/10',
-        text: 'text-purple-600',
-        iconBg: 'bg-purple-100 text-purple-600',
-        bar: 'bg-purple-600',
     },
     emerald: {
         border: 'border-l-emerald-500',
