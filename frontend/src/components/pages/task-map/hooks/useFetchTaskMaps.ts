@@ -28,3 +28,10 @@ export function useFetchTaskMaps(user: User | null) {
     } finally {
       setLoading(false);
     }
+  }, [user]);
+
+  useEffect(() => {
+    fetchTaskMaps();
+  }, [fetchTaskMaps]);
+
+  return { maps, setMaps, loading, fetchTaskMaps };
