@@ -1,0 +1,68 @@
+import React from 'react';
+import {
+  CheckSquare,
+  Flame,
+  ListChecks,
+  Flag,
+  StickyNote,
+  Plus,
+  Search,
+  Lock,
+} from 'lucide-react';
+import { FilterCategory } from './TaskControlsBar';
+
+interface TasksEmptyStateProps {
+  isFiltered?: boolean;
+  searchQuery?: string;
+  activeFilter?: FilterCategory;
+  isVaultView?: boolean;
+  onClearFilters?: () => void;
+  onCreateNewGoal: () => void;
+}
+
+export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
+  isFiltered = false,
+  searchQuery = '',
+  activeFilter = 'all',
+  isVaultView = false,
+  onClearFilters,
+  onCreateNewGoal,
+}) => {
+  if (isFiltered) {
+    return (
+      <div className="neu-card p-10 sm:p-14 bg-[#E0E5EC] flex flex-col items-center justify-center text-center space-y-4 animate-in fade-in duration-300">
+        <div className="w-16 h-16 rounded-2xl neu-inset flex items-center justify-center text-[#549acb] bg-sky-50/60 shadow-inner">
+          <Search className="w-8 h-8 text-[#549acb]" />
+        </div>
+        <div className="space-y-1.5 max-w-md">
+          <h3 className="text-lg font-black text-[#1a1c35]">
+            {searchQuery
+              ? 'No Matching Goals Found'
+              : `No ${activeFilter === 'habits' ? 'Habits' : activeFilter === 'tasks' ? 'Tasks' : activeFilter === 'completed' ? 'Completed Goals' : 'To-Do Goals'} Yet`}
+          </h3>
+          <p className="text-xs font-medium text-[#717699] leading-relaxed">
+            {searchQuery
+              ? `Nothing matched "${searchQuery}". Try another keyword or reset your filters.`
+              : 'Nothing matches this filter right now. Switch back to all goals or create a new one.'}
+          </p>
+        </div>
+        <div className="flex items-center space-x-3 pt-1">
+          {onClearFilters && (
+            <button
+              onClick={onClearFilters}
+              className="neu-button px-5 py-2 rounded-xl font-bold text-xs text-[#549acb] hover:text-[#1a1c35] transition-all"
+            >
+              Reset Filters
+            </button>
+          )}
+          <button
+            onClick={onCreateNewGoal}
+            className="neu-button-primary px-5 py-2 rounded-xl font-bold text-xs text-white flex items-center space-x-1.5 shadow-md hover:scale-105 transition-transform"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Create Goal</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
