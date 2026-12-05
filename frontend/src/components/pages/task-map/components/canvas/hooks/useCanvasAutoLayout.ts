@@ -5,3 +5,10 @@ export function useCanvasAutoLayout(
   onUpdateMap: (updatedMap: TaskMap) => void,
   onResetViewport: () => void
 ) {
+  const handleAutoLayout = () => {
+    if (!currentMap.nodes.length) return;
+
+    const inDegree: Record<string, number> = {};
+    const outgoing: Record<string, string[]> = {};
+
+   
