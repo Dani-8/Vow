@@ -103,3 +103,98 @@ export const ChallengesEmptyState: React.FC<ChallengesEmptyStateProps> = ({
             </div>
         );
     }
+
+    // Case 2: Tab-specific or Search empty state
+    return (
+        <div className="neu-card p-10 sm:p-14 bg-[#E0E5EC] flex flex-col items-center justify-center text-center space-y-4">
+            {searchQuery ? (
+                <>
+                    <div className="w-16 h-16 rounded-2xl neu-inset flex items-center justify-center text-[#549acb] bg-sky-50/60 shadow-inner">
+                        <Search className="w-8 h-8 text-[#549acb]" />
+                    </div>
+                    <div className="space-y-1.5 max-w-md">
+                        <h3 className="text-lg font-black text-[#1a1c35]">
+                            No Matching Challenges Found
+                        </h3>
+                        <p className="text-xs font-medium text-[#717699] leading-relaxed">
+                            We couldn't find any challenges matching &ldquo;<span className="font-bold text-[#1a1c35]">{searchQuery}</span>&rdquo;. Try searching for a different keyword or tag.
+                        </p>
+                    </div>
+                    {onClearSearch && (
+                        <button
+                            onClick={onClearSearch}
+                            className="neu-button px-5 py-2 rounded-xl font-bold text-xs text-[#549acb] hover:text-[#1a1c35] transition-all"
+                        >
+                            Clear Search
+                        </button>
+                    )}
+                </>
+            ) : activeFilter === 'completed' ? (
+                <>
+                    <div className="w-16 h-16 rounded-2xl neu-inset flex items-center justify-center text-emerald-600 bg-emerald-50/60 shadow-inner">
+                        <Trophy className="w-8 h-8 text-emerald-600" />
+                    </div>
+                    <div className="space-y-1.5 max-w-md">
+                        <h3 className="text-lg font-black text-[#1a1c35]">
+                            No Completed Challenges Yet
+                        </h3>
+                        <p className="text-xs font-medium text-[#717699] leading-relaxed">
+                            Every completed check-in gets you closer to the finish line. Stay consistent with your daily targets to reach 100% completion!
+                        </p>
+                    </div>
+                    {onViewActive && (
+                        <button
+                            onClick={onViewActive}
+                            className="neu-button px-5 py-2 rounded-xl font-bold text-xs text-[#549acb] hover:text-[#1a1c35] transition-all"
+                        >
+                            View Active Challenges
+                        </button>
+                    )}
+                </>
+            ) : activeFilter === 'paused' ? (
+                <>
+                    <div className="w-16 h-16 rounded-2xl neu-inset flex items-center justify-center text-amber-600 bg-amber-50/60 shadow-inner">
+                        <Coffee className="w-8 h-8 text-amber-600" />
+                    </div>
+                    <div className="space-y-1.5 max-w-md">
+                        <h3 className="text-lg font-black text-[#1a1c35]">
+                            No Paused Challenges
+                        </h3>
+                        <p className="text-xs font-medium text-[#717699] leading-relaxed">
+                            Any challenge you temporarily put on hold will appear here. You can resume your streak whenever you are ready.
+                        </p>
+                    </div>
+                    {onViewActive && (
+                        <button
+                            onClick={onViewActive}
+                            className="neu-button px-5 py-2 rounded-xl font-bold text-xs text-[#549acb] hover:text-[#1a1c35] transition-all"
+                        >
+                            View Active Challenges
+                        </button>
+                    )}
+                </>
+            ) : (
+                <>
+                    <div className="w-16 h-16 rounded-2xl neu-inset flex items-center justify-center text-[#549acb] bg-sky-50/60 shadow-inner">
+                        <Target className="w-8 h-8 text-[#549acb]" />
+                    </div>
+                    <div className="space-y-1.5 max-w-md">
+                        <h3 className="text-lg font-black text-[#1a1c35]">
+                            No Active Challenges
+                        </h3>
+                        <p className="text-xs font-medium text-[#717699] leading-relaxed">
+                            You don&apos;t have any active challenges currently running. Start a new challenge or resume one from your paused list.
+                        </p>
+                    </div>
+                    <button
+                        onClick={onStartChallenge}
+                        className="neu-button-primary px-5 py-2.5 rounded-xl font-bold text-xs text-white flex items-center space-x-2 shadow-md hover:scale-105 transition-transform"
+                    >
+                        <Plus className="w-4 h-4" />
+                        <span>Start a Challenge</span>
+                    </button>
+                </>
+            )}
+        </div>
+    );
+};
