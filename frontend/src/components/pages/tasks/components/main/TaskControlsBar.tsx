@@ -21,3 +21,58 @@ interface ControlsBarProps {
   onOpenGuide: () => void;
   onCreateNewGoal: () => void;
 }
+
+export const TaskControlsBar: React.FC<ControlsBarProps> = ({
+  searchQuery,
+  onSearchChange,
+  activeFilter,
+  onFilterChange,
+  counts,
+  viewMode,
+  onViewModeChange,
+  onOpenGuide,
+  onCreateNewGoal,
+}) => {
+  const filters: {
+    key: FilterCategory;
+    label: string;
+    count: number;
+    activeClass: string;
+    countClass: string;
+  }[] = [
+    {
+      key: 'all',
+      label: 'All',
+      count: counts.all,
+      activeClass: 'text-[#549acb] bg-[#eef4f9]',
+      countClass: 'text-[#549acb]',
+    },
+    {
+      key: 'habits',
+      label: 'Habits',
+      count: counts.habits,
+      activeClass: 'text-amber-700 bg-amber-50/70',
+      countClass: 'text-amber-700',
+    },
+    {
+      key: 'tasks',
+      label: 'Tasks',
+      count: counts.tasks,
+      activeClass: 'text-purple-700 bg-purple-50/70',
+      countClass: 'text-purple-700',
+    },
+    {
+      key: 'todo',
+      label: 'Pending',
+      count: counts.todo,
+      activeClass: 'text-[#549acb] bg-[#eef4f9]',
+      countClass: 'text-[#549acb]',
+    },
+    {
+      key: 'completed',
+      label: 'Done',
+      count: counts.completed,
+      activeClass: 'text-emerald-700 bg-emerald-50/70',
+      countClass: 'text-emerald-700',
+    },
+  ];
