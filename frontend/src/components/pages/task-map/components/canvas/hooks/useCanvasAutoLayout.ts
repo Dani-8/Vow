@@ -65,3 +65,10 @@ export function useCanvasAutoLayout(
       if (!rankBuckets[r]) rankBuckets[r] = [];
       rankBuckets[r].push(n);
     });
+
+    const START_X = 80;
+    const START_Y = 80;
+    const COL_GAP = 340;
+    const ROW_GAP = 190;
+
+    const updatedNodes = currentMap.nodes.map((node) => {
