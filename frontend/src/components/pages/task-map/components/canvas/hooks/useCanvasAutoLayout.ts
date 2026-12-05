@@ -88,3 +88,9 @@ export function useCanvasAutoLayout(
       nodes: updatedNodes,
       updatedAt: 'Just now',
     });
+
+    onResetViewport();
+  };
+
+  return { handleAutoLayout };
+}
