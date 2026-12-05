@@ -50,3 +50,54 @@ export const ChallengesPage: React.FC<ChallengesPageProps> = ({
             paused: challenges.filter((c) => c.status === 'paused').length,
         };
     }, [challenges]);
+
+    // Filtered and searched challenges
+    const filteredChallenges = useMemo(() => {
+        return challenges.filter((c) => {
+            const matchStatus = (c.status || 'active') === activeFilter;
+            const matchSearch =
+                searchQuery.trim() === '' ||
+                c.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                (c.description && c.description.toLowerCase().includes(searchQuery.toLowerCase())) ||
+                (c.tags && c.tags.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase())));
+            return matchStatus && matchSearch;
+        });
+    }, [challenges, activeFilter, searchQuery]);
+
+    const handleOpenCreateModal = () => {
+        setEditingChallenge(null);
+        setIsCreateModalOpen(true);
+    };
+
+    const handleTogglePause = async (challenge: Challenge) => {
+        const newStatus = challenge.status === 'paused' ? 'active' : 'paused';
+        await onUpdateChallenge(challenge.id || challenge._id || '', {
+            status: newStatus,
+        });
+    };
+
+    return (
+        <div className="space-y-6 animate-in fade-in duration-300 pb-16">
+            {/* Case 1: Total Challenges = 0 (Brand New User - Onboarding Hero View) */}
+            {challenges.length === 0 ? (
+                <ChallengesEmptyState
+                    isInitialOnboarding={true}
+                    onStartChallenge={handleOpenCreateModal}
+                    onOpenGuide={() => setIsGuideModalOpen(true)}
+                />
+            ) : (
+                /* Case 2: Total Challenges > 0 (User Has Challenges) */
+                <div className="space-y-6">
+                    {/* Unified Action Bar: Filters on Left, Search + Guide + Start Challenge on Right */}
+                    <ChallengesActionBar
+                        activeFilter={activeFilter}
+                        onFilterChange={setActiveFilter}
+                        counts={counts}
+                        searchQuery={searchQuery}
+                        onSearchChange={setSearchQuery}
+                        viewMode={viewMode}
+                        onViewModeChange={setViewMode}
+                        onOpenGuide={() => setIsGuideModalOpen(true)}
+                        onStartChallenge={handleOpenCreateModal}
+                    />
+
