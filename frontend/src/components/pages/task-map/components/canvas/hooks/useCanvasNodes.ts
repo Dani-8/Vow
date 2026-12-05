@@ -8,3 +8,10 @@ import {
 
 export function useCanvasNodes(
   currentMap: TaskMap,
+  tasks: Task[],
+  onUpdateMap: (updatedMap: TaskMap) => void
+) {
+  const [, setSubtasksTick] = useState(0);
+
+  useEffect(() => {
+    const handleSubtaskUpdate = () => {
