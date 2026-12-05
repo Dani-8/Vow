@@ -17,3 +17,9 @@ export function useCanvasConnections(
       relationship,
       isCritical,
     };
+    onUpdateMap({
+      ...currentMap,
+      connections: [...currentMap.connections, newConn],
+      updatedAt: 'Just now',
+    });
+  };
