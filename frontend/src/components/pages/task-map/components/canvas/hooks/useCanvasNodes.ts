@@ -44,3 +44,7 @@ export function useCanvasNodes(
       let matchedTaskId = targetNode.taskId;
 
       for (const cand of tasks) {
+        const subs = getSubTasksForTaskId(cand._id, cand.subTasks);
+        if (subs.some((s) => s.id === targetNode.subTaskId)) {
+          matchedTaskId = cand._id;
+          const subTaskStatus = newStatus === 'todo' ? 'pending' : newStatus;
