@@ -57,3 +57,26 @@ export const TaskMapControlsBar: React.FC<TaskMapControlsBarProps> = ({
     },
   ];
 
+  return (
+    <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3.5">
+      {/* Left: Filter Tabs */}
+      <div className="flex items-center space-x-2 overflow-visible shrink-0">
+        {filters.map(({ key, label, count, activeClass, countClass }) => (
+          <button
+            key={key}
+            onClick={() => onFilterChange(key)}
+            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 shrink-0 ${
+              activeFilter === key
+                ? `neu-inset ${activeClass} font-black`
+                : 'neu-button text-[#717699] hover:text-[#1a1c35]'
+            }`}
+          >
+            <span>{label}</span>
+            <span
+              className={`text-[10px] px-1.5 py-0.2 rounded-full neu-inset ${countClass}`}
+            >
+              {count}
+            </span>
+          </button>
+        ))}
+      </div>
