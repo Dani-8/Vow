@@ -101,3 +101,51 @@ export const ChallengesPage: React.FC<ChallengesPageProps> = ({
                         onStartChallenge={handleOpenCreateModal}
                     />
 
+                    {/* Dynamic Empty State vs Cards Grid */}
+                    {filteredChallenges.length === 0 ? (
+                        <ChallengesEmptyState
+                            activeFilter={activeFilter}
+                            searchQuery={searchQuery}
+                            onClearSearch={() => setSearchQuery('')}
+                            onViewActive={() => setActiveFilter('active')}
+                            onStartChallenge={handleOpenCreateModal}
+                            onOpenGuide={() => setIsGuideModalOpen(true)}
+                        />
+                    ) : (
+                        <div className="space-y-8">
+                            {/* Challenges Grid / List */}
+                            <div
+                                className={
+                                    viewMode === 'grid'
+                                        ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6'
+                                        : 'space-y-3'
+                                }
+                            >
+                                {filteredChallenges.map((challenge) => {
+                                    const challengeId = challenge.id || challenge._id || '';
+                                    return (
+                                        <ChallengeCard
+                                            key={challengeId}
+                                            challenge={challenge}
+                                            viewMode={viewMode}
+                                            onSelect={onSelectChallenge}
+                                            onEdit={(c) => {
+                                                setEditingChallenge(c);
+                                                setIsCreateModalOpen(true);
+                                            }}
+                                            onTogglePause={handleTogglePause}
+                                            onDelete={(c) => setChallengeToDelete(c)}
+                                            isMenuOpen={cardMenuOpenId === challengeId}
+                                            onToggleMenu={(id) =>
+                                                setCardMenuOpenId(cardMenuOpenId === id ? null : id)
+                                            }
+                                        />
+                                    );
+                                })}
+                            </div>
+
+                        </div>
+                    )}
+                </div>
+            )}
+
