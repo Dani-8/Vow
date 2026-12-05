@@ -1,13 +1,15 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { Unlock } from 'lucide-react';
 import { Task } from '../../../types';
-import { clearStoredPin } from '../../../api';
+import { usePersistedViewMode } from '../../../hooks/usePersistedViewMode';
 import { TaskControlsBar, FilterCategory } from './components/main/TaskControlsBar';
 import { TaskGrid } from './components/main/TaskGrid';
+import { HowTasksWorkModal } from './components/main/HowTasksWorkModal';
 import { LockedVaultCard } from '../../dashboard/LockedVaultCard';
 
 interface TasksPageProps {
     tasks: Task[];
+    allTasks?: Task[];
     searchQuery: string;
     onSearchChange: (query: string) => void;
     activeFilter: FilterCategory;
@@ -19,7 +21,6 @@ interface TasksPageProps {
     onDeleteTask: (task: Task) => void;
     onViewDetails: (task: Task) => void;
     onCreateNewGoal: () => void;
-    // Vault specific
     isVaultView?: boolean;
     isVaultUnlocked?: boolean;
     onOpenPinModal?: () => void;
@@ -28,6 +29,7 @@ interface TasksPageProps {
 
 export const TasksPage: React.FC<TasksPageProps> = ({
     tasks,
+    allTasks,
     searchQuery,
     onSearchChange,
     activeFilter,
@@ -44,21 +46,44 @@ export const TasksPage: React.FC<TasksPageProps> = ({
     onOpenPinModal,
     onLockVault,
 }) => {
+    const [viewMode, setViewMode] = usePersistedViewMode('vow_view_mode_tasks', 'grid');
+    const [isGuideOpen, setIsGuideOpen] = useState(false);
+
+    const sourceList = allTasks ?? tasks;
+
+    const counts = useMemo(
+        () => ({
+            all: sourceList.length,
+            habits: sourceList.filter((t) => t.isHabit).length,
+            tasks: sourceList.filter((t) => !t.isHabit).length,
+            todo: sourceList.filter((t) => t.status !== 'completed').length,
+            completed: sourceList.filter((t) => t.status === 'completed').length,
+        }),
+        [sourceList]
+    );
+
     if (isVaultView && !isVaultUnlocked) {
         return <LockedVaultCard onEnterPin={onOpenPinModal || (() => { })} />;
     }
 
-    return (
-        <div className="space-y-6">
-            {/* Controls Bar */}
-            <TaskControlsBar
-                searchQuery={searchQuery}
-                onSearchChange={onSearchChange}
-                activeFilter={activeFilter}
-                onFilterChange={onFilterChange}
-            />
+    const isTrulyEmpty = sourceList.length === 0;
 
-            {/* Private Vault Badge */}
+    return (
+        <div className="space-y-6 animate-in fade-in duration-300">
+            {!isTrulyEmpty && (
+                <TaskControlsBar
+                    searchQuery={searchQuery}
+                    onSearchChange={onSearchChange}
+                    activeFilter={activeFilter}
+                    onFilterChange={onFilterChange}
+                    counts={counts}
+                    viewMode={viewMode}
+                    onViewModeChange={setViewMode}
+                    onOpenGuide={() => setIsGuideOpen(true)}
+                    onCreateNewGoal={onCreateNewGoal}
+                />
+            )}
+
             {isVaultView && (
                 <div className="neu-badge p-4 rounded-2xl flex items-center justify-between border border-purple-200">
                     <div className="flex items-center space-x-3">
@@ -83,10 +108,16 @@ export const TasksPage: React.FC<TasksPageProps> = ({
                 </div>
             )}
 
-            {/* Task Cards Grid */}
             <TaskGrid
                 tasks={tasks}
                 searchQuery={searchQuery}
+                activeFilter={activeFilter}
+                viewMode={viewMode}
+                isVaultView={isVaultView}
+                onClearFilters={() => {
+                    onSearchChange('');
+                    onFilterChange('all');
+                }}
                 onToggleComplete={onToggleComplete}
                 onTogglePrivate={onTogglePrivate}
                 onOpenAIAssist={onOpenAIAssist}
@@ -94,6 +125,11 @@ export const TasksPage: React.FC<TasksPageProps> = ({
                 onDeleteTask={onDeleteTask}
                 onViewDetails={onViewDetails}
                 onCreateNewGoal={onCreateNewGoal}
+            />
+
+            <HowTasksWorkModal
+                isOpen={isGuideOpen}
+                onClose={() => setIsGuideOpen(false)}
             />
         </div>
     );
