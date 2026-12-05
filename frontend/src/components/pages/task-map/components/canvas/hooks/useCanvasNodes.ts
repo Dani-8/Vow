@@ -1,106 +1,106 @@
 import { useState, useEffect } from 'react';
 import { Task, TaskMap, TaskMapNode } from '../../../../../../types';
 import {
-  SUBTASKS_UPDATED_EVENT,
-  getSubTasksForTaskId,
-  saveSubTasksForTaskId,
+    SUBTASKS_UPDATED_EVENT,
+    getSubTasksForTaskId,
+    saveSubTasksForTaskId,
 } from '../../../../../../utils/subtaskStorage';
 
 export function useCanvasNodes(
-  currentMap: TaskMap,
-  tasks: Task[],
-  onUpdateMap: (updatedMap: TaskMap) => void
+    currentMap: TaskMap,
+    tasks: Task[],
+    onUpdateMap: (updatedMap: TaskMap) => void
 ) {
-  const [, setSubtasksTick] = useState(0);
+    const [, setSubtasksTick] = useState(0);
 
-  useEffect(() => {
-    const handleSubtaskUpdate = () => {
-      setSubtasksTick((t) => t + 1);
-    };
-    window.addEventListener(SUBTASKS_UPDATED_EVENT, handleSubtaskUpdate);
-    return () => {
-      window.removeEventListener(SUBTASKS_UPDATED_EVENT, handleSubtaskUpdate);
-    };
-  }, []);
+    useEffect(() => {
+        const handleSubtaskUpdate = () => {
+            setSubtasksTick((t) => t + 1);
+        };
+        window.addEventListener(SUBTASKS_UPDATED_EVENT, handleSubtaskUpdate);
+        return () => {
+            window.removeEventListener(SUBTASKS_UPDATED_EVENT, handleSubtaskUpdate);
+        };
+    }, []);
 
-  const taskMapById = new Map<string, Task>();
-  tasks.forEach((t) => taskMapById.set(t._id, t));
+    const taskMapById = new Map<string, Task>();
+    tasks.forEach((t) => taskMapById.set(t._id, t));
 
-  const handlePositionChange = (nodeId: string, newX: number, newY: number) => {
-    const updatedNodes = currentMap.nodes.map((n) =>
-      n.id === nodeId ? { ...n, x: newX, y: newY } : n
-    );
-    onUpdateMap({ ...currentMap, nodes: updatedNodes, updatedAt: 'Just now' });
-  };
-
-  const handleNodeStatusChange = (
-    nodeId: string,
-    newStatus: 'todo' | 'in_progress' | 'completed'
-  ) => {
-    const targetNode = currentMap.nodes.find((n) => n.id === nodeId);
-    if (!targetNode) return;
-
-    if (targetNode.subTaskId) {
-      let matchedTaskId = targetNode.taskId;
-
-      for (const cand of tasks) {
-        const subs = getSubTasksForTaskId(cand._id, cand.subTasks);
-        if (subs.some((s) => s.id === targetNode.subTaskId)) {
-          matchedTaskId = cand._id;
-          const subTaskStatus = newStatus === 'todo' ? 'pending' : newStatus;
-          const updatedSubs = subs.map((s) =>
-            s.id === targetNode.subTaskId
-              ? {
-                  ...s,
-                  status: subTaskStatus as any,
-                  timeLeft:
-                    newStatus === 'completed'
-                      ? 'Completed'
-                      : s.timeLeft || 'In progress',
-                }
-              : s
-          );
-          saveSubTasksForTaskId(cand._id, updatedSubs);
-          break;
-        }
-      }
-
-      if (matchedTaskId) {
-        const liveSubs = getSubTasksForTaskId(matchedTaskId);
-        const subTaskStatus = newStatus === 'todo' ? 'pending' : newStatus;
-        const updatedSubs = liveSubs.map((s) =>
-          s.id === targetNode.subTaskId
-            ? {
-                ...s,
-                status: subTaskStatus as any,
-                timeLeft:
-                  newStatus === 'completed'
-                    ? 'Completed'
-                    : s.timeLeft || 'In progress',
-              }
-            : s
+    const handlePositionChange = (nodeId: string, newX: number, newY: number) => {
+        const updatedNodes = currentMap.nodes.map((n) =>
+            n.id === nodeId ? { ...n, x: newX, y: newY } : n
         );
-        saveSubTasksForTaskId(matchedTaskId, updatedSubs);
-      }
-    }
+        onUpdateMap({ ...currentMap, nodes: updatedNodes, updatedAt: 'Just now' });
+    };
 
-    const progressVal =
-      newStatus === 'completed' ? 100 : newStatus === 'in_progress' ? 50 : 0;
-    const updatedNodes = currentMap.nodes.map((n) =>
-      n.id === nodeId
-        ? {
-            ...n,
-            customStatus: newStatus,
-            customProgress: progressVal,
-          }
-        : n
-    );
+    const handleNodeStatusChange = (
+        nodeId: string,
+        newStatus: 'todo' | 'in_progress' | 'completed'
+    ) => {
+        const targetNode = currentMap.nodes.find((n) => n.id === nodeId);
+        if (!targetNode) return;
 
-    onUpdateMap({
-      ...currentMap,
-      nodes: updatedNodes,
-      updatedAt: 'Just now',
-    });
-    setSubtasksTick((t) => t + 1);
-  };
+        if (targetNode.subTaskId) {
+            let matchedTaskId = targetNode.taskId;
+
+            for (const cand of tasks) {
+                const subs = getSubTasksForTaskId(cand._id, cand.subTasks);
+                if (subs.some((s) => s.id === targetNode.subTaskId)) {
+                    matchedTaskId = cand._id;
+                    const subTaskStatus = newStatus === 'todo' ? 'pending' : newStatus;
+                    const updatedSubs = subs.map((s) =>
+                        s.id === targetNode.subTaskId
+                            ? {
+                                ...s,
+                                status: subTaskStatus as any,
+                                timeLeft:
+                                    newStatus === 'completed'
+                                        ? 'Completed'
+                                        : s.timeLeft || 'In progress',
+                            }
+                            : s
+                    );
+                    saveSubTasksForTaskId(cand._id, updatedSubs);
+                    break;
+                }
+            }
+
+            if (matchedTaskId) {
+                const liveSubs = getSubTasksForTaskId(matchedTaskId);
+                const subTaskStatus = newStatus === 'todo' ? 'pending' : newStatus;
+                const updatedSubs = liveSubs.map((s) =>
+                    s.id === targetNode.subTaskId
+                        ? {
+                            ...s,
+                            status: subTaskStatus as any,
+                            timeLeft:
+                                newStatus === 'completed'
+                                    ? 'Completed'
+                                    : s.timeLeft || 'In progress',
+                        }
+                        : s
+                );
+                saveSubTasksForTaskId(matchedTaskId, updatedSubs);
+            }
+        }
+
+        const progressVal =
+            newStatus === 'completed' ? 100 : newStatus === 'in_progress' ? 50 : 0;
+        const updatedNodes = currentMap.nodes.map((n) =>
+            n.id === nodeId
+                ? {
+                    ...n,
+                    customStatus: newStatus,
+                    customProgress: progressVal,
+                }
+                : n
+        );
+
+        onUpdateMap({
+            ...currentMap,
+            nodes: updatedNodes,
+            updatedAt: 'Just now',
+        });
+        setSubtasksTick((t) => t + 1);
+    };
 
