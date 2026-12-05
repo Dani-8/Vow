@@ -275,3 +275,30 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       />
     );
   }
+
+  if (activeView === 'challenge-detail' || (selectedChallenge && activeView === 'challenges' && location.pathname.startsWith('/app/challenges/'))) {
+    const challengeParam = decodeURIComponent(location.pathname.replace('/app/challenges/', ''));
+    const currentChallenge =
+      findChallengeBySlugParam(challenges, challengeParam) ||
+      selectedChallenge ||
+      challenges[0];
+
+    if (currentChallenge) {
+      return (
+        <ChallengeDetailPage
+          challenge={currentChallenge}
+          onBack={() => {
+            setSelectedChallenge(null);
+            navigateToView('challenges');
+          }}
+          onUpdateChallenge={onUpdateChallenge}
+          onDeleteChallenge={onDeleteChallenge}
+          onLogDay={onLogChallengeDay}
+          onDeleteLog={onDeleteChallengeLog}
+          onStartNextSprint={onStartNextSprint}
+          onCompleteSprint={onCompleteSprint}
+          onUpdateSprintRule={onUpdateSprintRule}
+        />
+      );
+    }
+  }
