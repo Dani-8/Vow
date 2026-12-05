@@ -24,3 +24,83 @@ import { FeedPostPage } from '../feed/FeedPostPage';
 import { useFeedData } from '../feed/components/main/hooks/useFeedData';
 
 import { FilterCategory } from '../tasks/components/main/TaskControlsBar';
+
+interface AppRouterProps {
+  activeView: ActiveView;
+  location: Location;
+  user: User | null;
+  tasks: Task[];
+  privateTasks: Task[];
+  filteredTasks: Task[];
+  stats: MasterStreakStats | null;
+  isPrivateUnlocked: boolean;
+  selectedTaskForDetail: Task | null;
+  setSelectedTaskForDetail: (task: Task | null) => void;
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
+  filter: FilterCategory;
+  setFilter: (filter: FilterCategory) => void;
+  navigate: NavigateFunction;
+  navigateToView: (view: 'home' | 'landing' | 'visible' | 'private' | 'stats' | 'auth' | 'task-map' | 'challenges' | 'challenge-detail', param?: string) => void;
+  setIsPrivateUnlocked: (unlocked: boolean) => void;
+  onCheckInToday: () => void;
+  onToggleComplete: (task: Task) => void;
+  onTogglePrivate: (task: Task) => void;
+  onEditTask: (task: Task) => void;
+  onDeleteTask: (task: Task) => void;
+  onOpenAIAssist: (task?: Task) => void;
+  onOpenCreateModal: () => void;
+  onOpenPinModal: () => void;
+  challenges: Challenge[];
+  selectedChallenge: Challenge | null;
+  setSelectedChallenge: (challenge: Challenge | null) => void;
+  onCreateChallenge: (data: Partial<Challenge>) => Promise<void>;
+  onUpdateChallenge: (id: string, updates: Partial<Challenge>) => Promise<void>;
+  onDeleteChallenge: (id: string) => Promise<void>;
+  onLogChallengeDay: (
+    id: string,
+    logData: {
+      dayNumber: number;
+      date?: string;
+      status?: 'completed' | 'rest' | 'missed';
+      note?: string;
+      timeSpent?: string;
+    }
+  ) => Promise<void>;
+  onDeleteChallengeLog: (challengeId: string, logId: string) => Promise<void>;
+  onStartNextSprint?: (
+    challengeId: string,
+    sprintData: {
+      title: string;
+      targetDays: number;
+      startDate: string;
+      targetEndDate?: string;
+      rule?: string;
+    }
+  ) => Promise<void>;
+  onCompleteSprint?: (
+    challengeId: string,
+    sprintId: string,
+    retrospective: {
+      completedAt: string;
+      summary: string;
+      score?: number;
+      keyLearnings?: string;
+    },
+    markChallengeCompleted?: boolean
+  ) => Promise<void>;
+  onUpdateSprintRule?: (challengeId: string, sprintId: string, rule: string) => Promise<void>;
+  taskMaps: TaskMap[];
+  activeTaskMap: TaskMap | null;
+  onOpenTaskMap: (mapId: string) => void;
+  onBackToTaskMaps: () => void;
+  onCreateTaskMap: (
+    name: string,
+    description?: string,
+    color?: MapAccentColor,
+    category?: string,
+    icon?: string
+  ) => void;
+  onUpdateTaskMap: (updatedMap: TaskMap) => void;
+  onDeleteTaskMap: (mapId: string) => void;
+}
