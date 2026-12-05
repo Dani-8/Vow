@@ -84,3 +84,10 @@ export function useCanvasNodes(
       }
     }
 
+    const progressVal =
+      newStatus === 'completed' ? 100 : newStatus === 'in_progress' ? 50 : 0;
+    const updatedNodes = currentMap.nodes.map((n) =>
+      n.id === nodeId
+        ? {
+            ...n,
+            customStatus: newStatus,
