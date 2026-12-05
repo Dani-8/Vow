@@ -34,3 +34,9 @@ export function useCanvasNodes(
   };
 
   const handleNodeStatusChange = (
+    nodeId: string,
+    newStatus: 'todo' | 'in_progress' | 'completed'
+  ) => {
+    const targetNode = currentMap.nodes.find((n) => n.id === nodeId);
+    if (!targetNode) return;
+
