@@ -143,3 +143,12 @@ export function useCanvasNodes(
         subTaskId: item.subTaskId,
         x: startX + (index % 3) * 300,
         y: startY + Math.floor(index / 3) * 200,
+        customTitle: subTask?.title || mainTask?.title || 'Imported Goal',
+        customStatus: (subTask?.status as any) || mainTask?.status || 'todo',
+        customProgress: mainTask?.status === 'completed' ? 100 : 50,
+      });
+    });
+
+    onUpdateMap({ ...currentMap, nodes: newNodes, updatedAt: 'Just now' });
+  };
+
