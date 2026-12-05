@@ -115,3 +115,10 @@ export function useCanvasNodes(
       connections: updatedConnections,
       updatedAt: 'Just now',
     });
+  };
+
+  const handleImportTasks = (
+    selectedItems: { taskId: string; subTaskId?: string }[]
+  ) => {
+    const existingIds = new Set(currentMap.nodes.map((n) => n.id));
+    const newNodes: TaskMapNode[] = [...currentMap.nodes];
