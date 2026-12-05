@@ -99,3 +99,8 @@ export function useCanvasNodes(
     onUpdateMap({
       ...currentMap,
       nodes: updatedNodes,
+      updatedAt: 'Just now',
+    });
+    setSubtasksTick((t) => t + 1);
+  };
+
