@@ -5,3 +5,6 @@ import {
   getSubTasksForTaskId,
   saveSubTasksForTaskId,
 } from '../../../../../../utils/subtaskStorage';
+
+export function useCanvasNodes(
+  currentMap: TaskMap,
