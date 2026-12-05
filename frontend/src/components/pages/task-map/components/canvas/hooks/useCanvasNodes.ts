@@ -122,3 +122,9 @@ export function useCanvasNodes(
     ) => {
         const existingIds = new Set(currentMap.nodes.map((n) => n.id));
         const newNodes: TaskMapNode[] = [...currentMap.nodes];
+
+    const startX = 200 + (currentMap.nodes.length % 3) * 280;
+    const startY = 150 + Math.floor(currentMap.nodes.length / 3) * 180;
+
+    selectedItems.forEach((item, index) => {
+      const nodeKey = item.subTaskId
