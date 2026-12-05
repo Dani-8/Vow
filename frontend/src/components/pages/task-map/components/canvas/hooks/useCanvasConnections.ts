@@ -1,0 +1,8 @@
+import { RelationshipType, TaskMap, TaskMapConnection } from '../../../../../../types';
+
+export function useCanvasConnections(
+  currentMap: TaskMap,
+  onUpdateMap: (updatedMap: TaskMap) => void
+) {
+  const handleAddConnection = (
+    fromNodeId: string,
