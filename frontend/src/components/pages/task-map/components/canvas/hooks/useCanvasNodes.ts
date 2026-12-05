@@ -26,3 +26,8 @@ export function useCanvasNodes(
   const taskMapById = new Map<string, Task>();
   tasks.forEach((t) => taskMapById.set(t._id, t));
 
+  const handlePositionChange = (nodeId: string, newX: number, newY: number) => {
+    const updatedNodes = currentMap.nodes.map((n) =>
+      n.id === nodeId ? { ...n, x: newX, y: newY } : n
+    );
+    onUpdateMap({ ...currentMap, nodes: updatedNodes, updatedAt: 'Just now' });
