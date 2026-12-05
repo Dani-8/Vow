@@ -15,3 +15,10 @@ export function useCanvasAutoLayout(
       inDegree[n.id] = 0;
       outgoing[n.id] = [];
     });
+
+    currentMap.connections.forEach((conn) => {
+      if (inDegree[conn.toNodeId] !== undefined) {
+        inDegree[conn.toNodeId] += 1;
+      }
+      if (outgoing[conn.fromNodeId]) {
+        outgoing[conn.fromNodeId].push(conn.toNodeId);
