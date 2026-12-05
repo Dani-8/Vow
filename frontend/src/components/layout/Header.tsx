@@ -43,7 +43,7 @@ export const Header: React.FC<HeaderProps> = ({
                 return 'Task Workspace & Sub-Task Timeline';
             case 'task-map':
                 return 'Task Map';
-            case 'task-map-detail':
+            case 'task-map-canvas':
                 return 'Task Map Canvas';
             case 'challenges':
                 return 'Challenges';
