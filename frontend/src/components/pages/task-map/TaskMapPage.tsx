@@ -176,3 +176,29 @@ export const TaskMapPage: React.FC<TaskMapPageProps> = ({
           )}
         </div>
       )}
+
+      {editingMap && (
+        <EditMapModal
+          isOpen={!!editingMap}
+          onClose={() => setEditingMap(null)}
+          map={editingMap}
+          onUpdateMap={(updated) => {
+            onUpdateMap(updated);
+            setEditingMap(null);
+          }}
+        />
+      )}
+
+      <CreateMapModal
+        isOpen={isCreateModalOpen}
+        onClose={() => setIsCreateModalOpen(false)}
+        onCreateMap={onCreateMap}
+      />
+
+      <LearnTaskMapModal
+        isOpen={isLearnModalOpen}
+        onClose={() => setIsLearnModalOpen(false)}
+      />
+    </div>
+  );
+};
