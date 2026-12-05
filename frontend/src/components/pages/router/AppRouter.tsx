@@ -198,3 +198,41 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       />
     );
   }
+
+  if (activeView === 'home') {
+    return (
+      <HomeView
+        tasks={tasks}
+        stats={stats}
+        onToggleComplete={onToggleComplete}
+        onCheckInToday={onCheckInToday}
+        onOpenCreateModal={onOpenCreateModal}
+        onOpenAIAssist={onOpenAIAssist}
+        onViewTaskDetail={(t) => {
+          setSelectedTaskForDetail(t);
+          navigate(`/app/task/${getTaskSlug(t)}`);
+        }}
+      />
+    );
+  }
+
+  if (activeView === 'feed') {
+    return (
+      <FeedPage
+        currentUser={user}
+        onNavigateToView={navigateToView}
+        onViewPostPage={(post) => navigateToView('feed-post', post.id)}
+      />
+    );
+  }
+
+  if (activeView === 'feed-post' || location.pathname.startsWith('/app/feed/')) {
+    const postIdParam = decodeURIComponent(location.pathname.replace('/app/feed/', ''));
+    return (
+      <FeedPostPageWrapper
+        postId={postIdParam}
+        onBack={() => navigateToView('feed')}
+        onNavigateToView={navigateToView}
+      />
+    );
+  }
