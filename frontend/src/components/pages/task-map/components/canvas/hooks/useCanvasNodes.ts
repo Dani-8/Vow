@@ -104,21 +104,21 @@ export function useCanvasNodes(
         setSubtasksTick((t) => t + 1);
     };
 
-  const handleDeleteNode = (nodeId: string) => {
-    const updatedNodes = currentMap.nodes.filter((n) => n.id !== nodeId);
-    const updatedConnections = currentMap.connections.filter(
-      (c) => c.fromNodeId !== nodeId && c.toNodeId !== nodeId
-    );
-    onUpdateMap({
-      ...currentMap,
-      nodes: updatedNodes,
-      connections: updatedConnections,
-      updatedAt: 'Just now',
-    });
-  };
+    const handleDeleteNode = (nodeId: string) => {
+        const updatedNodes = currentMap.nodes.filter((n) => n.id !== nodeId);
+        const updatedConnections = currentMap.connections.filter(
+            (c) => c.fromNodeId !== nodeId && c.toNodeId !== nodeId
+        );
+        onUpdateMap({
+            ...currentMap,
+            nodes: updatedNodes,
+            connections: updatedConnections,
+            updatedAt: 'Just now',
+        });
+    };
 
-  const handleImportTasks = (
-    selectedItems: { taskId: string; subTaskId?: string }[]
-  ) => {
-    const existingIds = new Set(currentMap.nodes.map((n) => n.id));
-    const newNodes: TaskMapNode[] = [...currentMap.nodes];
+    const handleImportTasks = (
+        selectedItems: { taskId: string; subTaskId?: string }[]
+    ) => {
+        const existingIds = new Set(currentMap.nodes.map((n) => n.id));
+        const newNodes: TaskMapNode[] = [...currentMap.nodes];
