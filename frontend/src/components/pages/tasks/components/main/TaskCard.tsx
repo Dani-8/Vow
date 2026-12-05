@@ -104,3 +104,56 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                         )}
                     </div>
                 </div>
+
+                <div className="flex items-center space-x-3 sm:space-x-5 shrink-0">
+                    <div className="hidden md:flex items-center space-x-4 text-xs font-extrabold">
+                        <span className="flex items-center space-x-1 text-amber-600">
+                            <Flame className="w-3.5 h-3.5" />
+                            <span>{currentStreak}d</span>
+                        </span>
+                        {timeLeftStr && (
+                            <span className="flex items-center space-x-1 text-[#717699] text-[11px]">
+                                <Clock className="w-3.5 h-3.5 text-[#549acb]" />
+                                <span>{timeLeftStr}</span>
+                            </span>
+                        )}
+                    </div>
+
+                    <TaskCardMenu
+                        task={task}
+                        isStruggling={isStruggling}
+                        onOpenAIAssist={onOpenAIAssist}
+                        onTogglePrivate={onTogglePrivate}
+                        onEditTask={onEditTask}
+                        onDeleteTask={onDeleteTask}
+                    />
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <div
+            onClick={() => onViewDetails && onViewDetails(task)}
+            className={`neu-card p-4 transition-all duration-300 relative group cursor-pointer hover:shadow-md ${isCompleted
+                    ? 'opacity-85 bg-[#E0E5EC]/80 border-emerald-300/50'
+                    : isStruggling
+                        ? 'border-amber-300/80 neu-glow-orange'
+                        : ''
+                }`}
+        >
+            <div className="flex items-start justify-between gap-3 mb-2">
+                <TaskCardHeader
+                    task={task}
+                    isCompleted={isCompleted}
+                    onToggleComplete={onToggleComplete}
+                />
+                <TaskCardMenu
+                    task={task}
+                    isStruggling={isStruggling}
+                    onOpenAIAssist={onOpenAIAssist}
+                    onTogglePrivate={onTogglePrivate}
+                    onEditTask={onEditTask}
+                    onDeleteTask={onDeleteTask}
+                />
+            </div>
