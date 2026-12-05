@@ -40,3 +40,7 @@ export function useCanvasNodes(
     const targetNode = currentMap.nodes.find((n) => n.id === nodeId);
     if (!targetNode) return;
 
+    if (targetNode.subTaskId) {
+      let matchedTaskId = targetNode.taskId;
+
+      for (const cand of tasks) {
