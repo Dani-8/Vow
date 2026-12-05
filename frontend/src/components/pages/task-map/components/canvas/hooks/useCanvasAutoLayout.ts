@@ -22,3 +22,9 @@ export function useCanvasAutoLayout(
       }
       if (outgoing[conn.fromNodeId]) {
         outgoing[conn.fromNodeId].push(conn.toNodeId);
+      }
+    });
+
+    const nodeRanks: Record<string, number> = {};
+    const queue: string[] = [];
+
