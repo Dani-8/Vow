@@ -152,3 +152,11 @@ export function useCanvasNodes(
     onUpdateMap({ ...currentMap, nodes: newNodes, updatedAt: 'Just now' });
   };
 
+  return {
+    taskMapById,
+    handlePositionChange,
+    handleNodeStatusChange,
+    handleDeleteNode,
+    handleImportTasks,
+  };
+}
