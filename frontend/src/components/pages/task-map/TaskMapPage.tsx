@@ -53,3 +53,68 @@ export const TaskMapPage: React.FC<TaskMapPageProps> = ({
   const [isLearnModalOpen, setIsLearnModalOpen] = useState(false);
   const [, setTick] = useState(0);
 
+  useEffect(() => {
+    const handleClickOutside = () => setActiveMenuMapId(null);
+    window.addEventListener('click', handleClickOutside);
+    return () => window.removeEventListener('click', handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    const handleSubtaskUpdate = () => setTick((t) => t + 1);
+    window.addEventListener(SUBTASKS_UPDATED_EVENT, handleSubtaskUpdate);
+    return () => {
+      window.removeEventListener(SUBTASKS_UPDATED_EVENT, handleSubtaskUpdate);
+    };
+  }, []);
+
+  const counts = useMemo(
+    () => ({
+      all: maps.length,
+      primary: maps.filter((m) => m.isPrimary).length,
+      linked: maps.filter((m) => (m.nodes || []).length > 0).length,
+    }),
+    [maps]
+  );
+
+  const calculateMapProgress = (map: TaskMap): number => {
+    if (!map.nodes || map.nodes.length === 0) return 0;
+    let sum = 0;
+    map.nodes.forEach((node) => {
+      const dynamic = getNodeDynamicStatusAndProgress(node, tasks);
+      sum += dynamic.progress;
+    });
+    return Math.round(sum / map.nodes.length);
+  };
+
+  const filteredMaps = maps.filter((m) => {
+    if (activeFilter === 'primary' && !m.isPrimary) return false;
+    if (activeFilter === 'linked' && (m.nodes || []).length === 0) return false;
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase();
+    return (
+      m.name.toLowerCase().includes(q) ||
+      (m.description || '').toLowerCase().includes(q) ||
+      (m.category || '').toLowerCase().includes(q)
+    );
+  });
+
+  return (
+    <div className="space-y-6 animate-in fade-in duration-300">
+      {maps.length === 0 ? (
+        <EmptyTaskMapsState
+          onCreateFirstMap={() => setIsCreateModalOpen(true)}
+          onOpenLearnModal={() => setIsLearnModalOpen(true)}
+        />
+      ) : (
+        <div className="space-y-6">
+          <TaskMapControlsBar
+            activeFilter={activeFilter}
+            onFilterChange={setActiveFilter}
+            counts={counts}
+            searchQuery={searchQuery}
+            onSearchChange={setSearchQuery}
+            viewMode={viewMode}
+            onViewModeChange={setViewMode}
+            onOpenGuide={() => setIsLearnModalOpen(true)}
+            onCreateMap={() => setIsCreateModalOpen(true)}
+          />
