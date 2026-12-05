@@ -80,3 +80,43 @@ export const TaskMapControlsBar: React.FC<TaskMapControlsBarProps> = ({
           </button>
         ))}
       </div>
+
+      {/* Right: Search + View Toggle + Guide + Create Map */}
+      <div className="flex items-center space-x-2 flex-1 lg:flex-initial justify-end">
+        <div className="relative flex-1 lg:w-56 min-w-[140px]">
+          <Search className="w-4 h-4 text-[#717699] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder="Search roadmaps..."
+            className="w-full pl-9 pr-3 py-2 rounded-xl neu-input text-xs font-medium"
+          />
+        </div>
+
+        <div className="neu-card p-1 rounded-xl flex items-center space-x-1 shrink-0">
+          <button
+            type="button"
+            onClick={() => onViewModeChange('grid')}
+            className={`p-1.5 rounded-lg transition-all ${
+              viewMode === 'grid'
+                ? 'neu-button text-[#549acb]'
+                : 'text-[#717699] hover:text-[#1a1c35]'
+            }`}
+            title="Grid View"
+          >
+            <LayoutGrid className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onViewModeChange('list')}
+            className={`p-1.5 rounded-lg transition-all ${
+              viewMode === 'list'
+                ? 'neu-button text-[#549acb]'
+                : 'text-[#717699] hover:text-[#1a1c35]'
+            }`}
+            title="List View"
+          >
+            <List className="w-3.5 h-3.5" />
+          </button>
+        </div>
