@@ -31,3 +31,6 @@ export function useCanvasNodes(
       n.id === nodeId ? { ...n, x: newX, y: newY } : n
     );
     onUpdateMap({ ...currentMap, nodes: updatedNodes, updatedAt: 'Just now' });
+  };
+
+  const handleNodeStatusChange = (
