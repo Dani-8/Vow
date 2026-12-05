@@ -347,3 +347,42 @@ export const AppRouter: React.FC<AppRouterProps> = ({
     />
   );
 }
+
+// Clean internal wrapper connecting FeedPostPage with useFeedData
+function FeedPostPageWrapper({
+  postId,
+  onBack,
+  onNavigateToView,
+}: {
+  postId: string;
+  onBack: () => void;
+  onNavigateToView: (view: any, param?: string) => void;
+}) {
+  const {
+    posts,
+    savedIds,
+    likedIds,
+    copiedId,
+    handleToggleLike,
+    handleToggleSave,
+    handleShare,
+  } = useFeedData();
+
+  const currentPost = posts.find((p) => p.id === postId) || null;
+
+  return (
+    <FeedPostPage
+      post={currentPost}
+      postId={postId}
+      allPosts={posts}
+      onBack={onBack}
+      isLiked={currentPost ? likedIds.includes(currentPost.id) : false}
+      isSaved={currentPost ? savedIds.includes(currentPost.id) : false}
+      isCopied={currentPost ? copiedId === currentPost.id : false}
+      onToggleLike={handleToggleLike}
+      onToggleSave={handleToggleSave}
+      onShare={handleShare}
+      onSelectPost={(p) => onNavigateToView('feed-post', p.id)}
+    />
+  );
+};
