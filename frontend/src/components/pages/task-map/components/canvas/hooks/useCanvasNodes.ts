@@ -48,3 +48,10 @@ export function useCanvasNodes(
         if (subs.some((s) => s.id === targetNode.subTaskId)) {
           matchedTaskId = cand._id;
           const subTaskStatus = newStatus === 'todo' ? 'pending' : newStatus;
+          const updatedSubs = subs.map((s) =>
+            s.id === targetNode.subTaskId
+              ? {
+                  ...s,
+                  status: subTaskStatus as any,
+                  timeLeft:
+                    newStatus === 'completed'
