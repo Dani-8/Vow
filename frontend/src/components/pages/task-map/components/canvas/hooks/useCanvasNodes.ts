@@ -104,3 +104,8 @@ export function useCanvasNodes(
         setSubtasksTick((t) => t + 1);
     };
 
+  const handleDeleteNode = (nodeId: string) => {
+    const updatedNodes = currentMap.nodes.filter((n) => n.id !== nodeId);
+    const updatedConnections = currentMap.connections.filter(
+      (c) => c.fromNodeId !== nodeId && c.toNodeId !== nodeId
+    );
