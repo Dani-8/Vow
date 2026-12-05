@@ -28,3 +28,10 @@ export function useCanvasAutoLayout(
     const nodeRanks: Record<string, number> = {};
     const queue: string[] = [];
 
+    currentMap.nodes.forEach((n) => {
+      if (inDegree[n.id] === 0) {
+        nodeRanks[n.id] = 0;
+        queue.push(n.id);
+      }
+    });
+
