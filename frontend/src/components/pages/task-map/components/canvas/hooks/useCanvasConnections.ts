@@ -34,4 +34,8 @@ export function useCanvasConnections(
     }
   };
 
-  re
+  return {
+    handleAddConnection,
+    handleDeleteConnection,
+  };
+}
