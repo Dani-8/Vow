@@ -118,3 +118,61 @@ export const TaskMapPage: React.FC<TaskMapPageProps> = ({
             onOpenGuide={() => setIsLearnModalOpen(true)}
             onCreateMap={() => setIsCreateModalOpen(true)}
           />
+
+          {filteredMaps.length === 0 ? (
+            <div className="neu-card p-10 sm:p-14 bg-[#E0E5EC] flex flex-col items-center justify-center text-center space-y-4">
+              <div className="w-16 h-16 rounded-2xl neu-inset flex items-center justify-center text-[#549acb] bg-sky-50/60 shadow-inner">
+                <Search className="w-8 h-8 text-[#549acb]" />
+              </div>
+              <div className="space-y-1.5 max-w-md">
+                <h3 className="text-lg font-black text-[#1a1c35]">
+                  No Matching Roadmaps
+                </h3>
+                <p className="text-xs font-medium text-[#717699] leading-relaxed">
+                  {searchQuery
+                    ? `No roadmaps matched "${searchQuery}". Try another keyword or reset your filters.`
+                    : 'No roadmaps match this filter yet.'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setActiveFilter('all');
+                }}
+                className="neu-button px-5 py-2 rounded-xl font-bold text-xs text-[#549acb] hover:text-[#1a1c35] transition-all"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            <div
+              className={
+                viewMode === 'grid'
+                  ? 'grid grid-cols-1 md:grid-cols-2 gap-5'
+                  : 'space-y-3'
+              }
+            >
+              {filteredMaps.map((map) => (
+                <TaskMapCard
+                  key={map.id}
+                  map={map}
+                  progress={calculateMapProgress(map)}
+                  viewMode={viewMode}
+                  isMenuOpen={activeMenuMapId === map.id}
+                  onToggleMenu={() =>
+                    setActiveMenuMapId((prev) =>
+                      prev === map.id ? null : map.id
+                    )
+                  }
+                  onCloseMenu={() => setActiveMenuMapId(null)}
+                  onOpenMap={onOpenMap}
+                  onEditMap={setEditingMap}
+                  onUpdateMap={onUpdateMap}
+                  onDeleteMap={onDeleteMap}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
