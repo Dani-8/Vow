@@ -55,3 +55,13 @@ export function useCanvasAutoLayout(
 
     currentMap.nodes.forEach((n) => {
       if (nodeRanks[n.id] === undefined) {
+        nodeRanks[n.id] = 0;
+      }
+    });
+
+    const rankBuckets: Record<number, TaskMapNode[]> = {};
+    currentMap.nodes.forEach((n) => {
+      const r = nodeRanks[n.id];
+      if (!rankBuckets[r]) rankBuckets[r] = [];
+      rankBuckets[r].push(n);
+    });
