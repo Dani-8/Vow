@@ -15,3 +15,7 @@ export function useCanvasNodes(
 
   useEffect(() => {
     const handleSubtaskUpdate = () => {
+      setSubtasksTick((t) => t + 1);
+    };
+    window.addEventListener(SUBTASKS_UPDATED_EVENT, handleSubtaskUpdate);
+    return () => {
