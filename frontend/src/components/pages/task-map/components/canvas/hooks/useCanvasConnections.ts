@@ -6,3 +6,7 @@ export function useCanvasConnections(
 ) {
   const handleAddConnection = (
     fromNodeId: string,
+    toNodeId: string,
+    relationship: RelationshipType,
+    isCritical: boolean
+  ) => {
