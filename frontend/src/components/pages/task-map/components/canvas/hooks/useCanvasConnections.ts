@@ -10,3 +10,10 @@ export function useCanvasConnections(
     relationship: RelationshipType,
     isCritical: boolean
   ) => {
+    const newConn: TaskMapConnection = {
+      id: `conn-${Date.now()}`,
+      fromNodeId,
+      toNodeId,
+      relationship,
+      isCritical,
+    };
