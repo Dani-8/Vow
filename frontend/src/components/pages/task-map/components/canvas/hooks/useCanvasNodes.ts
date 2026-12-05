@@ -91,3 +91,11 @@ export function useCanvasNodes(
         ? {
             ...n,
             customStatus: newStatus,
+            customProgress: progressVal,
+          }
+        : n
+    );
+
+    onUpdateMap({
+      ...currentMap,
+      nodes: updatedNodes,
