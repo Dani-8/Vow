@@ -70,3 +70,10 @@ export function useCanvasNodes(
         const subTaskStatus = newStatus === 'todo' ? 'pending' : newStatus;
         const updatedSubs = liveSubs.map((s) =>
           s.id === targetNode.subTaskId
+            ? {
+                ...s,
+                status: subTaskStatus as any,
+                timeLeft:
+                  newStatus === 'completed'
+                    ? 'Completed'
+                    : s.timeLeft || 'In progress',
