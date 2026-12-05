@@ -55,3 +55,12 @@ export function useCanvasNodes(
                   status: subTaskStatus as any,
                   timeLeft:
                     newStatus === 'completed'
+                      ? 'Completed'
+                      : s.timeLeft || 'In progress',
+                }
+              : s
+          );
+          saveSubTasksForTaskId(cand._id, updatedSubs);
+          break;
+        }
+      }
