@@ -149,3 +149,52 @@ export const ChallengesPage: React.FC<ChallengesPageProps> = ({
                 </div>
             )}
 
+            {/* Create / Edit Challenge Modal */}
+            {isCreateModalOpen && (
+                <CreateChallengeModal
+                    isOpen={isCreateModalOpen}
+                    onClose={() => {
+                        setIsCreateModalOpen(false);
+                        setEditingChallenge(null);
+                    }}
+                    editingChallenge={editingChallenge}
+                    onSubmit={async (challengeData) => {
+                        if (editingChallenge) {
+                            await onUpdateChallenge(
+                                editingChallenge.id || editingChallenge._id || '',
+                                challengeData
+                            );
+                        } else {
+                            await onCreateChallenge(challengeData);
+                        }
+                    }}
+                />
+            )}
+
+            {/* Guide Modal */}
+            <HowChallengesWorkModal
+                isOpen={isGuideModalOpen}
+                onClose={() => setIsGuideModalOpen(false)}
+            />
+
+            {/* Delete Confirmation Modal */}
+            {challengeToDelete && (
+                <DeleteChallengeModal
+                    isOpen={!!challengeToDelete}
+                    onClose={() => setChallengeToDelete(null)}
+                    challengeTitle={challengeToDelete.title}
+                    isDeleting={isDeleting}
+                    onConfirm={async () => {
+                        try {
+                            setIsDeleting(true);
+                            await onDeleteChallenge(challengeToDelete.id || challengeToDelete._id || '');
+                            setChallengeToDelete(null);
+                        } finally {
+                            setIsDeleting(false);
+                        }
+                    }}
+                />
+            )}
+        </div>
+    );
+};
