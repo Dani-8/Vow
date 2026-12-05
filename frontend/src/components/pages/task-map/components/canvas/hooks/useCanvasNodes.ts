@@ -128,3 +128,11 @@ export function useCanvasNodes(
 
     selectedItems.forEach((item, index) => {
       const nodeKey = item.subTaskId
+        ? `node-sub-${item.subTaskId}`
+        : `node-${item.taskId}`;
+      if (existingIds.has(nodeKey)) return;
+
+      const mainTask = taskMapById.get(item.taskId);
+      const subTask = item.subTaskId
+        ? mainTask?.subTasks?.find((s) => s.id === item.subTaskId)
+        : undefined;
