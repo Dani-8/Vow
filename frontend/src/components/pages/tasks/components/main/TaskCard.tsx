@@ -38,13 +38,12 @@ export const TaskCard: React.FC<TaskCardProps> = ({
         return (
             <div
                 onClick={() => onViewDetails && onViewDetails(task)}
-                className={`neu-card p-3.5 sm:px-5 rounded-2xl transition-all duration-200 relative group cursor-pointer hover:shadow-md flex items-center justify-between gap-4 ${
-                    isCompleted
+                className={`neu-card p-3.5 sm:px-5 rounded-2xl transition-all duration-200 relative group cursor-pointer hover:shadow-md flex items-center justify-between gap-4 ${isCompleted
                         ? 'opacity-85 bg-[#E0E5EC]/80 border-emerald-300/50'
                         : isStruggling
                             ? 'border-amber-300/80 neu-glow-orange'
                             : ''
-                }`}
+                    }`}
             >
                 <div className="flex items-center space-x-3.5 min-w-0 flex-1">
                     <button
@@ -53,11 +52,10 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                             e.stopPropagation();
                             onToggleComplete(task);
                         }}
-                        className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition-all ${
-                            isCompleted
+                        className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 transition-all ${isCompleted
                                 ? 'bg-emerald-500 text-white shadow-sm'
                                 : 'neu-inset text-transparent hover:border-[#549acb]'
-                        }`}
+                            }`}
                         title={isCompleted ? 'Mark incomplete' : 'Mark complete'}
                     >
                         <Check className="w-3.5 h-3.5" />
@@ -66,32 +64,29 @@ export const TaskCard: React.FC<TaskCardProps> = ({
                     <div className="min-w-0 flex-1">
                         <div className="flex items-center space-x-2 flex-wrap gap-y-1">
                             <h3
-                                className={`text-sm font-black truncate ${
-                                    isCompleted
+                                className={`text-sm font-black truncate ${isCompleted
                                         ? 'line-through text-[#717699]'
                                         : 'text-[#1a1c35] group-hover:text-[#549acb] transition-colors'
-                                }`}
+                                    }`}
                             >
                                 {task.title}
                             </h3>
                             <span
-                                className={`text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0 ${
-                                    task.isHabit
+                                className={`text-[9px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider shrink-0 ${task.isHabit
                                         ? 'bg-amber-100/90 text-amber-800'
                                         : 'bg-sky-100/90 text-[#549acb]'
-                                }`}
+                                    }`}
                             >
                                 {task.isHabit ? 'Habit' : 'Task'}
                             </span>
                             {task.priority && (
                                 <span
-                                    className={`text-[9px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${
-                                        task.priority === 'High'
+                                    className={`text-[9px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${task.priority === 'High'
                                             ? 'bg-rose-100 text-rose-700'
                                             : task.priority === 'Medium'
-                                            ? 'bg-amber-100 text-amber-700'
-                                            : 'bg-slate-200 text-[#717699]'
-                                    }`}
+                                                ? 'bg-amber-100 text-amber-700'
+                                                : 'bg-slate-200 text-[#717699]'
+                                        }`}
                                 >
                                     {task.priority}
                                 </span>
