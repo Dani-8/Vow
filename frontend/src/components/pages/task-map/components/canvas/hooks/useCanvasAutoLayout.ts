@@ -78,3 +78,13 @@ export function useCanvasAutoLayout(
 
       return {
         ...node,
+        x: START_X + rank * COL_GAP,
+        y: START_Y + (indexInBucket >= 0 ? indexInBucket : 0) * ROW_GAP,
+      };
+    });
+
+    onUpdateMap({
+      ...currentMap,
+      nodes: updatedNodes,
+      updatedAt: 'Just now',
+    });
