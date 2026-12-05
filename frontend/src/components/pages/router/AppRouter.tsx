@@ -249,7 +249,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
     );
   }
 
-  if (activeView === 'task-map-detail' && activeTaskMap) {
+  if (activeView === 'task-map-canvas' && activeTaskMap) {
     return (
       <TaskMapCanvasPage
         currentMap={activeTaskMap}
@@ -263,7 +263,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
     );
   }
 
-  if (activeView === 'task-map' || activeView === 'task-map-detail') {
+  if (activeView === 'task-map' || activeView === 'task-map-canvas') {
     return (
       <TaskMapPage
         maps={taskMaps}
@@ -321,6 +321,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   return (
     <TasksPage
       tasks={filteredTasks}
+      allTasks={activeView === 'private' ? privateTasks : tasks}
       searchQuery={searchQuery}
       onSearchChange={setSearchQuery}
       activeFilter={filter}

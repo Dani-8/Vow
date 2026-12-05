@@ -1,5 +1,6 @@
 import React from 'react';
-import { Search, HelpCircle, Plus } from 'lucide-react';
+import { Search, HelpCircle, Plus, LayoutGrid, List } from 'lucide-react';
+import { ViewMode } from '../../../../../hooks/usePersistedViewMode';
 
 interface ChallengesActionBarProps {
     activeFilter: 'active' | 'completed' | 'paused';
@@ -7,6 +8,8 @@ interface ChallengesActionBarProps {
     counts: { active: number; completed: number; paused: number };
     searchQuery: string;
     onSearchChange: (query: string) => void;
+    viewMode: ViewMode;
+    onViewModeChange: (mode: ViewMode) => void;
     onOpenGuide: () => void;
     onStartChallenge: () => void;
 }
@@ -17,6 +20,8 @@ export const ChallengesActionBar: React.FC<ChallengesActionBarProps> = ({
     counts,
     searchQuery,
     onSearchChange,
+    viewMode,
+    onViewModeChange,
     onOpenGuide,
     onStartChallenge,
 }) => {
@@ -84,6 +89,31 @@ export const ChallengesActionBar: React.FC<ChallengesActionBarProps> = ({
                         placeholder="Search challenges..."
                         className="w-full pl-9 pr-3 py-2 rounded-xl neu-input text-xs font-medium"
                     />
+                </div>
+
+                <div className="neu-card p-1 rounded-xl flex items-center space-x-1 shrink-0">
+                    <button
+                        type="button"
+                        onClick={() => onViewModeChange('grid')}
+                        className={`p-1.5 rounded-lg transition-all ${viewMode === 'grid'
+                            ? 'neu-button text-[#549acb]'
+                            : 'text-[#717699] hover:text-[#1a1c35]'
+                            }`}
+                        title="Grid View"
+                    >
+                        <LayoutGrid className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => onViewModeChange('list')}
+                        className={`p-1.5 rounded-lg transition-all ${viewMode === 'list'
+                            ? 'neu-button text-[#549acb]'
+                            : 'text-[#717699] hover:text-[#1a1c35]'
+                            }`}
+                        title="List View"
+                    >
+                        <List className="w-3.5 h-3.5" />
+                    </button>
                 </div>
 
                 {actions.map(({ label, icon: Icon, onClick, className }) => (
