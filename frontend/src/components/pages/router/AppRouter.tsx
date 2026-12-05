@@ -236,3 +236,42 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       />
     );
   }
+
+  if (activeView === 'stats') {
+    return (
+      <StatsView
+        stats={stats}
+        tasks={tasks}
+        privateTasks={privateTasks}
+        challenges={challenges}
+        onNavigateToView={navigateToView}
+      />
+    );
+  }
+
+  if (activeView === 'task-map-canvas' && activeTaskMap) {
+    return (
+      <TaskMapCanvasPage
+        currentMap={activeTaskMap}
+        maps={taskMaps}
+        tasks={[...tasks, ...privateTasks]}
+        onSelectMap={onOpenTaskMap}
+        onBackToMaps={onBackToTaskMaps}
+        onCreateMap={onCreateTaskMap}
+        onUpdateMap={onUpdateTaskMap}
+      />
+    );
+  }
+
+  if (activeView === 'task-map' || activeView === 'task-map-canvas') {
+    return (
+      <TaskMapPage
+        maps={taskMaps}
+        tasks={[...tasks, ...privateTasks]}
+        onOpenMap={onOpenTaskMap}
+        onCreateMap={onCreateTaskMap}
+        onUpdateMap={onUpdateTaskMap}
+        onDeleteMap={onDeleteTaskMap}
+      />
+    );
+  }
