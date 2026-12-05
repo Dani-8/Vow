@@ -109,3 +109,9 @@ export function useCanvasNodes(
     const updatedConnections = currentMap.connections.filter(
       (c) => c.fromNodeId !== nodeId && c.toNodeId !== nodeId
     );
+    onUpdateMap({
+      ...currentMap,
+      nodes: updatedNodes,
+      connections: updatedConnections,
+      updatedAt: 'Just now',
+    });
