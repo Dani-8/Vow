@@ -120,3 +120,26 @@ export const TaskMapControlsBar: React.FC<TaskMapControlsBarProps> = ({
             <List className="w-3.5 h-3.5" />
           </button>
         </div>
+
+        <button
+          type="button"
+          onClick={onOpenGuide}
+          title="Learn How Task Map Works"
+          className="neu-button px-3.5 py-2 rounded-xl font-bold text-xs text-[#717699] hover:text-[#1a1c35] flex items-center space-x-1.5 shrink-0"
+        >
+          <HelpCircle className="w-4 h-4" />
+          <span className="hidden sm:inline">Guide</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={onCreateMap}
+          className="neu-button-primary px-4 py-2 rounded-xl font-bold text-xs text-white shadow-md hover:scale-105 transition-transform flex items-center space-x-1.5 shrink-0"
+        >
+          <Plus className="w-4 h-4" />
+          <span className="whitespace-nowrap">Create Map</span>
+        </button>
+      </div>
+    </div>
+  );
+};
