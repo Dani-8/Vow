@@ -35,3 +35,9 @@ export function useCanvasAutoLayout(
       }
     });
 
+    let safetyCounter = 0;
+    while (queue.length > 0 && safetyCounter < currentMap.nodes.length * 4) {
+      safetyCounter += 1;
+      const curr = queue.shift()!;
+      const currRank = nodeRanks[curr] ?? 0;
+
