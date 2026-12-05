@@ -66,8 +66,8 @@ export const TaskMapControlsBar: React.FC<TaskMapControlsBarProps> = ({
                         key={key}
                         onClick={() => onFilterChange(key)}
                         className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 shrink-0 ${activeFilter === key
-                                ? `neu-inset ${activeClass} font-black`
-                                : 'neu-button text-[#717699] hover:text-[#1a1c35]'
+                            ? `neu-inset ${activeClass} font-black`
+                            : 'neu-button text-[#717699] hover:text-[#1a1c35]'
                             }`}
                     >
                         <span>{label}</span>
@@ -98,8 +98,8 @@ export const TaskMapControlsBar: React.FC<TaskMapControlsBarProps> = ({
                         type="button"
                         onClick={() => onViewModeChange('grid')}
                         className={`p-1.5 rounded-lg transition-all ${viewMode === 'grid'
-                                ? 'neu-button text-[#549acb]'
-                                : 'text-[#717699] hover:text-[#1a1c35]'
+                            ? 'neu-button text-[#549acb]'
+                            : 'text-[#717699] hover:text-[#1a1c35]'
                             }`}
                         title="Grid View"
                     >
@@ -109,8 +109,8 @@ export const TaskMapControlsBar: React.FC<TaskMapControlsBarProps> = ({
                         type="button"
                         onClick={() => onViewModeChange('list')}
                         className={`p-1.5 rounded-lg transition-all ${viewMode === 'list'
-                                ? 'neu-button text-[#549acb]'
-                                : 'text-[#717699] hover:text-[#1a1c35]'
+                            ? 'neu-button text-[#549acb]'
+                            : 'text-[#717699] hover:text-[#1a1c35]'
                             }`}
                         title="List View"
                     >
