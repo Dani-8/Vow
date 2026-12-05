@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Network, Sparkles, Check } from 'lucide-react';
-import { MapAccentColor } from '../types';
+import { MapAccentColor } from '../../../../types';
 import { CategoryIconSelector } from '../../../common/CategoryIconSelector';
 
 interface CreateMapModalProps {

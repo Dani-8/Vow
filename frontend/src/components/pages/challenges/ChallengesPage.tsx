@@ -1,10 +1,10 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Trophy, HelpCircle } from 'lucide-react';
 import { Challenge } from '../../../types';
-import { ChallengeCard } from './components/list/ChallengeCard';
-import { ChallengesActionBar } from './components/list/ChallengesActionBar';
-import { ChallengesEmptyState } from './components/list/ChallengesEmptyState';
-import { HowChallengesWorkModal } from './components/list/HowChallengesWorkModal';
+import { ChallengeCard } from './components/main/ChallengeCard';
+import { ChallengesActionBar } from './components/main/ChallengesActionBar';
+import { ChallengesEmptyState } from './components/main/ChallengesEmptyState';
+import { HowChallengesWorkModal } from './components/main/HowChallengesWorkModal';
 import { CreateChallengeModal } from './components/shared/CreateChallengeModal';
 import { DeleteChallengeModal } from './components/shared/DeleteChallengeModal';
 

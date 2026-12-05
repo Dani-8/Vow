@@ -42,10 +42,9 @@ export const Header: React.FC<HeaderProps> = ({
             case 'task-detail':
                 return 'Task Workspace & Sub-Task Timeline';
             case 'task-map':
-                if (location.pathname.startsWith('/app/map/') && location.pathname.length > '/app/map/'.length) {
-                    return 'Task Map Canvas';
-                }
                 return 'Task Map';
+            case 'task-map-detail':
+                return 'Task Map Canvas';
             case 'challenges':
                 return 'Challenges';
             case 'challenge-detail':

@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { MasterStreakStats, Task, Challenge } from '../../../types';
-import { TaskMap } from '../task-map/types';
+import { MasterStreakStats, Task, Challenge, TaskMap } from '../../../types';
 import { api } from '../../../api';
 import { StatsOverviewTab } from './tabs/overview/StatsOverviewTab';
 import { StatsDeepAnalyticsTab } from './tabs/deepAnalytics/StatsDeepAnalyticsTab';
@@ -92,11 +91,10 @@ export const StatsView: React.FC<StatsViewProps> = ({
                             <button
                                 key={id}
                                 onClick={() => setActiveTab(id)}
-                                className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-black transition-all ${
-                                    isActive
-                                        ? 'neu-button text-[#549acb] bg-[#E0E5EC]'
-                                        : 'text-[#717699] hover:text-[#1a1c35]'
-                                }`}
+                                className={`flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-black transition-all ${isActive
+                                    ? 'neu-button text-[#549acb] bg-[#E0E5EC]'
+                                    : 'text-[#717699] hover:text-[#1a1c35]'
+                                    }`}
                             >
                                 <Icon className="w-4 h-4" />
                                 <span>{label}</span>

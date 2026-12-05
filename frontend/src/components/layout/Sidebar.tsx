@@ -76,7 +76,7 @@ const NAV_ITEMS: NavItemConfig[] = [
         id: 'task-map',
         label: 'Task Map',
         icon: Network,
-        activeViews: ['task-map'],
+        activeViews: ['task-map', 'task-map-detail'],
         activeClass: 'neu-inset text-[#549acb]',
     },
     {

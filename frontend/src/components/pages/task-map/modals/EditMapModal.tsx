@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, Sparkles } from 'lucide-react';
-import { TaskMap, MapAccentColor } from '../types';
+import { TaskMap, MapAccentColor } from '../../../../types';
 import { CategoryIconSelector } from '../../../common/CategoryIconSelector';
 
 interface EditMapModalProps {

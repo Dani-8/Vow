@@ -1,5 +1,4 @@
-import { Task, SubTask } from '../../../../types';
-import { TaskMapNode } from '../types';
+import { Task, SubTask, TaskMapNode } from '../../../../../types';
 
 export interface TaskNodeCardProps {
     node: TaskMapNode;
