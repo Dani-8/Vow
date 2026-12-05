@@ -1,11 +1,17 @@
 import React from 'react';
-import { Plus } from 'lucide-react';
 import { Task } from '../../../../../types';
+import { ViewMode } from '../../../../../hooks/usePersistedViewMode';
 import { TaskCard } from './TaskCard';
+import { TasksEmptyState } from './TasksEmptyState';
+import { FilterCategory } from './TaskControlsBar';
 
 interface TaskGridProps {
     tasks: Task[];
     searchQuery: string;
+    activeFilter?: FilterCategory;
+    viewMode?: ViewMode;
+    isVaultView?: boolean;
+    onClearFilters?: () => void;
     onToggleComplete: (task: Task) => void;
     onTogglePrivate: (task: Task) => void;
     onOpenAIAssist: (task: Task) => void;
@@ -18,6 +24,10 @@ interface TaskGridProps {
 export const TaskGrid: React.FC<TaskGridProps> = ({
     tasks,
     searchQuery,
+    activeFilter = 'all',
+    viewMode = 'grid',
+    isVaultView = false,
+    onClearFilters,
     onToggleComplete,
     onTogglePrivate,
     onOpenAIAssist,
@@ -28,29 +38,30 @@ export const TaskGrid: React.FC<TaskGridProps> = ({
 }) => {
     if (tasks.length === 0) {
         return (
-            <div className="neu-card p-12 text-center">
-                <p className="text-sm font-semibold text-[#717699]">
-                    {searchQuery
-                        ? 'No goals match your search filter.'
-                        : 'No goals found in this section yet.'}
-                </p>
-                <button
-                    onClick={onCreateNewGoal}
-                    className="mt-4 neu-button-primary px-5 py-2.5 rounded-xl text-xs font-bold inline-flex items-center space-x-2"
-                >
-                    <Plus className="w-4 h-4" />
-                    <span>Create Goal Now</span>
-                </button>
-            </div>
+            <TasksEmptyState
+                isFiltered={Boolean(searchQuery.trim()) || activeFilter !== 'all'}
+                searchQuery={searchQuery}
+                activeFilter={activeFilter}
+                isVaultView={isVaultView}
+                onClearFilters={onClearFilters}
+                onCreateNewGoal={onCreateNewGoal}
+            />
         );
     }
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div
+            className={
+                viewMode === 'grid'
+                    ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'
+                    : 'space-y-3'
+            }
+        >
             {tasks.map((task) => (
                 <TaskCard
                     key={task._id}
                     task={task}
+                    viewMode={viewMode}
                     onToggleComplete={onToggleComplete}
                     onTogglePrivate={onTogglePrivate}
                     onOpenAIAssist={onOpenAIAssist}
