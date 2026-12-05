@@ -11,4 +11,7 @@ export function useCanvasAutoLayout(
     const inDegree: Record<string, number> = {};
     const outgoing: Record<string, string[]> = {};
 
-   
+    currentMap.nodes.forEach((n) => {
+      inDegree[n.id] = 0;
+      outgoing[n.id] = [];
+    });
