@@ -19,3 +19,10 @@ export function useCanvasNodes(
     };
     window.addEventListener(SUBTASKS_UPDATED_EVENT, handleSubtaskUpdate);
     return () => {
+      window.removeEventListener(SUBTASKS_UPDATED_EVENT, handleSubtaskUpdate);
+    };
+  }, []);
+
+  const taskMapById = new Map<string, Task>();
+  tasks.forEach((t) => taskMapById.set(t._id, t));
+
