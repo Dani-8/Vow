@@ -64,3 +64,9 @@ export function useCanvasNodes(
           break;
         }
       }
+
+      if (matchedTaskId) {
+        const liveSubs = getSubTasksForTaskId(matchedTaskId);
+        const subTaskStatus = newStatus === 'todo' ? 'pending' : newStatus;
+        const updatedSubs = liveSubs.map((s) =>
+          s.id === targetNode.subTaskId
