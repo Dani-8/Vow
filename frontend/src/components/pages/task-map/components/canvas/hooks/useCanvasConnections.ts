@@ -23,3 +23,15 @@ export function useCanvasConnections(
       updatedAt: 'Just now',
     });
   };
+
+  const handleDeleteConnection = (connId: string) => {
+    if (confirm('Delete this connection?')) {
+      onUpdateMap({
+        ...currentMap,
+        connections: currentMap.connections.filter((c) => c.id !== connId),
+        updatedAt: 'Just now',
+      });
+    }
+  };
+
+  re
