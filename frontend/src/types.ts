@@ -1,4 +1,4 @@
-export type ActiveView = 'home' | 'feed' | 'feed-post' | 'visible' | 'private' | 'stats' | 'auth' | 'task-detail' | 'landing' | 'task-map' | 'task-map-detail' | 'challenges' | 'challenge-detail';
+export type ActiveView = 'home' | 'feed' | 'feed-post' | 'visible' | 'private' | 'stats' | 'auth' | 'task-detail' | 'landing' | 'task-map' | 'task-map-canvas' | 'challenges' | 'challenge-detail';
 
 export interface ChallengeLog {
   id: string;
