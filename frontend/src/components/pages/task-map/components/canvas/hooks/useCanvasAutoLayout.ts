@@ -49,3 +49,9 @@ export function useCanvasAutoLayout(
         }
         if (!queue.includes(neighbor)) {
           queue.push(neighbor);
+        }
+      });
+    }
+
+    currentMap.nodes.forEach((n) => {
+      if (nodeRanks[n.id] === undefined) {
