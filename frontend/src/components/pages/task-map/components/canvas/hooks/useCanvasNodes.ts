@@ -136,3 +136,10 @@ export function useCanvasNodes(
       const subTask = item.subTaskId
         ? mainTask?.subTasks?.find((s) => s.id === item.subTaskId)
         : undefined;
+
+      newNodes.push({
+        id: nodeKey,
+        taskId: item.taskId,
+        subTaskId: item.subTaskId,
+        x: startX + (index % 3) * 300,
+        y: startY + Math.floor(index / 3) * 200,
