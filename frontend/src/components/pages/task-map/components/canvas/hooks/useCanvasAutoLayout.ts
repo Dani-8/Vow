@@ -41,3 +41,11 @@ export function useCanvasAutoLayout(
       const curr = queue.shift()!;
       const currRank = nodeRanks[curr] ?? 0;
 
+      outgoing[curr]?.forEach((neighbor) => {
+        const nextRank = Math.max(nodeRanks[neighbor] ?? 0, currRank + 1);
+        nodeRanks[neighbor] = nextRank;
+        if (inDegree[neighbor] !== undefined) {
+          inDegree[neighbor] -= 1;
+        }
+        if (!queue.includes(neighbor)) {
+          queue.push(neighbor);
