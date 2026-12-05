@@ -72,3 +72,9 @@ export function useCanvasAutoLayout(
     const ROW_GAP = 190;
 
     const updatedNodes = currentMap.nodes.map((node) => {
+      const rank = nodeRanks[node.id] ?? 0;
+      const bucket = rankBuckets[rank] || [node];
+      const indexInBucket = bucket.findIndex((item) => item.id === node.id);
+
+      return {
+        ...node,
