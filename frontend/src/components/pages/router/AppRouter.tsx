@@ -302,3 +302,48 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       );
     }
   }
+
+  if (activeView === 'challenges') {
+    return (
+      <ChallengesPage
+        challenges={challenges}
+        onSelectChallenge={(ch) => {
+          setSelectedChallenge(ch);
+          navigateToView('challenge-detail', getChallengeSlug(ch));
+        }}
+        onCreateChallenge={onCreateChallenge}
+        onUpdateChallenge={onUpdateChallenge}
+        onDeleteChallenge={onDeleteChallenge}
+      />
+    );
+  }
+
+  return (
+    <TasksPage
+      tasks={filteredTasks}
+      allTasks={activeView === 'private' ? privateTasks : tasks}
+      searchQuery={searchQuery}
+      onSearchChange={setSearchQuery}
+      activeFilter={filter}
+      onFilterChange={setFilter}
+      onToggleComplete={onToggleComplete}
+      onTogglePrivate={(t) => onTogglePrivate(t)}
+      onOpenAIAssist={onOpenAIAssist}
+      onEditTask={onEditTask}
+      onDeleteTask={onDeleteTask}
+      onViewDetails={(t) => {
+        setSelectedTaskForDetail(t);
+        navigate(`/app/task/${getTaskSlug(t)}`);
+      }}
+      onCreateNewGoal={onOpenCreateModal}
+      isVaultView={activeView === 'private'}
+      isVaultUnlocked={isPrivateUnlocked}
+      onOpenPinModal={onOpenPinModal}
+      onLockVault={() => {
+        clearStoredPin();
+        setIsPrivateUnlocked(false);
+        navigateToView('visible');
+      }}
+    />
+  );
+}
