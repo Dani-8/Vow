@@ -10,4 +10,3 @@
             </div>
 
             <div className="neu-card p-4 flex items-center space-x-3.5">
-                <div className="w-10 h-10 rounded-2xl neu-inset flex items-center justify-center text-[#549acb] bg-sky-50/50 shrink-0">
