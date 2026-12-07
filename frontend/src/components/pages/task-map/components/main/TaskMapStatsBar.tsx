@@ -17,4 +17,3 @@
                     <span className="text-[10px] font-extrabold text-[#717699] uppercase block">
                         Total Nodes
                     </span>
-                    <span className="text-xl font-black text-[#1a1c35]">{totalTasks}</span>
