@@ -18,4 +18,3 @@
                         Total Nodes
                     </span>
                     <span className="text-xl font-black text-[#1a1c35]">{totalTasks}</span>
-                </div>
