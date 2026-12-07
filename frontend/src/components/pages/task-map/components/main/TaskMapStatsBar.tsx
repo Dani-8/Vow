@@ -41,4 +41,3 @@
                     <span className="text-[10px] font-extrabold text-[#717699] uppercase block">
                         Critical Paths
                     </span>
-                    <span className="text-xl font-black text-rose-600">{totalCriticalPaths}</span>
