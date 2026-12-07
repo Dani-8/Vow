@@ -20,5 +20,3 @@
                     <span className="text-xl font-black text-[#1a1c35]">{totalTasks}</span>
                 </div>
             </div>
-
-            <div className="neu-card p-4 flex items-center space-x-3.5">
