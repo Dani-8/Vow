@@ -6,5 +6,3 @@
                         Total Maps
                     </span>
                     <span className="text-xl font-black text-purple-600">{totalMaps}</span>
-                </div>
-            </div>
