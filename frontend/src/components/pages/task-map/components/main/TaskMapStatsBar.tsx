@@ -24,4 +24,3 @@
             <div className="neu-card p-4 flex items-center space-x-3.5">
                 <div className="w-10 h-10 rounded-2xl neu-inset flex items-center justify-center text-emerald-600 bg-emerald-50/50 shrink-0">
                     <GitFork className="w-5 h-5" />
-                </div>
