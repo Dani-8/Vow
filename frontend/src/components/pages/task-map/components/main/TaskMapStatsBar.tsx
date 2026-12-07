@@ -44,4 +44,3 @@
                     <span className="text-xl font-black text-rose-600">{totalCriticalPaths}</span>
                 </div>
             </div>
-        </div>
