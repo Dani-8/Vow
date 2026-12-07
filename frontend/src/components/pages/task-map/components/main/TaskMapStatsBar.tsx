@@ -30,4 +30,3 @@
                         Total Connections
                     </span>
                     <span className="text-xl font-black text-emerald-600">{totalConnections}</span>
-                </div>
