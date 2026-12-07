@@ -4,4 +4,3 @@
                 <div>
                     <span className="text-[10px] font-extrabold text-[#717699] uppercase block">
                         Total Maps
-                    </span>
