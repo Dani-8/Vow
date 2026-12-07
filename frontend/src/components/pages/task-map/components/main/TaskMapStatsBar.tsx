@@ -1,10 +1,3 @@
-import React from 'react';
-import { Network, CheckSquare, GitFork, AlertTriangle } from 'lucide-react';
-import { TaskMap } from '../../../../../types';
-
-interface TaskMapStatsBarProps {
-    maps: TaskMap[];
-}
 
 export const TaskMapStatsBar: React.FC<TaskMapStatsBarProps> = ({ maps }) => {
     const totalMaps = maps.length;
