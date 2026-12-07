@@ -1,5 +1,3 @@
-
-export const TaskMapStatsBar: React.FC<TaskMapStatsBarProps> = ({ maps }) => {
     const totalMaps = maps.length;
     const totalTasks = maps.reduce((acc, m) => acc + m.nodes.length, 0);
     const totalConnections = maps.reduce((acc, m) => acc + m.connections.length, 0);
