@@ -29,4 +29,3 @@
                     <span className="text-[10px] font-extrabold text-[#717699] uppercase block">
                         Total Connections
                     </span>
-                    <span className="text-xl font-black text-emerald-600">{totalConnections}</span>
