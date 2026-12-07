@@ -26,4 +26,3 @@
                     <GitFork className="w-5 h-5" />
                 </div>
                 <div>
-                    <span className="text-[10px] font-extrabold text-[#717699] uppercase block">
