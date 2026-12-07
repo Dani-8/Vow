@@ -1,3 +1,2 @@
                 <div className="w-10 h-10 rounded-2xl neu-inset flex items-center justify-center text-purple-600 bg-purple-50/50 shrink-0">
                     <Network className="w-5 h-5" />
-                </div>
