@@ -8,5 +8,3 @@
                     <span className="text-xl font-black text-purple-600">{totalMaps}</span>
                 </div>
             </div>
-
-            <div className="neu-card p-4 flex items-center space-x-3.5">
