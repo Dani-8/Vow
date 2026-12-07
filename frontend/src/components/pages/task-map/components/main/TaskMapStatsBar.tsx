@@ -32,5 +32,3 @@
                     <span className="text-xl font-black text-emerald-600">{totalConnections}</span>
                 </div>
             </div>
-
-            <div className="neu-card p-4 flex items-center space-x-3.5">
