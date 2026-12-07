@@ -5,4 +5,3 @@
                     <span className="text-[10px] font-extrabold text-[#717699] uppercase block">
                         Total Maps
                     </span>
-                    <span className="text-xl font-black text-purple-600">{totalMaps}</span>
