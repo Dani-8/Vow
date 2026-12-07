@@ -1,6 +1,3 @@
-        (acc, m) => acc + m.connections.filter((c) => c.isCritical).length,
-        0
-    );
 
     return (
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
