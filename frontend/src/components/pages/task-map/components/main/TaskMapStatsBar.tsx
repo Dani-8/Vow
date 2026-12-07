@@ -1,7 +1,3 @@
-    const totalMaps = maps.length;
-    const totalTasks = maps.reduce((acc, m) => acc + m.nodes.length, 0);
-    const totalConnections = maps.reduce((acc, m) => acc + m.connections.length, 0);
-    const totalCriticalPaths = maps.reduce(
         (acc, m) => acc + m.connections.filter((c) => c.isCritical).length,
         0
     );
