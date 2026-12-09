@@ -145,3 +145,11 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                             </p>
                         </div>
                     </div>
+
+                    {totalSelected > 0 && (
+                        <span className="text-xs font-black text-[#6D5DFC] tabular-nums shrink-0">
+                            {totalSelected} selected
+                        </span>
+                    )}
+                </div>
+
