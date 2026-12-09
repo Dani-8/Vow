@@ -354,3 +354,13 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                         </div>
                                     </div>
                                 </button>
+                            );
+                        })
+                    )}
+                </div>
+
+                {/* Footer */}
+                <div className="pt-4 border-t border-slate-200/60 flex items-center justify-between gap-3">
+                    <span className="text-[11px] font-medium text-[#717699]">
+                        Items in the Vault can be restored to public anytime.
+                    </span>
