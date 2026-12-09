@@ -36,3 +36,12 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
     const [selectedTaskIds, setSelectedTaskIds] = useState<string[]>([]);
     const [selectedChallengeIds, setSelectedChallengeIds] = useState<string[]>([]);
 
+    useEffect(() => {
+        if (isOpen) {
+            setSearchQuery('');
+            setSelectedTaskIds([]);
+            setSelectedChallengeIds([]);
+            setActiveTab(publicTasks.length > 0 || publicChallenges.length === 0 ? 'tasks' : 'challenges');
+        }
+    }, [isOpen, publicTasks.length, publicChallenges.length]);
+
