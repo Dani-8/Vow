@@ -203,3 +203,12 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                 className="w-full pl-9 pr-3 py-2 rounded-xl neu-input text-xs font-medium"
                             />
                         </div>
+                        {visibleIds.length > 0 && (
+                            <button
+                                type="button"
+                                onClick={handleToggleSelectAllVisible}
+                                className="neu-button px-3 py-2 rounded-xl text-[11px] font-bold text-[#6D5DFC] hover:text-[#1a1c35] whitespace-nowrap shrink-0"
+                            >
+                                {allVisibleSelected ? 'Clear' : 'Select All'}
+                            </button>
+                        )}
