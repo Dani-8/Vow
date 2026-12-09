@@ -240,3 +240,12 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                 );
                                 const streak = task.effectiveCurrentStreak ?? task.currentStreak ?? 0;
                                 return (
+                                    <button
+                                        key={task._id}
+                                        type="button"
+                                        onClick={() => toggleTask(task._id)}
+                                        className={`w-full text-left p-3.5 rounded-2xl transition-all flex items-center justify-between gap-3 border ${
+                                            isSelected
+                                                ? 'neu-inset bg-purple-50/70 border-[#6D5DFC]/50'
+                                                : 'neu-card bg-[#E0E5EC] border-transparent hover:border-white/80'
+                                        }`}
