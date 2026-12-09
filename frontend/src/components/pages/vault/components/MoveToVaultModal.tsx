@@ -324,3 +324,11 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                     }`}
                                 >
                                     <div className="flex items-center space-x-3 min-w-0 flex-1">
+                                        <div
+                                            className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-all ${
+                                                isSelected
+                                                    ? 'bg-[#6D5DFC] text-white shadow-sm'
+                                                    : 'neu-inset text-transparent'
+                                            }`}
+                                        >
+                                            <Check className="w-3.5 h-3.5" />
