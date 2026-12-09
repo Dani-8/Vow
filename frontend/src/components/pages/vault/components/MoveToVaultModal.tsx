@@ -387,3 +387,9 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                     : 'Move to Vault'}
                             </span>
                         </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
