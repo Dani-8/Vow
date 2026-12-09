@@ -212,3 +212,9 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                 {allVisibleSelected ? 'Clear' : 'Select All'}
                             </button>
                         )}
+                    </div>
+                </div>
+
+                {/* Selectable Items List */}
+                <div className="max-h-80 overflow-y-auto pr-1 space-y-2.5">
+                    {activeTab === 'tasks' ? (
