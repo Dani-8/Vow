@@ -24,3 +24,10 @@ interface MoveToVaultModalProps {
 type PickerTab = 'tasks' | 'challenges';
 
 export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
+    isOpen,
+    onClose,
+    publicTasks,
+    publicChallenges,
+    isSubmitting,
+    onConfirmTransfer,
+}) => {
