@@ -60,3 +60,12 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
         const q = searchQuery.trim().toLowerCase();
         if (!q) return publicChallenges;
         return publicChallenges.filter(
+            (c) =>
+                c.title.toLowerCase().includes(q) ||
+                (c.description && c.description.toLowerCase().includes(q)) ||
+                (c.category && c.category.toLowerCase().includes(q))
+        );
+    }, [publicChallenges, searchQuery]);
+
+    if (!isOpen) return null;
+
