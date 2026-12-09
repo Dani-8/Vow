@@ -364,3 +364,13 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                     <span className="text-[11px] font-medium text-[#717699]">
                         Items in the Vault can be restored to public anytime.
                     </span>
+                    <div className="flex items-center space-x-2.5 shrink-0">
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            className="neu-button px-4 py-2.5 rounded-xl font-bold text-xs text-[#717699] hover:text-[#1a1c35]"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="button"
