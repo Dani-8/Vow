@@ -161,3 +161,12 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                             onClick={() => setActiveTab('tasks')}
                             className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 ${
                                 activeTab === 'tasks'
+                                    ? 'neu-button text-[#549acb] font-black'
+                                    : 'text-[#717699] hover:text-[#1a1c35]'
+                            }`}
+                        >
+                            <CheckSquare className="w-3.5 h-3.5" />
+                            <span>Tasks &amp; Habits</span>
+                            <span className="text-[10px] tabular-nums opacity-80">
+                                ({publicTasks.length})
+                            </span>
