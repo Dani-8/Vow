@@ -196,3 +196,10 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder={
+                                    activeTab === 'tasks'
+                                        ? 'Filter tasks & habits...'
+                                        : 'Filter challenges...'
+                                }
+                                className="w-full pl-9 pr-3 py-2 rounded-xl neu-input text-xs font-medium"
+                            />
+                        </div>
