@@ -12,3 +12,11 @@ export const LockedVaultCard: React.FC<LockedVaultCardProps> = ({
     onEnterPin,
     onOpenGuide,
 }) => {
+    return (
+        <div className="w-full py-14 flex items-center justify-center animate-in fade-in duration-300">
+            <div className="text-center max-w-md w-full space-y-6 px-4">
+                <div className="w-16 h-16 rounded-2xl neu-button flex items-center justify-center text-purple-600 mx-auto">
+                    {hasPinSet ? <Lock className="w-8 h-8" /> : <KeyRound className="w-8 h-8" />}
+                </div>
+
+                <div className="space-y-2">
