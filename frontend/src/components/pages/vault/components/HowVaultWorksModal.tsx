@@ -87,3 +87,12 @@ export const HowVaultWorksModal: React.FC<HowVaultWorksModalProps> = ({
                                     <IconComponent className="w-4 h-4" />
                                 </div>
                                 <div>
+                                    <h3 className="font-bold text-slate-900 text-sm mb-1">
+                                        {step.title}
+                                    </h3>
+                                    <p className="leading-relaxed text-[#515777]">
+                                        {step.description}
+                                    </p>
+                                </div>
+                            </div>
+                        );
