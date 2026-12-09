@@ -374,3 +374,16 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                         </button>
                         <button
                             type="button"
+                            onClick={handleConfirm}
+                            disabled={totalSelected === 0 || isSubmitting}
+                            className="neu-button-primary px-5 py-2.5 rounded-xl font-bold text-xs text-white flex items-center space-x-1.5 shadow-md disabled:opacity-50"
+                        >
+                            <ArrowRightLeft className="w-3.5 h-3.5" />
+                            <span>
+                                {isSubmitting
+                                    ? 'Moving...'
+                                    : totalSelected > 0
+                                    ? `Move ${totalSelected} to Vault`
+                                    : 'Move to Vault'}
+                            </span>
+                        </button>
