@@ -46,3 +46,16 @@ export const HowVaultWorksModal: React.FC<HowVaultWorksModalProps> = ({
     onClose,
 }) => {
     if (!isOpen) return null;
+
+    return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 overflow-y-auto animate-in fade-in duration-200">
+            <div className="neu-card w-full max-w-xl p-6 sm:p-8 bg-[#E0E5EC] relative my-8">
+                <button
+                    type="button"
+                    onClick={onClose}
+                    className="absolute top-4 right-4 p-2 rounded-xl neu-button text-[#717699] hover:text-[#1a1c35]"
+                    title="Close guide"
+                >
+                    <X className="w-5 h-5" />
+                </button>
+
