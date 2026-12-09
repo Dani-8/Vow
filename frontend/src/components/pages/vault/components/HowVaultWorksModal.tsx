@@ -77,3 +77,13 @@ export const HowVaultWorksModal: React.FC<HowVaultWorksModalProps> = ({
                     {VAULT_GUIDE_STEPS.map((step) => {
                         const IconComponent = step.icon;
                         return (
+                            <div
+                                key={step.id}
+                                className="neu-inset p-4 rounded-2xl flex items-start space-x-3.5 bg-[#E0E5EC]/80"
+                            >
+                                <div
+                                    className={`w-8 h-8 rounded-xl neu-button flex items-center justify-center ${step.iconColor} shrink-0 mt-0.5`}
+                                >
+                                    <IconComponent className="w-4 h-4" />
+                                </div>
+                                <div>
