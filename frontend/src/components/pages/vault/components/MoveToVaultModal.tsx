@@ -103,3 +103,11 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
             } else {
                 setSelectedTaskIds((prev) => Array.from(new Set([...prev, ...visibleIds])));
             }
+        } else {
+            if (allVisibleSelected) {
+                setSelectedChallengeIds((prev) => prev.filter((id) => !visibleIds.includes(id)));
+            } else {
+                setSelectedChallengeIds((prev) => Array.from(new Set([...prev, ...visibleIds])));
+            }
+        }
+    };
