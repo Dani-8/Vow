@@ -31,3 +31,8 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
     isSubmitting,
     onConfirmTransfer,
 }) => {
+    const [activeTab, setActiveTab] = useState<PickerTab>('tasks');
+    const [searchQuery, setSearchQuery] = useState('');
+    const [selectedTaskIds, setSelectedTaskIds] = useState<string[]>([]);
+    const [selectedChallengeIds, setSelectedChallengeIds] = useState<string[]>([]);
+
