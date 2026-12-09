@@ -304,3 +304,12 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                             </p>
                         </div>
                     ) : (
+                        filteredChallenges.map((challenge) => {
+                            const id = challenge.id || challenge._id || '';
+                            const isSelected = selectedChallengeIds.includes(id);
+                            const Icon = getCategoryIconComponent(
+                                challenge.icon || challenge.category,
+                                Target
+                            );
+                            const loggedDays = challenge.logs?.filter((l) => l.status === 'completed').length || 0;
+                            return (
