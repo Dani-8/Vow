@@ -10,4 +10,11 @@ import {
 import { ViewMode } from '../../../../hooks/usePersistedViewMode';
 import { VaultFilter } from '../hooks/useVaultItems';
 
-interface VaultControl
+interface VaultControlsBarProps {
+    activeFilter: VaultFilter;
+    onFilterChange: (filter: VaultFilter) => void;
+    counts: {
+        all: number;
+        tasks: number;
+        challenges: number;
+    };
