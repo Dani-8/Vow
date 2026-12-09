@@ -249,3 +249,12 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                                 ? 'neu-inset bg-purple-50/70 border-[#6D5DFC]/50'
                                                 : 'neu-card bg-[#E0E5EC] border-transparent hover:border-white/80'
                                         }`}
+                                    >
+                                        <div className="flex items-center space-x-3 min-w-0 flex-1">
+                                            <div
+                                                className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-all ${
+                                                    isSelected
+                                                        ? 'bg-[#6D5DFC] text-white shadow-sm'
+                                                        : 'neu-inset text-transparent'
+                                                }`}
+                                            >
