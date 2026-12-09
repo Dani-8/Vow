@@ -277,3 +277,16 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                                     )}
                                                     {streak > 0 && (
                                                         <>
+                                                            <span aria-hidden="true">·</span>
+                                                            <span className="text-amber-600 font-bold tabular-nums">
+                                                                {streak}d streak
+                                                            </span>
+                                                        </>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </button>
+                                );
+                            })
+                        )
