@@ -95,3 +95,11 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                 ? selectedTaskIds.includes(id)
                 : selectedChallengeIds.includes(id)
         );
+
+    const handleToggleSelectAllVisible = () => {
+        if (activeTab === 'tasks') {
+            if (allVisibleSelected) {
+                setSelectedTaskIds((prev) => prev.filter((id) => !visibleIds.includes(id)));
+            } else {
+                setSelectedTaskIds((prev) => Array.from(new Set([...prev, ...visibleIds])));
+            }
