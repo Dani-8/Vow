@@ -136,3 +136,12 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                         <div className="w-12 h-12 rounded-2xl neu-button flex items-center justify-center bg-[#6D5DFC] text-white shadow-md shrink-0">
                             <Lock className="w-5 h-5" />
                         </div>
+                        <div>
+                            <h2 className="text-lg sm:text-xl font-black text-[#1a1c35]">
+                                Transfer to Growth Vault
+                            </h2>
+                            <p className="text-xs font-medium text-[#717699]">
+                                Select public tasks, habits, or challenges to move behind your PIN lock
+                            </p>
+                        </div>
+                    </div>
