@@ -26,3 +26,6 @@ export const LockedVaultCard: React.FC<LockedVaultCardProps> = ({
                     <p className="text-xs sm:text-sm text-[#717699] leading-relaxed font-medium">
                         {hasPinSet
                             ? 'Enter your 4-digit PIN to view your hidden habits, tasks, and personal challenges. The Vault locks automatically when you close this tab.'
+                            : 'Create a 4-digit numeric PIN to safeguard private tasks, habits, and challenges away from your main workspace.'}
+                    </p>
+                </div>
