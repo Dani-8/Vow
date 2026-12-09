@@ -153,3 +153,11 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                     )}
                 </div>
 
+                {/* Switcher Tabs + Search */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-center gap-2 p-1 rounded-xl neu-inset bg-[#E0E5EC]/80">
+                        <button
+                            type="button"
+                            onClick={() => setActiveTab('tasks')}
+                            className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 ${
+                                activeTab === 'tasks'
