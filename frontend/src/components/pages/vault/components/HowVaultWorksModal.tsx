@@ -59,3 +59,11 @@ export const HowVaultWorksModal: React.FC<HowVaultWorksModalProps> = ({
                     <X className="w-5 h-5" />
                 </button>
 
+                <div className="flex items-center space-x-3 mb-6">
+                    <div className="w-12 h-12 rounded-2xl neu-button flex items-center justify-center text-[#6D5DFC] bg-purple-50 shrink-0">
+                        <ShieldCheck className="w-6 h-6" />
+                    </div>
+                    <div>
+                        <h2 className="text-xl font-black text-[#1a1c35]">
+                            How Growth Vault Works
+                        </h2>
