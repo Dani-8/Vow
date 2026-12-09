@@ -29,3 +29,12 @@ export const LockedVaultCard: React.FC<LockedVaultCardProps> = ({
                             : 'Create a 4-digit numeric PIN to safeguard private tasks, habits, and challenges away from your main workspace.'}
                     </p>
                 </div>
+
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                    <button
+                        type="button"
+                        onClick={onEnterPin}
+                        className="neu-button-primary px-7 py-3 rounded-2xl text-xs font-extrabold text-white hover:scale-105 transition-transform"
+                    >
+                        {hasPinSet ? 'Enter 4-Digit PIN' : 'Create 4-Digit PIN'}
+                    </button>
