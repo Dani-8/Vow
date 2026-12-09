@@ -76,3 +76,9 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
             prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
         );
     };
+
+    const toggleChallenge = (id: string) => {
+        setSelectedChallengeIds((prev) =>
+            prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+        );
+    };
