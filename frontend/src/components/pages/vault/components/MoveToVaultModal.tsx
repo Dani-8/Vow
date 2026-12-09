@@ -82,3 +82,16 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
             prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
         );
     };
+
+    const visibleIds =
+        activeTab === 'tasks'
+            ? filteredTasks.map((t) => t._id)
+            : filteredChallenges.map((c) => c.id || c._id || '').filter(Boolean);
+
+    const allVisibleSelected =
+        visibleIds.length > 0 &&
+        visibleIds.every((id) =>
+            activeTab === 'tasks'
+                ? selectedTaskIds.includes(id)
+                : selectedChallengeIds.includes(id)
+        );
