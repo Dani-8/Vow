@@ -67,3 +67,13 @@ export const HowVaultWorksModal: React.FC<HowVaultWorksModalProps> = ({
                         <h2 className="text-xl font-black text-[#1a1c35]">
                             How Growth Vault Works
                         </h2>
+                        <p className="text-xs font-semibold text-[#717699]">
+                            4-digit PIN lock, clean transfers, and full privacy from public stats
+                        </p>
+                    </div>
+                </div>
+
+                <div className="space-y-4 text-xs font-medium text-slate-700">
+                    {VAULT_GUIDE_STEPS.map((step) => {
+                        const IconComponent = step.icon;
+                        return (
