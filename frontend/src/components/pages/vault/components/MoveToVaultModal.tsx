@@ -11,3 +11,10 @@ import {
 } from 'lucide-react';
 import { Task, Challenge } from '../../../../types';
 import { getCategoryIconComponent } from '../../../common/categoryIcons';
+
+interface MoveToVaultModalProps {
+    isOpen: boolean;
+    onClose: () => void;
+    publicTasks: Task[];
+    publicChallenges: Challenge[];
+    isSubmitting: boolean;
