@@ -225,3 +225,10 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                         ? 'No public tasks or habits available'
                                         : 'No matching tasks or habits'}
                                 </p>
+                                <p className="text-[11px] text-[#717699]">
+                                    {publicTasks.length === 0
+                                        ? 'Create a task or habit on Tasks & Habits first, then transfer it here anytime.'
+                                        : 'Try a different keyword or switch to Challenges.'}
+                                </p>
+                            </div>
+                        ) : (
