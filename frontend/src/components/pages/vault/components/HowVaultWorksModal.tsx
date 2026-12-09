@@ -96,3 +96,19 @@ export const HowVaultWorksModal: React.FC<HowVaultWorksModalProps> = ({
                                 </div>
                             </div>
                         );
+                    })}
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-slate-200/60 flex justify-end">
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className="neu-button-primary px-6 py-2.5 rounded-xl font-bold text-xs text-white"
+                    >
+                        Got It
+                    </button>
+                </div>
+            </div>
+        </div>
+    );
+};
