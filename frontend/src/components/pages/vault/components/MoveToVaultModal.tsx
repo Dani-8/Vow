@@ -126,3 +126,13 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                     onClick={onClose}
                     className="absolute top-4 right-4 p-2 rounded-xl neu-button text-[#717699] hover:text-[#1a1c35]"
                     title="Close"
+                >
+                    <X className="w-5 h-5" />
+                </button>
+
+                {/* Header */}
+                <div className="flex items-center justify-between pr-10 gap-3">
+                    <div className="flex items-center space-x-3">
+                        <div className="w-12 h-12 rounded-2xl neu-button flex items-center justify-center bg-[#6D5DFC] text-white shadow-md shrink-0">
+                            <Lock className="w-5 h-5" />
+                        </div>
