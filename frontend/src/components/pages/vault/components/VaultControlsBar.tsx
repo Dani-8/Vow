@@ -7,3 +7,7 @@ import {
     Lock,
     ArrowRightLeft,
 } from 'lucide-react';
+import { ViewMode } from '../../../../hooks/usePersistedViewMode';
+import { VaultFilter } from '../hooks/useVaultItems';
+
+interface VaultControl
