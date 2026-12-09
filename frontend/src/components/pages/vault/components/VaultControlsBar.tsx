@@ -18,3 +18,11 @@ interface VaultControlsBarProps {
         tasks: number;
         challenges: number;
     };
+    searchQuery: string;
+    onSearchChange: (query: string) => void;
+    viewMode: ViewMode;
+    onViewModeChange: (mode: ViewMode) => void;
+    onOpenGuide: () => void;
+    onLockVault: () => void;
+    onOpenTransferModal: () => void;
+}
