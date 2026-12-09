@@ -313,3 +313,14 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                             );
                             const loggedDays = challenge.logs?.filter((l) => l.status === 'completed').length || 0;
                             return (
+                                <button
+                                    key={id}
+                                    type="button"
+                                    onClick={() => toggleChallenge(id)}
+                                    className={`w-full text-left p-3.5 rounded-2xl transition-all flex items-center justify-between gap-3 border ${
+                                        isSelected
+                                            ? 'neu-inset bg-purple-50/70 border-[#6D5DFC]/50'
+                                            : 'neu-card bg-[#E0E5EC] border-transparent hover:border-white/80'
+                                    }`}
+                                >
+                                    <div className="flex items-center space-x-3 min-w-0 flex-1">
