@@ -290,3 +290,17 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                 );
                             })
                         )
+                    ) : filteredChallenges.length === 0 ? (
+                        <div className="neu-inset p-8 rounded-2xl text-center space-y-1.5">
+                            <p className="text-xs font-bold text-[#1a1c35]">
+                                {publicChallenges.length === 0
+                                    ? 'No public challenges available'
+                                    : 'No matching challenges'}
+                            </p>
+                            <p className="text-[11px] text-[#717699]">
+                                {publicChallenges.length === 0
+                                    ? 'Create a challenge on the Challenges page first, then transfer it here anytime.'
+                                    : 'Try a different keyword or switch to Tasks & Habits.'}
+                            </p>
+                        </div>
+                    ) : (
