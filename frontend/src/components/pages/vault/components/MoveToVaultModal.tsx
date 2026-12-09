@@ -170,3 +170,13 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                             <span className="text-[10px] tabular-nums opacity-80">
                                 ({publicTasks.length})
                             </span>
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setActiveTab('challenges')}
+                            className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 ${
+                                activeTab === 'challenges'
+                                    ? 'neu-button text-amber-700 font-black'
+                                    : 'text-[#717699] hover:text-[#1a1c35]'
+                            }`}
+                        >
