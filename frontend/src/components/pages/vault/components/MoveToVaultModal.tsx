@@ -159,11 +159,10 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                         <button
                             type="button"
                             onClick={() => setActiveTab('tasks')}
-                            className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 ${
-                                activeTab === 'tasks'
+                            className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 ${activeTab === 'tasks'
                                     ? 'neu-button text-[#549acb] font-black'
                                     : 'text-[#717699] hover:text-[#1a1c35]'
-                            }`}
+                                }`}
                         >
                             <CheckSquare className="w-3.5 h-3.5" />
                             <span>Tasks &amp; Habits</span>
@@ -174,11 +173,10 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                         <button
                             type="button"
                             onClick={() => setActiveTab('challenges')}
-                            className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 ${
-                                activeTab === 'challenges'
+                            className={`px-3.5 py-2 rounded-lg text-xs font-bold transition-all flex items-center space-x-1.5 ${activeTab === 'challenges'
                                     ? 'neu-button text-amber-700 font-black'
                                     : 'text-[#717699] hover:text-[#1a1c35]'
-                            }`}
+                                }`}
                         >
                             <Target className="w-3.5 h-3.5" />
                             <span>Challenges</span>
@@ -244,19 +242,17 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                         key={task._id}
                                         type="button"
                                         onClick={() => toggleTask(task._id)}
-                                        className={`w-full text-left p-3.5 rounded-2xl transition-all flex items-center justify-between gap-3 border ${
-                                            isSelected
+                                        className={`w-full text-left p-3.5 rounded-2xl transition-all flex items-center justify-between gap-3 border ${isSelected
                                                 ? 'neu-inset bg-purple-50/70 border-[#6D5DFC]/50'
                                                 : 'neu-card bg-[#E0E5EC] border-transparent hover:border-white/80'
-                                        }`}
+                                            }`}
                                     >
                                         <div className="flex items-center space-x-3 min-w-0 flex-1">
                                             <div
-                                                className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-all ${
-                                                    isSelected
+                                                className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-all ${isSelected
                                                         ? 'bg-[#6D5DFC] text-white shadow-sm'
                                                         : 'neu-inset text-transparent'
-                                                }`}
+                                                    }`}
                                             >
                                                 <Check className="w-3.5 h-3.5" />
                                             </div>
@@ -317,19 +313,17 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                     key={id}
                                     type="button"
                                     onClick={() => toggleChallenge(id)}
-                                    className={`w-full text-left p-3.5 rounded-2xl transition-all flex items-center justify-between gap-3 border ${
-                                        isSelected
+                                    className={`w-full text-left p-3.5 rounded-2xl transition-all flex items-center justify-between gap-3 border ${isSelected
                                             ? 'neu-inset bg-purple-50/70 border-[#6D5DFC]/50'
                                             : 'neu-card bg-[#E0E5EC] border-transparent hover:border-white/80'
-                                    }`}
+                                        }`}
                                 >
                                     <div className="flex items-center space-x-3 min-w-0 flex-1">
                                         <div
-                                            className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-all ${
-                                                isSelected
+                                            className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition-all ${isSelected
                                                     ? 'bg-[#6D5DFC] text-white shadow-sm'
                                                     : 'neu-inset text-transparent'
-                                            }`}
+                                                }`}
                                         >
                                             <Check className="w-3.5 h-3.5" />
                                         </div>
@@ -383,8 +377,8 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                 {isSubmitting
                                     ? 'Moving...'
                                     : totalSelected > 0
-                                    ? `Move ${totalSelected} to Vault`
-                                    : 'Move to Vault'}
+                                        ? `Move ${totalSelected} to Vault`
+                                        : 'Move to Vault'}
                             </span>
                         </button>
                     </div>
