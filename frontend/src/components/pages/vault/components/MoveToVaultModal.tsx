@@ -232,3 +232,11 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                 </p>
                             </div>
                         ) : (
+                            filteredTasks.map((task) => {
+                                const isSelected = selectedTaskIds.includes(task._id);
+                                const Icon = getCategoryIconComponent(
+                                    task.icon || task.category,
+                                    task.isHabit ? Flame : CheckSquare
+                                );
+                                const streak = task.effectiveCurrentStreak ?? task.currentStreak ?? 0;
+                                return (
