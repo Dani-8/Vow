@@ -344,3 +344,13 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                                 <span>{challenge.category || 'Challenge'}</span>
                                                 <span aria-hidden="true">·</span>
                                                 <span className="tabular-nums">
+                                                    {challenge.targetDays} days target
+                                                </span>
+                                                <span aria-hidden="true">·</span>
+                                                <span className="tabular-nums">
+                                                    {loggedDays} logged
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </button>
