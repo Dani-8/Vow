@@ -53,3 +53,10 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                 t.title.toLowerCase().includes(q) ||
                 (t.description && t.description.toLowerCase().includes(q)) ||
                 (t.category && t.category.toLowerCase().includes(q))
+        );
+    }, [publicTasks, searchQuery]);
+
+    const filteredChallenges = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return publicChallenges;
+        return publicChallenges.filter(
