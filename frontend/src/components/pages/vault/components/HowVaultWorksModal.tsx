@@ -23,3 +23,18 @@ const VAULT_GUIDE_STEPS = [
         description:
             'Once unlocked, you can freely switch across pages while the tab stays open. Click Lock anytime in the Vault bar—or close the browser tab—to seal the Vault immediately.',
     },
+    {
+        id: 'transfer',
+        icon: ArrowRightLeft,
+        iconColor: 'text-[#549acb]',
+        title: '3. Two-Way Item Transfers',
+        description:
+            'Create Tasks, Habits, or Challenges on their normal pages first, then move them in via the "Move to Vault" picker or card menu. Restore any item back to public whenever you want.',
+    },
+    {
+        id: 'isolation',
+        icon: EyeOff,
+        iconColor: 'text-emerald-600',
+        title: '4. Hidden from Home & Insights',
+        description:
+      
