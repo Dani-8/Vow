@@ -45,3 +45,12 @@ export const LockedVaultCard: React.FC<LockedVaultCardProps> = ({
                             onClick={onOpenGuide}
                             className="neu-button px-5 py-3 rounded-2xl text-xs font-bold text-[#717699] hover:text-[#1a1c35] flex items-center space-x-1.5"
                         >
+                            <HelpCircle className="w-4 h-4 text-purple-600" />
+                            <span>How Vault Works</span>
+                        </button>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+};
