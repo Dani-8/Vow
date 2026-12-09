@@ -267,3 +267,13 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                                 <p className="text-xs sm:text-sm font-black text-[#1a1c35] truncate">
                                                     {task.title}
                                                 </p>
+                                                <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#717699] truncate">
+                                                    <span>{task.isHabit ? 'Daily Habit' : 'Single Task'}</span>
+                                                    {task.category && (
+                                                        <>
+                                                            <span aria-hidden="true">·</span>
+                                                            <span>{task.category}</span>
+                                                        </>
+                                                    )}
+                                                    {streak > 0 && (
+                                                        <>
