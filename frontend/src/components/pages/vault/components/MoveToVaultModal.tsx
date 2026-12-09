@@ -111,3 +111,9 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
             }
         }
     };
+
+    const handleConfirm = async () => {
+        if (totalSelected === 0 || isSubmitting) return;
+        await onConfirmTransfer(selectedTaskIds, selectedChallengeIds);
+        onClose();
+    };
