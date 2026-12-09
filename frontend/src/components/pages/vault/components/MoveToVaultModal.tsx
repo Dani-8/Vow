@@ -180,3 +180,11 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                     : 'text-[#717699] hover:text-[#1a1c35]'
                             }`}
                         >
+                            <Target className="w-3.5 h-3.5" />
+                            <span>Challenges</span>
+                            <span className="text-[10px] tabular-nums opacity-80">
+                                ({publicChallenges.length})
+                            </span>
+                        </button>
+                    </div>
+
