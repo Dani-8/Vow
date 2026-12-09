@@ -69,3 +69,10 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
 
     if (!isOpen) return null;
 
+    const totalSelected = selectedTaskIds.length + selectedChallengeIds.length;
+
+    const toggleTask = (id: string) => {
+        setSelectedTaskIds((prev) =>
+            prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+        );
+    };
