@@ -1,0 +1,13 @@
+import React, { useState, useMemo, useEffect } from 'react';
+import {
+    X,
+    Search,
+    Check,
+    ArrowRightLeft,
+    Lock,
+    CheckSquare,
+    Flame,
+    Target,
+} from 'lucide-react';
+import { Task, Challenge } from '../../../../types';
+import { getCategoryIconComponent } from '../../../common/categoryIcons';
