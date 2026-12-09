@@ -258,3 +258,12 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                                                         : 'neu-inset text-transparent'
                                                 }`}
                                             >
+                                                <Check className="w-3.5 h-3.5" />
+                                            </div>
+                                            <div className="w-9 h-9 rounded-xl neu-button flex items-center justify-center text-[#549acb] shrink-0">
+                                                <Icon className="w-4 h-4" />
+                                            </div>
+                                            <div className="min-w-0 flex-1">
+                                                <p className="text-xs sm:text-sm font-black text-[#1a1c35] truncate">
+                                                    {task.title}
+                                                </p>
