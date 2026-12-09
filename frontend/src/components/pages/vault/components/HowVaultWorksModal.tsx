@@ -37,4 +37,12 @@ const VAULT_GUIDE_STEPS = [
         iconColor: 'text-emerald-600',
         title: '4. Hidden from Home & Insights',
         description:
-      
+            'Everything inside the Growth Vault stays strictly out of your Home dashboard, public lists, and Progress & Insights streaks so private goals stay completely discreet.',
+    },
+];
+
+export const HowVaultWorksModal: React.FC<HowVaultWorksModalProps> = ({
+    isOpen,
+    onClose,
+}) => {
+    if (!isOpen) return null;
