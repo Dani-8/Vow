@@ -6,3 +6,9 @@ interface LockedVaultCardProps {
     onEnterPin: () => void;
     onOpenGuide?: () => void;
 }
+
+export const LockedVaultCard: React.FC<LockedVaultCardProps> = ({
+    hasPinSet = true,
+    onEnterPin,
+    onOpenGuide,
+}) => {
