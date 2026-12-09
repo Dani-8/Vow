@@ -218,3 +218,10 @@ export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
                 {/* Selectable Items List */}
                 <div className="max-h-80 overflow-y-auto pr-1 space-y-2.5">
                     {activeTab === 'tasks' ? (
+                        filteredTasks.length === 0 ? (
+                            <div className="neu-inset p-8 rounded-2xl text-center space-y-1.5">
+                                <p className="text-xs font-bold text-[#1a1c35]">
+                                    {publicTasks.length === 0
+                                        ? 'No public tasks or habits available'
+                                        : 'No matching tasks or habits'}
+                                </p>
