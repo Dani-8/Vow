@@ -18,3 +18,9 @@ interface MoveToVaultModalProps {
     publicTasks: Task[];
     publicChallenges: Challenge[];
     isSubmitting: boolean;
+    onConfirmTransfer: (taskIds: string[], challengeIds: string[]) => Promise<void>;
+}
+
+type PickerTab = 'tasks' | 'challenges';
+
+export const MoveToVaultModal: React.FC<MoveToVaultModalProps> = ({
