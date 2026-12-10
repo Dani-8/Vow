@@ -53,3 +53,10 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
             activeClass: 'text-[#6D5DFC] bg-purple-50/70',
             countClass: 'text-[#6D5DFC]',
         },
+        {
+            key: 'tasks',
+            label: 'Tasks & Habits',
+            count: counts.tasks,
+            activeClass: 'text-[#549acb] bg-[#eef4f9]',
+            countClass: 'text-[#549acb]',
+        },
