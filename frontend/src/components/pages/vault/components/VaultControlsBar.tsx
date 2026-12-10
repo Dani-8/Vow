@@ -26,3 +26,45 @@ interface VaultControlsBarProps {
     onLockVault: () => void;
     onOpenTransferModal: () => void;
 }
+
+export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
+    activeFilter,
+    onFilterChange,
+    counts,
+    searchQuery,
+    onSearchChange,
+    viewMode,
+    onViewModeChange,
+    onOpenGuide,
+    onLockVault,
+    onOpenTransferModal,
+}) => {
+    const tabs: {
+        key: VaultFilter;
+        label: string;
+        count: number;
+        activeClass: string;
+        countClass: string;
+    }[] = [
+        {
+            key: 'all',
+            label: 'All',
+            count: counts.all,
+            activeClass: 'text-[#6D5DFC] bg-purple-50/70',
+            countClass: 'text-[#6D5DFC]',
+        },
+        {
+            key: 'tasks',
+            label: 'Tasks & Habits',
+            count: counts.tasks,
+            activeClass: 'text-[#549acb] bg-[#eef4f9]',
+            countClass: 'text-[#549acb]',
+        },
+        {
+            key: 'challenges',
+            label: 'Challenges',
+            count: counts.challenges,
+            activeClass: 'text-amber-700 bg-amber-50/70',
+            countClass: 'text-amber-700',
+        },
+    ];
