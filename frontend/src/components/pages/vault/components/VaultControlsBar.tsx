@@ -45,4 +45,11 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
         count: number;
         activeClass: string;
         countClass: string;
-    }[]
+    }[] = [
+        {
+            key: 'all',
+            label: 'All',
+            count: counts.all,
+            activeClass: 'text-[#6D5DFC] bg-purple-50/70',
+            countClass: 'text-[#6D5DFC]',
+        },
