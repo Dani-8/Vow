@@ -39,3 +39,10 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
     onLockVault,
     onOpenTransferModal,
 }) => {
+    const tabs: {
+        key: VaultFilter;
+        label: string;
+        count: number;
+        activeClass: string;
+        countClass: string;
+    }[]
