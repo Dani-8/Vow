@@ -26,3 +26,16 @@ interface VaultControlsBarProps {
     onLockVault: () => void;
     onOpenTransferModal: () => void;
 }
+
+export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
+    activeFilter,
+    onFilterChange,
+    counts,
+    searchQuery,
+    onSearchChange,
+    viewMode,
+    onViewModeChange,
+    onOpenGuide,
+    onLockVault,
+    onOpenTransferModal,
+}) => {
