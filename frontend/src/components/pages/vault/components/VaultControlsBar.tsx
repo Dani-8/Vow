@@ -84,16 +84,12 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
                                 : 'neu-button text-[#717699] hover:text-[#1a1c35]'
                         }`}
                     >
-      
-            {/* Right: Search + View Toggle + Guide + Lock + Move to Vault */}
-            <div className="flex items-center space-x-2 flex-1 xl:flex-initial justify-end flex-wrap gap-y-2">
-                <div className="relative flex-1 sm:flex-initial sm:w-52 min-w-[140px]">
-                    <Search className="w-4 h-4 text-[#717699] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                        type="text"
-                        value={searchQuery}
-                        onChange={(e) => onSearchChange(e.target.value)}
-                        placeholder="Search vault items..."
-                        className="w-full pl-9 pr-3 py-2 rounded-xl neu-input text-xs font-medium"
-                    />
-                </div>
+                        <span>{label}</span>
+                        <span
+                            className={`text-[10px] px-1.5 py-0.2 rounded-full neu-inset ${countClass}`}
+                        >
+                            {count}
+                        </span>
+                    </button>
+                ))}
+            </div>
