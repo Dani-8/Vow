@@ -121,4 +121,13 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
                         <LayoutGrid className="w-3.5 h-3.5" />
                     </button>
                     <button
+                        type="button"
+                        onClick={() => onViewModeChange('list')}
+                        className={`p-1.5 rounded-lg transition-all ${
+                            viewMode === 'list'
+                                ? 'neu-button text-[#6D5DFC]'
+                                : 'text-[#717699] hover:text-[#1a1c35]'
+                        }`}
+                        title="List View"
+                    >
             
