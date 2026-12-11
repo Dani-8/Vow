@@ -115,4 +115,10 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
                             viewMode === 'grid'
                                 ? 'neu-button text-[#6D5DFC]'
                                 : 'text-[#717699] hover:text-[#1a1c35]'
+                        }`}
+                        title="Grid View"
+                    >
+                        <LayoutGrid className="w-3.5 h-3.5" />
+                    </button>
+                    <button
             
