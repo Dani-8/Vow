@@ -149,4 +149,13 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
                     onClick={onLockVault}
                     title="Lock Growth Vault"
                     className="neu-button px-3.5 py-2 rounded-xl font-bold text-xs text-purple-700 hover:text-purple-900 flex items-center space-x-1.5 shrink-0"
+                >
+                    <Lock className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">Lock</span>
+                </button>
+
+                <button
+                    type="button"
+                    onClick={onOpenTransferModal}
+                    className="neu-button-primary px-4 py-2 rounded-xl font-bold text-xs text-white shadow-md hover:scale-105 transition-transform flex items-center space-x-1.5 shrink-0"
                 ></button>
