@@ -46,28 +46,28 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
         activeClass: string;
         countClass: string;
     }[] = [
-        {
-            key: 'all',
-            label: 'All',
-            count: counts.all,
-            activeClass: 'text-[#6D5DFC] bg-purple-50/70',
-            countClass: 'text-[#6D5DFC]',
-        },
-        {
-            key: 'tasks',
-            label: 'Tasks & Habits',
-            count: counts.tasks,
-            activeClass: 'text-[#549acb] bg-[#eef4f9]',
-            countClass: 'text-[#549acb]',
-        },
-        {
-            key: 'challenges',
-            label: 'Challenges',
-            count: counts.challenges,
-            activeClass: 'text-amber-700 bg-amber-50/70',
-            countClass: 'text-amber-700',
-        },
-    ];
+            {
+                key: 'all',
+                label: 'All',
+                count: counts.all,
+                activeClass: 'text-[#6D5DFC] bg-purple-50/70',
+                countClass: 'text-[#6D5DFC]',
+            },
+            {
+                key: 'tasks',
+                label: 'Tasks & Habits',
+                count: counts.tasks,
+                activeClass: 'text-[#549acb] bg-[#eef4f9]',
+                countClass: 'text-[#549acb]',
+            },
+            {
+                key: 'challenges',
+                label: 'Challenges',
+                count: counts.challenges,
+                activeClass: 'text-amber-700 bg-amber-50/70',
+                countClass: 'text-amber-700',
+            },
+        ];
 
     return (
         <div className="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3.5">
@@ -78,11 +78,10 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
                         key={key}
                         type="button"
                         onClick={() => onFilterChange(key)}
-                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 shrink-0 ${
-                            activeFilter === key
+                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 shrink-0 ${activeFilter === key
                                 ? `neu-inset ${activeClass} font-black`
                                 : 'neu-button text-[#717699] hover:text-[#1a1c35]'
-                        }`}
+                            }`}
                     >
                         <span>{label}</span>
                         <span
@@ -111,11 +110,10 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
                     <button
                         type="button"
                         onClick={() => onViewModeChange('grid')}
-                        className={`p-1.5 rounded-lg transition-all ${
-                            viewMode === 'grid'
+                        className={`p-1.5 rounded-lg transition-all ${viewMode === 'grid'
                                 ? 'neu-button text-[#6D5DFC]'
                                 : 'text-[#717699] hover:text-[#1a1c35]'
-                        }`}
+                            }`}
                         title="Grid View"
                     >
                         <LayoutGrid className="w-3.5 h-3.5" />
@@ -123,11 +121,10 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
                     <button
                         type="button"
                         onClick={() => onViewModeChange('list')}
-                        className={`p-1.5 rounded-lg transition-all ${
-                            viewMode === 'list'
+                        className={`p-1.5 rounded-lg transition-all ${viewMode === 'list'
                                 ? 'neu-button text-[#6D5DFC]'
                                 : 'text-[#717699] hover:text-[#1a1c35]'
-                        }`}
+                            }`}
                         title="List View"
                     >
                         <List className="w-3.5 h-3.5" />
@@ -166,4 +163,3 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
         </div>
     );
 };
-</button>
