@@ -130,4 +130,6 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
                         }`}
                         title="List View"
                     >
-            
+                        <List className="w-3.5 h-3.5" />
+                    </button>
+                </div>
