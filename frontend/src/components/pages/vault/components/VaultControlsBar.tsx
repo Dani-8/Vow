@@ -158,4 +158,12 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
                     type="button"
                     onClick={onOpenTransferModal}
                     className="neu-button-primary px-4 py-2 rounded-xl font-bold text-xs text-white shadow-md hover:scale-105 transition-transform flex items-center space-x-1.5 shrink-0"
-                ></button>
+                >
+                    <ArrowRightLeft className="w-3.5 h-3.5" />
+                    <span className="whitespace-nowrap">Move to Vault</span>
+                </button>
+            </div>
+        </div>
+    );
+};
+</button>
