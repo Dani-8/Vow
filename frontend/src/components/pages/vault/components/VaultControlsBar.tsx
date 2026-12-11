@@ -106,3 +106,13 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
                         className="w-full pl-9 pr-3 py-2 rounded-xl neu-input text-xs font-medium"
                     />
                 </div>
+
+                <div className="neu-card p-1 rounded-xl flex items-center space-x-1 shrink-0">
+                    <button
+                        type="button"
+                        onClick={() => onViewModeChange('grid')}
+                        className={`p-1.5 rounded-lg transition-all ${
+                            viewMode === 'grid'
+                                ? 'neu-button text-[#6D5DFC]'
+                                : 'text-[#717699] hover:text-[#1a1c35]'
+            
