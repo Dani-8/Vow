@@ -143,3 +143,10 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
                     <HelpCircle className="w-4 h-4" />
                     <span className="hidden sm:inline">Guide</span>
                 </button>
+
+                <button
+                    type="button"
+                    onClick={onLockVault}
+                    title="Lock Growth Vault"
+                    className="neu-button px-3.5 py-2 rounded-xl font-bold text-xs text-purple-700 hover:text-purple-900 flex items-center space-x-1.5 shrink-0"
+                ></button>
