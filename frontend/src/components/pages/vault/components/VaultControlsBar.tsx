@@ -133,3 +133,10 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
                         <List className="w-3.5 h-3.5" />
                     </button>
                 </div>
+
+                <button
+                    type="button"
+                    onClick={onOpenGuide}
+                    title="How Growth Vault Works"
+                    className="neu-button px-3.5 py-2 rounded-xl font-bold text-xs text-[#717699] hover:text-[#1a1c35] flex items-center space-x-1.5 shrink-0"
+                >
