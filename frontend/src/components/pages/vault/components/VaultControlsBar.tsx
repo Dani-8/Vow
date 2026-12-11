@@ -68,3 +68,20 @@ export const VaultControlsBar: React.FC<VaultControlsBarProps> = ({
             countClass: 'text-amber-700',
         },
     ];
+
+    return (
+        <div className="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3.5">
+            {/* Left: Filter Tabs */}
+            <div className="flex items-center flex-wrap gap-2 shrink-0">
+                {tabs.map(({ key, label, count, activeClass, countClass }) => (
+                    <button
+                        key={key}
+                        type="button"
+                        onClick={() => onFilterChange(key)}
+                        className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center space-x-1.5 shrink-0 ${
+                            activeFilter === key
+                                ? `neu-inset ${activeClass} font-black`
+                                : 'neu-button text-[#717699] hover:text-[#1a1c35]'
+                        }`}
+                    >
+      
