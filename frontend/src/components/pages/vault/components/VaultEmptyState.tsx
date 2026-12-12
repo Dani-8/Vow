@@ -71,3 +71,7 @@ export const VaultEmptyState: React.FC<VaultEmptyStateProps> = ({
                     <h2 className="text-2xl sm:text-3xl font-black text-[#1a1c35] tracking-tight">
                         Growth Vault is Empty
                     </h2>
+                    <p className="text-xs sm:text-sm text-[#717699] max-w-md mx-auto leading-relaxed font-medium">
+                        Create your tasks, habits, and challenges normally, then transfer sensitive goals here behind your 4-digit PIN—hidden from Home and Insights.
+                    </p>
+                </div>
