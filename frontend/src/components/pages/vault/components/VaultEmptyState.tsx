@@ -55,3 +55,11 @@ export const VaultEmptyState: React.FC<VaultEmptyStateProps> = ({
                         <div className="absolute bottom-4 right-4 w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-300 shadow-md flex items-center justify-center z-10">
                             <EyeOff className="w-4 h-4 text-emerald-600" />
                         </div>
+
+                        {/* Connecting soft lines */}
+                        <svg className="absolute inset-0 w-full h-full pointer-events-none stroke-[#6D5DFC]/35 stroke-2">
+                            <line x1="25%" y1="25%" x2="50%" y2="50%" strokeDasharray="3 3" />
+                            <line x1="75%" y1="25%" x2="50%" y2="50%" strokeDasharray="3 3" />
+                            <line x1="25%" y1="75%" x2="50%" y2="50%" strokeDasharray="3 3" />
+                            <line x1="75%" y1="75%" x2="50%" y2="50%" strokeDasharray="3 3" />
+                        </svg>
