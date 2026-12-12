@@ -75,3 +75,10 @@ export const VaultEmptyState: React.FC<VaultEmptyStateProps> = ({
                         Create your tasks, habits, and challenges normally, then transfer sensitive goals here behind your 4-digit PIN—hidden from Home and Insights.
                     </p>
                 </div>
+
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button
+                        type="button"
+                        onClick={onOpenTransferModal}
+                        className="neu-button-primary px-7 py-3.5 rounded-2xl font-extrabold text-xs text-white shadow-xl flex items-center space-x-2 hover:scale-105 transition-transform"
+                    >
