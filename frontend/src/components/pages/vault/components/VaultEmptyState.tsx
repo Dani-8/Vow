@@ -29,3 +29,9 @@ export const VaultEmptyState: React.FC<VaultEmptyStateProps> = ({
                     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                         <div className="w-48 h-48 rounded-full border border-dashed border-[#6D5DFC]/30 animate-pulse" />
                     </div>
+
+                    <div className="relative w-full h-full flex items-center justify-center">
+                        {/* Center Node */}
+                        <div className="w-16 h-16 rounded-2xl neu-button bg-[#6D5DFC] text-white flex items-center justify-center shadow-lg z-10">
+                            <ShieldCheck className="w-8 h-8" />
+                        </div>
