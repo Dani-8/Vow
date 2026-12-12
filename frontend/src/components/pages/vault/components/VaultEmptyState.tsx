@@ -65,3 +65,9 @@ export const VaultEmptyState: React.FC<VaultEmptyStateProps> = ({
                         </svg>
                     </div>
                 </div>
+
+                {/* Text & Actions */}
+                <div className="space-y-3">
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#1a1c35] tracking-tight">
+                        Growth Vault is Empty
+                    </h2>
