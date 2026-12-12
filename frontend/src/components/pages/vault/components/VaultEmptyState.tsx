@@ -63,3 +63,5 @@ export const VaultEmptyState: React.FC<VaultEmptyStateProps> = ({
                             <line x1="25%" y1="75%" x2="50%" y2="50%" strokeDasharray="3 3" />
                             <line x1="75%" y1="75%" x2="50%" y2="50%" strokeDasharray="3 3" />
                         </svg>
+                    </div>
+                </div>
