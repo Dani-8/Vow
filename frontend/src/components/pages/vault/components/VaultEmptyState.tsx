@@ -94,3 +94,12 @@ export const VaultEmptyState: React.FC<VaultEmptyStateProps> = ({
                         <HelpCircle className="w-4 h-4 text-[#6D5DFC]" />
                         <span>How Vault Works</span>
                     </button>
+
+                    <button
+                        type="button"
+                        onClick={onLockVault}
+                        className="neu-button px-4 py-3.5 rounded-2xl font-extrabold text-xs text-purple-700 hover:text-purple-900 flex items-center space-x-1.5"
+                    >
+                        <Lock className="w-4 h-4" />
+                        <span>Lock</span>
+                    </button>
