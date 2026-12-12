@@ -85,3 +85,9 @@ export const VaultEmptyState: React.FC<VaultEmptyStateProps> = ({
                         <ArrowRightLeft className="w-4 h-4" />
                         <span>Move Items to Vault</span>
                     </button>
+
+                    <button
+                        type="button"
+                        onClick={onOpenGuide}
+                        className="neu-button px-5 py-3.5 rounded-2xl font-extrabold text-xs text-[#717699] hover:text-[#1a1c35] flex items-center space-x-2"
+                    >
