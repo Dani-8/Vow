@@ -103,3 +103,8 @@ export const VaultEmptyState: React.FC<VaultEmptyStateProps> = ({
                         <Lock className="w-4 h-4" />
                         <span>Lock</span>
                     </button>
+                </div>
+            </div>
+        </div>
+    );
+};
