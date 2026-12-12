@@ -15,3 +15,9 @@ interface VaultEmptyStateProps {
     onOpenGuide: () => void;
     onLockVault: () => void;
 }
+
+export const VaultEmptyState: React.FC<VaultEmptyStateProps> = ({
+    onOpenTransferModal,
+    onOpenGuide,
+    onLockVault,
+}) => {
