@@ -91,3 +91,6 @@ export const VaultEmptyState: React.FC<VaultEmptyStateProps> = ({
                         onClick={onOpenGuide}
                         className="neu-button px-5 py-3.5 rounded-2xl font-extrabold text-xs text-[#717699] hover:text-[#1a1c35] flex items-center space-x-2"
                     >
+                        <HelpCircle className="w-4 h-4 text-[#6D5DFC]" />
+                        <span>How Vault Works</span>
+                    </button>
