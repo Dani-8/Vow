@@ -45,3 +45,13 @@ export const VaultEmptyState: React.FC<VaultEmptyStateProps> = ({
                         <div className="absolute top-4 right-4 w-10 h-10 rounded-xl bg-sky-100 border border-sky-300 shadow-md flex items-center justify-center z-10">
                             <CheckSquare className="w-4 h-4 text-[#549acb]" />
                         </div>
+
+                        {/* Bottom Left: Challenges */}
+                        <div className="absolute bottom-4 left-4 w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 shadow-md flex items-center justify-center z-10">
+                            <Target className="w-4 h-4 text-amber-600" />
+                        </div>
+
+                        {/* Bottom Right: Hidden from Insights */}
+                        <div className="absolute bottom-4 right-4 w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-300 shadow-md flex items-center justify-center z-10">
+                            <EyeOff className="w-4 h-4 text-emerald-600" />
+                        </div>
