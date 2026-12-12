@@ -9,3 +9,9 @@ import {
     HelpCircle,
     Lock,
 } from 'lucide-react';
+
+interface VaultEmptyStateProps {
+    onOpenTransferModal: () => void;
+    onOpenGuide: () => void;
+    onLockVault: () => void;
+}
