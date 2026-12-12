@@ -35,3 +35,13 @@ export const VaultEmptyState: React.FC<VaultEmptyStateProps> = ({
                         <div className="w-16 h-16 rounded-2xl neu-button bg-[#6D5DFC] text-white flex items-center justify-center shadow-lg z-10">
                             <ShieldCheck className="w-8 h-8" />
                         </div>
+
+                        {/* Top Left: 4-Digit PIN */}
+                        <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-purple-100 border border-purple-300 shadow-md flex items-center justify-center z-10">
+                            <KeyRound className="w-4 h-4 text-purple-700" />
+                        </div>
+
+                        {/* Top Right: Tasks & Habits */}
+                        <div className="absolute top-4 right-4 w-10 h-10 rounded-xl bg-sky-100 border border-sky-300 shadow-md flex items-center justify-center z-10">
+                            <CheckSquare className="w-4 h-4 text-[#549acb]" />
+                        </div>
