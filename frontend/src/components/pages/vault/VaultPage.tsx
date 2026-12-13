@@ -182,3 +182,16 @@ export const VaultPage: React.FC<VaultPageProps> = ({
                 onClose={() => setIsGuideOpen(false)}
             />
 
+            {editingChallenge && (
+                <CreateChallengeModal
+                    isOpen={!!editingChallenge}
+                    onClose={() => setEditingChallenge(null)}
+                    editingChallenge={editingChallenge}
+                    onSubmit={async (challengeData) => {
+                        await onUpdateChallenge(
+                            editingChallenge.id || editingChallenge._id || '',
+                            challengeData
+                        );
+                    }}
+                />
+            )}
