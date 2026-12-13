@@ -57,3 +57,16 @@ export const VaultPage: React.FC<VaultPageProps> = ({
     onDeleteChallenge,
     onToggleChallengePrivate,
 }) => {
+    const [isTransferModalOpen, setIsTransferModalOpen] = useState(false);
+    const [isGuideOpen, setIsGuideOpen] = useState(false);
+    const [cardMenuOpenId, setCardMenuOpenId] = useState<string | null>(null);
+    const [editingChallenge, setEditingChallenge] = useState<Challenge | null>(null);
+    const [challengeToDelete, setChallengeToDelete] = useState<Challenge | null>(null);
+    const [isDeletingChallenge, setIsDeletingChallenge] = useState(false);
+
+    const {
+        activeFilter,
+        setActiveFilter,
+        searchQuery,
+        setSearchQuery,
+        viewMode,
