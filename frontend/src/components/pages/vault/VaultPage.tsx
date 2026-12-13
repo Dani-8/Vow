@@ -168,3 +168,12 @@ export const VaultPage: React.FC<VaultPageProps> = ({
                 </div>
             )}
 
+            <MoveToVaultModal
+                isOpen={isTransferModalOpen}
+                onClose={() => setIsTransferModalOpen(false)}
+                publicTasks={publicTasks}
+                publicChallenges={publicChallenges}
+                isSubmitting={isTransferring}
+                onConfirmTransfer={transferItemsToVault}
+            />
+
