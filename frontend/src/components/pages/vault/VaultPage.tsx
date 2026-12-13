@@ -114,3 +114,13 @@ export const VaultPage: React.FC<VaultPageProps> = ({
             </>
         );
     }
+
+    return (
+        <div className="space-y-6 animate-in fade-in duration-300 pb-12">
+            {totalVaultCount === 0 ? (
+                <VaultEmptyState
+                    onOpenTransferModal={() => setIsTransferModalOpen(true)}
+                    onOpenGuide={() => setIsGuideOpen(true)}
+                    onLockVault={onLockVault}
+                />
+            ) : (
