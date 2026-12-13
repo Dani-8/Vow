@@ -213,3 +213,8 @@ export const VaultPage: React.FC<VaultPageProps> = ({
                             setIsDeletingChallenge(false);
                         }
                     }}
+                />
+            )}
+        </div>
+    );
+};
