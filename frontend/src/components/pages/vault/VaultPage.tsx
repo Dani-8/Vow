@@ -152,3 +152,19 @@ export const VaultPage: React.FC<VaultPageProps> = ({
                             setSearchQuery('');
                             setActiveFilter('all');
                         }}
+                        onOpenTransferModal={() => setIsTransferModalOpen(true)}
+                        onToggleTaskComplete={onToggleTaskComplete}
+                        onToggleTaskPrivate={onToggleTaskPrivate}
+                        onOpenAIAssist={onOpenAIAssist}
+                        onEditTask={onEditTask}
+                        onDeleteTask={onDeleteTask}
+                        onViewTaskDetails={onViewTaskDetails}
+                        onSelectChallenge={onSelectChallenge}
+                        onEditChallenge={(c) => setEditingChallenge(c)}
+                        onToggleChallengePause={handleToggleChallengePause}
+                        onToggleChallengePrivate={onToggleChallengePrivate}
+                        onDeleteChallenge={(c) => setChallengeToDelete(c)}
+                    />
+                </div>
+            )}
+
