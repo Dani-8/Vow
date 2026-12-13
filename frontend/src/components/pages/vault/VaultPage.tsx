@@ -9,3 +9,12 @@ import { MoveToVaultModal } from './components/MoveToVaultModal';
 import { HowVaultWorksModal } from './components/HowVaultWorksModal';
 import { CreateChallengeModal } from '../challenges/components/shared/CreateChallengeModal';
 import { DeleteChallengeModal } from '../challenges/components/shared/DeleteChallengeModal';
+
+interface VaultPageProps {
+    hasPinSet: boolean;
+    isVaultUnlocked: boolean;
+    publicTasks: Task[];
+    privateTasks: Task[];
+    publicChallenges: Challenge[];
+    privateChallenges: Challenge[];
+    onOpenPinModal: () => void;
