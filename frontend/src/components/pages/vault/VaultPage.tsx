@@ -131,3 +131,14 @@ export const VaultPage: React.FC<VaultPageProps> = ({
                         counts={counts}
                         searchQuery={searchQuery}
                         onSearchChange={setSearchQuery}
+                        viewMode={viewMode}
+                        onViewModeChange={setViewMode}
+                        onOpenGuide={() => setIsGuideOpen(true)}
+                        onLockVault={onLockVault}
+                        onOpenTransferModal={() => setIsTransferModalOpen(true)}
+                    />
+
+                    <VaultItemsGrid
+                        tasks={filteredTasks}
+                        challenges={filteredChallenges}
+                        activeFilter={activeFilter}
