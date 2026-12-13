@@ -70,3 +70,11 @@ export const VaultPage: React.FC<VaultPageProps> = ({
         searchQuery,
         setSearchQuery,
         viewMode,
+        setViewMode,
+        counts,
+        filteredTasks,
+        filteredChallenges,
+        totalVaultCount,
+        isTransferring,
+        transferItemsToVault,
+    } = useVaultItems({
