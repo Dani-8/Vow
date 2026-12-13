@@ -18,3 +18,10 @@ interface VaultPageProps {
     publicChallenges: Challenge[];
     privateChallenges: Challenge[];
     onOpenPinModal: () => void;
+    onLockVault: () => void;
+    onRefreshTasks: () => Promise<void>;
+    onRefreshChallenges: () => Promise<void>;
+    // Task actions
+    onToggleTaskComplete: (task: Task) => void;
+    onToggleTaskPrivate: (task: Task) => void;
+    onOpenAIAssist: (task: Task) => void;
