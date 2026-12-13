@@ -177,3 +177,8 @@ export const VaultPage: React.FC<VaultPageProps> = ({
                 onConfirmTransfer={transferItemsToVault}
             />
 
+            <HowVaultWorksModal
+                isOpen={isGuideOpen}
+                onClose={() => setIsGuideOpen(false)}
+            />
+
