@@ -195,3 +195,12 @@ export const VaultPage: React.FC<VaultPageProps> = ({
                     }}
                 />
             )}
+
+            {challengeToDelete && (
+                <DeleteChallengeModal
+                    isOpen={!!challengeToDelete}
+                    onClose={() => setChallengeToDelete(null)}
+                    challengeTitle={challengeToDelete.title}
+                    isDeleting={isDeletingChallenge}
+                    onConfirm={async () => {
+                        try {
