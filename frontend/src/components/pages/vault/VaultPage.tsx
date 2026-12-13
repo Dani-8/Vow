@@ -124,3 +124,10 @@ export const VaultPage: React.FC<VaultPageProps> = ({
                     onLockVault={onLockVault}
                 />
             ) : (
+                <div className="space-y-6">
+                    <VaultControlsBar
+                        activeFilter={activeFilter}
+                        onFilterChange={setActiveFilter}
+                        counts={counts}
+                        searchQuery={searchQuery}
+                        onSearchChange={setSearchQuery}
