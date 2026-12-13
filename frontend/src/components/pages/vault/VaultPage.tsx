@@ -78,3 +78,12 @@ export const VaultPage: React.FC<VaultPageProps> = ({
         isTransferring,
         transferItemsToVault,
     } = useVaultItems({
+        privateTasks,
+        privateChallenges,
+        onRefreshTasks,
+        onRefreshChallenges,
+    });
+
+    useEffect(() => {
+        const handleClickOutside = () => setCardMenuOpenId(null);
+        if (cardMenuOpenId) {
