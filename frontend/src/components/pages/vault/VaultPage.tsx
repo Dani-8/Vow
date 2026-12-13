@@ -25,3 +25,9 @@ interface VaultPageProps {
     onToggleTaskComplete: (task: Task) => void;
     onToggleTaskPrivate: (task: Task) => void;
     onOpenAIAssist: (task: Task) => void;
+    onEditTask: (task: Task) => void;
+    onDeleteTask: (task: Task) => void;
+    onViewTaskDetails: (task: Task) => void;
+    // Challenge actions
+    onSelectChallenge: (challenge: Challenge) => void;
+    onUpdateChallenge: (id: string, updates: Partial<Challenge>) => Promise<void>;
