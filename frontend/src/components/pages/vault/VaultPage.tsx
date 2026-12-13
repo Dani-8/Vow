@@ -142,3 +142,13 @@ export const VaultPage: React.FC<VaultPageProps> = ({
                         tasks={filteredTasks}
                         challenges={filteredChallenges}
                         activeFilter={activeFilter}
+                        searchQuery={searchQuery}
+                        viewMode={viewMode}
+                        cardMenuOpenId={cardMenuOpenId}
+                        onToggleChallengeMenu={(id) =>
+                            setCardMenuOpenId((prev) => (prev === id ? null : id))
+                        }
+                        onResetFilters={() => {
+                            setSearchQuery('');
+                            setActiveFilter('all');
+                        }}
