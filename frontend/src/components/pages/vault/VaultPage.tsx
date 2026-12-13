@@ -204,3 +204,12 @@ export const VaultPage: React.FC<VaultPageProps> = ({
                     isDeleting={isDeletingChallenge}
                     onConfirm={async () => {
                         try {
+                            setIsDeletingChallenge(true);
+                            await onDeleteChallenge(
+                                challengeToDelete.id || challengeToDelete._id || ''
+                            );
+                            setChallengeToDelete(null);
+                        } finally {
+                            setIsDeletingChallenge(false);
+                        }
+                    }}
