@@ -87,3 +87,14 @@ export const VaultPage: React.FC<VaultPageProps> = ({
     useEffect(() => {
         const handleClickOutside = () => setCardMenuOpenId(null);
         if (cardMenuOpenId) {
+            window.addEventListener('click', handleClickOutside);
+        }
+        return () => window.removeEventListener('click', handleClickOutside);
+    }, [cardMenuOpenId]);
+
+    const handleToggleChallengePause = async (challenge: Challenge) => {
+        const newStatus = challenge.status === 'paused' ? 'active' : 'paused';
+        await onUpdateChallenge(challenge.id || challenge._id || '', {
+            status: newStatus,
+        });
+    };
