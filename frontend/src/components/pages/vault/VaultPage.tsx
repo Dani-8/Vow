@@ -31,3 +31,11 @@ interface VaultPageProps {
     // Challenge actions
     onSelectChallenge: (challenge: Challenge) => void;
     onUpdateChallenge: (id: string, updates: Partial<Challenge>) => Promise<void>;
+    onDeleteChallenge: (id: string) => Promise<void>;
+    onToggleChallengePrivate: (challenge: Challenge) => void;
+}
+
+export const VaultPage: React.FC<VaultPageProps> = ({
+    hasPinSet,
+    isVaultUnlocked,
+    publicTasks,
