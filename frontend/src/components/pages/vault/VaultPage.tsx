@@ -98,3 +98,19 @@ export const VaultPage: React.FC<VaultPageProps> = ({
             status: newStatus,
         });
     };
+
+    if (!isVaultUnlocked) {
+        return (
+            <>
+                <LockedVaultCard
+                    hasPinSet={hasPinSet}
+                    onEnterPin={onOpenPinModal}
+                    onOpenGuide={() => setIsGuideOpen(true)}
+                />
+                <HowVaultWorksModal
+                    isOpen={isGuideOpen}
+                    onClose={() => setIsGuideOpen(false)}
+                />
+            </>
+        );
+    }
