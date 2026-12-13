@@ -4,3 +4,8 @@ import { useVaultItems } from './hooks/useVaultItems';
 import { LockedVaultCard } from './components/LockedVaultCard';
 import { VaultControlsBar } from './components/VaultControlsBar';
 import { VaultEmptyState } from './components/VaultEmptyState';
+import { VaultItemsGrid } from './components/VaultItemsGrid';
+import { MoveToVaultModal } from './components/MoveToVaultModal';
+import { HowVaultWorksModal } from './components/HowVaultWorksModal';
+import { CreateChallengeModal } from '../challenges/components/shared/CreateChallengeModal';
+import { DeleteChallengeModal } from '../challenges/components/shared/DeleteChallengeModal';
