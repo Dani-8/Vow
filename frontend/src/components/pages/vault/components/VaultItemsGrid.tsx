@@ -74,3 +74,11 @@ export const VaultItemsGrid: React.FC<VaultItemsGridProps> = ({
                             : 'No private challenges are inside your Vault yet.'}
                     </p>
                 </div>
+                <div className="flex items-center space-x-3 pt-1">
+                    <button
+                        type="button"
+                        onClick={onResetFilters}
+                        className="neu-button px-5 py-2 rounded-xl font-bold text-xs text-[#6D5DFC] hover:text-[#1a1c35] transition-all"
+                    >
+                        Reset Filters
+                    </button>
