@@ -126,3 +126,14 @@ export const VaultItemsGrid: React.FC<VaultItemsGridProps> = ({
                                 onViewDetails={onViewTaskDetails}
                             />
                         ))}
+                    </div>
+                </section>
+            )}
+
+            {hasChallenges && (
+                <section className="space-y-3">
+                    {showSectionHeaders && (
+                        <h3 className="text-xs font-black text-[#515777] tracking-wide px-1">
+                            Challenges · {challenges.length}
+                        </h3>
+                    )}
