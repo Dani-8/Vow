@@ -144,3 +144,11 @@ export const VaultItemsGrid: React.FC<VaultItemsGridProps> = ({
                                 : 'space-y-3'
                         }
                     >
+                        {challenges.map((challenge) => {
+                            const challengeId = challenge.id || challenge._id || '';
+                            return (
+                                <ChallengeCard
+                                    key={challengeId}
+                                    challenge={challenge}
+                                    viewMode={viewMode}
+                                    onSelect={onSelectChallenge}
