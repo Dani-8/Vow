@@ -53,3 +53,12 @@ export const VaultItemsGrid: React.FC<VaultItemsGridProps> = ({
     onToggleChallengePrivate,
     onDeleteChallenge,
 }) => {
+    const hasTasks = tasks.length > 0;
+    const hasChallenges = challenges.length > 0;
+
+    if (!hasTasks && !hasChallenges) {
+        return (
+            <div className="neu-card p-10 sm:p-14 bg-[#E0E5EC] flex flex-col items-center justify-center text-center space-y-4 animate-in fade-in duration-300">
+                <div className="w-16 h-16 rounded-2xl neu-inset flex items-center justify-center text-[#6D5DFC] bg-purple-50/60 shadow-inner">
+                    <Search className="w-8 h-8 text-[#6D5DFC]" />
+                </div>
