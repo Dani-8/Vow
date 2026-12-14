@@ -30,3 +30,17 @@ interface VaultItemsGridProps {
     onToggleChallengePrivate: (challenge: Challenge) => void;
     onDeleteChallenge: (challenge: Challenge) => void;
 }
+
+export const VaultItemsGrid: React.FC<VaultItemsGridProps> = ({
+    tasks,
+    challenges,
+    activeFilter,
+    searchQuery,
+    viewMode,
+    cardMenuOpenId,
+    onToggleChallengeMenu,
+    onResetFilters,
+    onOpenTransferModal,
+    onToggleTaskComplete,
+    onToggleTaskPrivate,
+    onOpenAIAssist,
