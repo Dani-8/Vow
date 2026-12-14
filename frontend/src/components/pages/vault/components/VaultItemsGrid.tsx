@@ -19,4 +19,14 @@ interface VaultItemsGridProps {
     // Task callbacks
     onToggleTaskComplete: (task: Task) => void;
     onToggleTaskPrivate: (task: Task) => void;
-    onOpenAIAssist: (tas
+    onOpenAIAssist: (task: Task) => void;
+    onEditTask: (task: Task) => void;
+    onDeleteTask: (task: Task) => void;
+    onViewTaskDetails: (task: Task) => void;
+    // Challenge callbacks
+    onSelectChallenge: (challenge: Challenge) => void;
+    onEditChallenge: (challenge: Challenge) => void;
+    onToggleChallengePause: (challenge: Challenge) => void;
+    onToggleChallengePrivate: (challenge: Challenge) => void;
+    onDeleteChallenge: (challenge: Challenge) => void;
+}
