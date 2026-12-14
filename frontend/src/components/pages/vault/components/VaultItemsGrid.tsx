@@ -70,8 +70,8 @@ export const VaultItemsGrid: React.FC<VaultItemsGridProps> = ({
                         {searchQuery
                             ? `Nothing matched "${searchQuery}". Try another keyword or reset your filters.`
                             : activeFilter === 'tasks'
-                            ? 'No private tasks or habits are inside your Vault yet.'
-                            : 'No private challenges are inside your Vault yet.'}
+                                ? 'No private tasks or habits are inside your Vault yet.'
+                                : 'No private challenges are inside your Vault yet.'}
                     </p>
                 </div>
                 <div className="flex items-center space-x-3 pt-1">
