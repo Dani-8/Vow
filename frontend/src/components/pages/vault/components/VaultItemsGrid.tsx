@@ -137,3 +137,10 @@ export const VaultItemsGrid: React.FC<VaultItemsGridProps> = ({
                             Challenges · {challenges.length}
                         </h3>
                     )}
+                    <div
+                        className={
+                            viewMode === 'grid'
+                                ? 'grid grid-cols-1 md:grid-cols-2 gap-6'
+                                : 'space-y-3'
+                        }
+                    >
