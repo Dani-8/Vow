@@ -44,3 +44,12 @@ export const VaultItemsGrid: React.FC<VaultItemsGridProps> = ({
     onToggleTaskComplete,
     onToggleTaskPrivate,
     onOpenAIAssist,
+    onEditTask,
+    onDeleteTask,
+    onViewTaskDetails,
+    onSelectChallenge,
+    onEditChallenge,
+    onToggleChallengePause,
+    onToggleChallengePrivate,
+    onDeleteChallenge,
+}) => {
