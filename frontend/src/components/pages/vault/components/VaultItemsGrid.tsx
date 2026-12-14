@@ -90,3 +90,12 @@ export const VaultItemsGrid: React.FC<VaultItemsGridProps> = ({
                         <ArrowRightLeft className="w-3.5 h-3.5" />
                         <span>Move Items to Vault</span>
                     </button>
+                </div>
+            </div>
+        );
+    }
+
+    const showSectionHeaders = activeFilter === 'all' && hasTasks && hasChallenges;
+
+    return (
+        <div className="space-y-8">
