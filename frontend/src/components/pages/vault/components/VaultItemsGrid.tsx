@@ -161,3 +161,9 @@ export const VaultItemsGrid: React.FC<VaultItemsGridProps> = ({
                                 />
                             );
                         })}
+                    </div>
+                </section>
+            )}
+        </div>
+    );
+};
