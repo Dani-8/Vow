@@ -152,3 +152,12 @@ export const VaultItemsGrid: React.FC<VaultItemsGridProps> = ({
                                     challenge={challenge}
                                     viewMode={viewMode}
                                     onSelect={onSelectChallenge}
+                                    onEdit={onEditChallenge}
+                                    onTogglePause={onToggleChallengePause}
+                                    onTogglePrivate={onToggleChallengePrivate}
+                                    onDelete={onDeleteChallenge}
+                                    isMenuOpen={cardMenuOpenId === challengeId}
+                                    onToggleMenu={onToggleChallengeMenu}
+                                />
+                            );
+                        })}
