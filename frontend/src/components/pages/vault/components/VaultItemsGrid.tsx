@@ -99,3 +99,10 @@ export const VaultItemsGrid: React.FC<VaultItemsGridProps> = ({
 
     return (
         <div className="space-y-8">
+            {hasTasks && (
+                <section className="space-y-3">
+                    {showSectionHeaders && (
+                        <h3 className="text-xs font-black text-[#515777] tracking-wide px-1">
+                            Tasks &amp; Habits · {tasks.length}
+                        </h3>
+                    )}
