@@ -11,3 +11,12 @@ interface VaultItemsGridProps {
     challenges: Challenge[];
     activeFilter: VaultFilter;
     searchQuery: string;
+    viewMode: ViewMode;
+    cardMenuOpenId: string | null;
+    onToggleChallengeMenu: (id: string) => void;
+    onResetFilters: () => void;
+    onOpenTransferModal: () => void;
+    // Task callbacks
+    onToggleTaskComplete: (task: Task) => void;
+    onToggleTaskPrivate: (task: Task) => void;
+    onOpenAIAssist: (tas
