@@ -113,3 +113,16 @@ export const VaultItemsGrid: React.FC<VaultItemsGridProps> = ({
                                 : 'space-y-3'
                         }
                     >
+                        {tasks.map((task) => (
+                            <TaskCard
+                                key={task._id}
+                                task={task}
+                                viewMode={viewMode}
+                                onToggleComplete={onToggleTaskComplete}
+                                onTogglePrivate={onToggleTaskPrivate}
+                                onOpenAIAssist={onOpenAIAssist}
+                                onEditTask={onEditTask}
+                                onDeleteTask={onDeleteTask}
+                                onViewDetails={onViewTaskDetails}
+                            />
+                        ))}
