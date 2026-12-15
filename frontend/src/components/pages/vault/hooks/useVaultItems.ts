@@ -8,3 +8,7 @@ export type VaultFilter = 'all' | 'tasks' | 'challenges';
 interface UseVaultItemsParams {
     privateTasks: Task[];
     privateChallenges: Challenge[];
+    onRefreshTasks: () => Promise<void>;
+    onRefreshChallenges: () => Promise<void>;
+}
+
