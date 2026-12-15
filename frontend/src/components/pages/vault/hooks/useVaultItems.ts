@@ -59,3 +59,5 @@ export function useVaultItems({
 
     const transferItemsToVault = async (taskIds: string[], challengeIds: string[]) => {
         if (taskIds.length === 0 && challengeIds.length === 0) return;
+        setIsTransferring(true);
+        try {
