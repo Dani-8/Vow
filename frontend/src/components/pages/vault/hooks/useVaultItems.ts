@@ -66,3 +66,4 @@ export function useVaultItems({
                 ...challengeIds.map((id) => api.toggleChallengePrivate(id)),
             ]);
             await Promise.all([
+                taskIds.length > 0 ? onRefreshTasks() : Promise.resolve(),
