@@ -12,3 +12,9 @@ interface UseVaultItemsParams {
     onRefreshChallenges: () => Promise<void>;
 }
 
+export function useVaultItems({
+    privateTasks,
+    privateChallenges,
+    onRefreshTasks,
+    onRefreshChallenges,
+}: UseVaultItemsParams) {
