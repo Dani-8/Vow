@@ -28,3 +28,8 @@ export function useVaultItems({
             all: privateTasks.length + privateChallenges.length,
             tasks: privateTasks.length,
             challenges: privateChallenges.length,
+        }),
+        [privateTasks.length, privateChallenges.length]
+    );
+
+    const filteredTasks = useMemo(() => {
