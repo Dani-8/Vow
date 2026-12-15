@@ -78,6 +78,7 @@ export function useVaultItems({
         activeFilter,
         setActiveFilter,
         searchQuery,
+        setSearchQuery,
         viewMode,
         setViewMode,
         counts,
@@ -88,4 +89,3 @@ export function useVaultItems({
         transferItemsToVault,
     };
 }
-        setSearchQuery,
