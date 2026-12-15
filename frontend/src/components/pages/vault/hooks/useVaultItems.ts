@@ -18,3 +18,7 @@ export function useVaultItems({
     onRefreshTasks,
     onRefreshChallenges,
 }: UseVaultItemsParams) {
+    const [activeFilter, setActiveFilter] = useState<VaultFilter>('all');
+    const [searchQuery, setSearchQuery] = useState('');
+    const [viewMode, setViewMode] = usePersistedViewMode('vow_view_mode_vault', 'grid');
+    const [isTransferring, setIsTransferring] = useState(false);
