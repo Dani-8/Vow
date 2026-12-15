@@ -43,9 +43,3 @@ export function useVaultItems({
                 (t.tags && t.tags.some((tag) => tag.toLowerCase().includes(q)))
         );
     }, [privateTasks, activeFilter, searchQuery]);
-
-    const filteredChallenges = useMemo(() => {
-        if (activeFilter === 'tasks') return [];
-        const q = searchQuery.trim().toLowerCase();
-        if (!q) return privateChallenges;
-        return privateChallenges.filter(
