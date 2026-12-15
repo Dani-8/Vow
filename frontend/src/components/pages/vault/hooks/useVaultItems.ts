@@ -68,3 +68,4 @@ export function useVaultItems({
             await Promise.all([
                 taskIds.length > 0 ? onRefreshTasks() : Promise.resolve(),
                 challengeIds.length > 0 ? onRefreshChallenges() : Promise.resolve(),
+            ]);
