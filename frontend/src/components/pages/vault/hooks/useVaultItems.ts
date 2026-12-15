@@ -86,4 +86,5 @@ export function useVaultItems({
         totalVaultCount: counts.all,
         isTransferring,
         transferItemsToVault,
+    };
         setSearchQuery,
