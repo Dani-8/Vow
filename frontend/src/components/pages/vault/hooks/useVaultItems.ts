@@ -4,3 +4,7 @@ import { api } from '../../../../api';
 import { usePersistedViewMode } from '../../../../hooks/usePersistedViewMode';
 
 export type VaultFilter = 'all' | 'tasks' | 'challenges';
+
+interface UseVaultItemsParams {
+    privateTasks: Task[];
+    privateChallenges: Challenge[];
