@@ -78,3 +78,4 @@ export function useVaultItems({
         activeFilter,
         setActiveFilter,
         searchQuery,
+        setSearchQuery,
