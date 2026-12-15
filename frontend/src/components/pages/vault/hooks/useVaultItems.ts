@@ -22,3 +22,9 @@ export function useVaultItems({
     const [searchQuery, setSearchQuery] = useState('');
     const [viewMode, setViewMode] = usePersistedViewMode('vow_view_mode_vault', 'grid');
     const [isTransferring, setIsTransferring] = useState(false);
+
+    const counts = useMemo(
+        () => ({
+            all: privateTasks.length + privateChallenges.length,
+            tasks: privateTasks.length,
+            challenges: privateChallenges.length,
