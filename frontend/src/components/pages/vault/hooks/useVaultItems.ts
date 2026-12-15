@@ -58,3 +58,4 @@ export function useVaultItems({
     }, [privateChallenges, activeFilter, searchQuery]);
 
     const transferItemsToVault = async (taskIds: string[], challengeIds: string[]) => {
+        if (taskIds.length === 0 && challengeIds.length === 0) return;
