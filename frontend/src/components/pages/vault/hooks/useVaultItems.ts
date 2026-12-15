@@ -1,3 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Task, Challenge } from '../../../../types';
 import { api } from '../../../../api';
+import { usePersistedViewMode } from '../../../../hooks/usePersistedViewMode';
+
+export type VaultFilter = 'all' | 'tasks' | 'challenges';
