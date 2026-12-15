@@ -81,4 +81,5 @@ export function useVaultItems({
         viewMode,
         setViewMode,
         counts,
+        filteredTasks,
         setSearchQuery,
