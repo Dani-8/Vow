@@ -56,3 +56,5 @@ export function useVaultItems({
                 (c.tags && c.tags.some((tag) => tag.toLowerCase().includes(q)))
         );
     }, [privateChallenges, activeFilter, searchQuery]);
+
+    const transferItemsToVault = async (taskIds: string[], challengeIds: string[]) => {
