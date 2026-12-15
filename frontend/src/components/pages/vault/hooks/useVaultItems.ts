@@ -75,3 +75,4 @@ export function useVaultItems({
     };
 
     return {
+        activeFilter,
