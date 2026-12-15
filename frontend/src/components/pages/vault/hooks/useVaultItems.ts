@@ -87,4 +87,5 @@ export function useVaultItems({
         isTransferring,
         transferItemsToVault,
     };
+}
         setSearchQuery,
