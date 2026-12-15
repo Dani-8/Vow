@@ -80,4 +80,5 @@ export function useVaultItems({
         searchQuery,
         viewMode,
         setViewMode,
+        counts,
         setSearchQuery,
