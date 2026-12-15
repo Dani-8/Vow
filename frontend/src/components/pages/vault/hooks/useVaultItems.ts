@@ -72,3 +72,4 @@ export function useVaultItems({
         } finally {
             setIsTransferring(false);
         }
+    };
