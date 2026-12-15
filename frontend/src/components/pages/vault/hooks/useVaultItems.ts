@@ -83,4 +83,5 @@ export function useVaultItems({
         counts,
         filteredTasks,
         filteredChallenges,
+        totalVaultCount: counts.all,
         setSearchQuery,
