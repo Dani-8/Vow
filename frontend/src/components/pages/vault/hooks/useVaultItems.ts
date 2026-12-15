@@ -1,0 +1,30 @@
+import { useState, useMemo } from 'react';
+import { Task, Challenge } from '../../../../types';
+import { api } from '../../../../api';
+import { usePersistedViewMode } from '../../../../hooks/usePersistedViewMode';
+
+export type VaultFilter = 'all' | 'tasks' | 'challenges';
+
+interface UseVaultItemsParams {
+    privateTasks: Task[];
+    privateChallenges: Challenge[];
+    onRefreshTasks: () => Promise<void>;
+    onRefreshChallenges: () => Promise<void>;
+}
+
+export function useVaultItems({
+    privateTasks,
+    privateChallenges,
+    onRefreshTasks,
+    onRefreshChallenges,
+}: UseVaultItemsParams) {
+    const [activeFilter, setActiveFilter] = useState<VaultFilter>('all');
+    const [searchQuery, setSearchQuery] = useState('');
+    const [viewMode, setViewMode] = usePersistedViewMode('vow_view_mode_vault', 'grid');
+    const [isTransferring, setIsTransferring] = useState(false);
+
+    const counts = useMemo(
+        () => ({
+            all: privateTasks.length + privateChallenges.length,
+            tasks: privateTasks.length,
+            challenges: privateChallenges.length,
