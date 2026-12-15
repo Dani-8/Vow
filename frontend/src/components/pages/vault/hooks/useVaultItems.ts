@@ -49,3 +49,9 @@ export function useVaultItems({
         const q = searchQuery.trim().toLowerCase();
         if (!q) return privateChallenges;
         return privateChallenges.filter(
+            (c) =>
+                c.title.toLowerCase().includes(q) ||
+                (c.description && c.description.toLowerCase().includes(q)) ||
+                (c.category && c.category.toLowerCase().includes(q)) ||
+                (c.tags && c.tags.some((tag) => tag.toLowerCase().includes(q)))
+        );
