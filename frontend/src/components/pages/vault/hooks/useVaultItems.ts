@@ -70,3 +70,4 @@ export function useVaultItems({
                 challengeIds.length > 0 ? onRefreshChallenges() : Promise.resolve(),
             ]);
         } finally {
+            setIsTransferring(false);
