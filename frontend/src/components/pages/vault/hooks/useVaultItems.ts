@@ -55,3 +55,4 @@ export function useVaultItems({
                 (c.category && c.category.toLowerCase().includes(q)) ||
                 (c.tags && c.tags.some((tag) => tag.toLowerCase().includes(q)))
         );
+    }, [privateChallenges, activeFilter, searchQuery]);
