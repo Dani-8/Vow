@@ -62,3 +62,4 @@ export function useVaultItems({
         setIsTransferring(true);
         try {
             await Promise.all([
+                ...taskIds.map((id) => api.toggleTaskPrivate(id)),
