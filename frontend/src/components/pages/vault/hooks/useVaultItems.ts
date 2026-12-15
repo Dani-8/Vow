@@ -79,4 +79,5 @@ export function useVaultItems({
         setActiveFilter,
         searchQuery,
         viewMode,
+        setViewMode,
         setSearchQuery,
