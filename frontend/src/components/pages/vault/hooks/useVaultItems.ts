@@ -65,3 +65,4 @@ export function useVaultItems({
                 ...taskIds.map((id) => api.toggleTaskPrivate(id)),
                 ...challengeIds.map((id) => api.toggleChallengePrivate(id)),
             ]);
+            await Promise.all([
