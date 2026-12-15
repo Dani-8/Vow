@@ -61,3 +61,4 @@ export function useVaultItems({
         if (taskIds.length === 0 && challengeIds.length === 0) return;
         setIsTransferring(true);
         try {
+            await Promise.all([
