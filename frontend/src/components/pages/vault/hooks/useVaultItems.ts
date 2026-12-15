@@ -38,3 +38,8 @@ export function useVaultItems({
         if (!q) return privateTasks;
         return privateTasks.filter(
             (t) =>
+                t.title.toLowerCase().includes(q) ||
+                (t.description && t.description.toLowerCase().includes(q)) ||
+                (t.tags && t.tags.some((tag) => tag.toLowerCase().includes(q)))
+        );
+    }, [privateTasks, activeFilter, searchQuery]);
