@@ -33,3 +33,8 @@ export function useVaultItems({
     );
 
     const filteredTasks = useMemo(() => {
+        if (activeFilter === 'challenges') return [];
+        const q = searchQuery.trim().toLowerCase();
+        if (!q) return privateTasks;
+        return privateTasks.filter(
+            (t) =>
