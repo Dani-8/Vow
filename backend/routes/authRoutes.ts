@@ -18,3 +18,9 @@ function generateRecoveryKey(): string {
     };
     return `VOW-${segment(4)}-${segment(4)}-${segment(4)}`;
 }
+
+// Signup (Pure Username + Password + Recovery Key)
+router.post('/signup', async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const { username, password, name } = req.body;
+
