@@ -121,3 +121,11 @@ router.post('/login', async (req: AuthenticatedRequest, res: Response) => {
                 createdAt: user.createdAt,
                 hasPinSet: !!user.pinHash,
             },
+        });
+    } catch (err: any) {
+        console.error('Login error:', err);
+        return res.status(500).json({ error: 'Failed to log in' });
+    }
+});
+
+// Reset Password via Recovery Key
