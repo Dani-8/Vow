@@ -290,3 +290,11 @@ router.post('/verify-pin', authenticateToken, async (req: AuthenticatedRequest, 
         if (!user) {
             return res.status(404).json({ error: 'User not found' });
         }
+
+        if (!user.pinHash) {
+            return res.status(400).json({ error: 'No PIN has been configured yet' });
+        }
+
+        const isMatch = await bcrypt.compare(pin, user.pinHash);
+        if (!isMatch) {
+            return res.status(401).json({ error: 'Incorrect PIN' });
