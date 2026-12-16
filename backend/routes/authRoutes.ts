@@ -209,3 +209,13 @@ router.post('/demo-bypass', async (req: AuthenticatedRequest, res: Response) => 
         if (!user.plainRecoveryKey) {
             const newKey = generateRecoveryKey();
             user.plainRecoveryKey = newKey;
+            user.recoveryKeyHash = await bcrypt.hash(newKey, 10);
+            await user.save();
+        }
+
+        const token = generateToken(user._id.toString());
+        return res.json({
+            token,
+            user: {
+                id: user._id,
+                username: user.username,
