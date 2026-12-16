@@ -219,3 +219,12 @@ router.post('/demo-bypass', async (req: AuthenticatedRequest, res: Response) => 
             user: {
                 id: user._id,
                 username: user.username,
+                email: user.email,
+                name: user.name,
+                recoveryKey: user.plainRecoveryKey,
+                createdAt: user.createdAt,
+                hasPinSet: !!user.pinHash,
+            },
+        });
+    } catch (err: any) {
+        console.error('Demo bypass error:', err);
