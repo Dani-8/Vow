@@ -149,3 +149,10 @@ router.post('/reset-password', async (req: AuthenticatedRequest, res: Response) 
         }
 
         // Validate recovery key (check hash or direct key match)
+        let keyValid = false;
+        if (user.recoveryKeyHash) {
+            keyValid = await bcrypt.compare(cleanKey, user.recoveryKeyHash);
+        }
+        if (!keyValid && user.plainRecoveryKey) {
+            keyValid = user.plainRecoveryKey.toUpperCase() === cleanKey;
+        }
