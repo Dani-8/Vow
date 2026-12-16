@@ -298,3 +298,10 @@ router.post('/verify-pin', authenticateToken, async (req: AuthenticatedRequest, 
         const isMatch = await bcrypt.compare(pin, user.pinHash);
         if (!isMatch) {
             return res.status(401).json({ error: 'Incorrect PIN' });
+        }
+
+        return res.json({ success: true, message: 'Private area unlocked' });
+    } catch (err: any) {
+        console.error('Verify PIN error:', err);
+        return res.status(500).json({ error: 'Failed to verify PIN' });
+    }
