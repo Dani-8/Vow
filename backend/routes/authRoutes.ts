@@ -256,3 +256,16 @@ router.get('/me', authenticateToken, async (req: AuthenticatedRequest, res: Resp
     }
 });
 
+// Set or Update Personal Growth Section PIN
+router.post('/set-pin', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const { pin } = req.body;
+
+        if (!pin || typeof pin !== 'string' || !/^\d{4}$/.test(pin)) {
+            return res.status(400).json({ error: 'PIN must be exactly 4 numeric digits' });
+        }
+
+        const user = await User.findById(req.userId);
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
