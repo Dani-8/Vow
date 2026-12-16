@@ -239,3 +239,15 @@ router.get('/me', authenticateToken, async (req: AuthenticatedRequest, res: Resp
         if (!user) {
             return res.status(404).json({ error: 'User not found' });
         }
+
+        return res.json({
+            user: {
+                id: user._id,
+                username: user.username,
+                email: user.email,
+                name: user.name,
+                recoveryKey: user.plainRecoveryKey,
+                createdAt: user.createdAt,
+                hasPinSet: !!user.pinHash,
+            },
+        });
