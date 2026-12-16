@@ -188,3 +188,9 @@ router.post('/reset-password', async (req: AuthenticatedRequest, res: Response) 
 
 // Instant Demo Access (clean account without hardcoded demo data)
 router.post('/demo-bypass', async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        let user = await User.findOne({ username: 'demo_user' });
+        if (!user) {
+            const recoveryKey = generateRecoveryKey();
+            const passwordHash = await bcrypt.hash('demo_vow_access', 10);
+            const recoveryKeyHash = await bcrypt.hash(recoveryKey, 10);
