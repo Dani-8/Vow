@@ -203,3 +203,9 @@ router.post('/demo-bypass', async (req: AuthenticatedRequest, res: Response) => 
                 name: 'Demo User',
             });
 
+            await seedInitialWorkspaceForUser(user._id.toString());
+        }
+
+        if (!user.plainRecoveryKey) {
+            const newKey = generateRecoveryKey();
+            user.plainRecoveryKey = newKey;
