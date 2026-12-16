@@ -185,3 +185,6 @@ router.post('/reset-password', async (req: AuthenticatedRequest, res: Response) 
         return res.status(500).json({ error: 'Failed to reset password' });
     }
 });
+
+// Instant Demo Access (clean account without hardcoded demo data)
+router.post('/demo-bypass', async (req: AuthenticatedRequest, res: Response) => {
