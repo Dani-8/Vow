@@ -135,3 +135,10 @@ router.post('/reset-password', async (req: AuthenticatedRequest, res: Response) 
         const cleanUsername = (username || '').toLowerCase().trim();
         const cleanKey = (recoveryKey || '').trim().toUpperCase();
 
+        if (!cleanUsername || !cleanKey || !newPassword) {
+            return res.status(400).json({ error: 'Username, recovery key, and new password are required' });
+        }
+
+        if (newPassword.length < 6) {
+            return res.status(400).json({ error: 'New password must be at least 6 characters' });
+        }
