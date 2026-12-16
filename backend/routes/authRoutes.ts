@@ -194,3 +194,12 @@ router.post('/demo-bypass', async (req: AuthenticatedRequest, res: Response) => 
             const recoveryKey = generateRecoveryKey();
             const passwordHash = await bcrypt.hash('demo_vow_access', 10);
             const recoveryKeyHash = await bcrypt.hash(recoveryKey, 10);
+            user = await User.create({
+                username: 'demo_user',
+                email: 'demo_user@vow.user',
+                passwordHash,
+                recoveryKeyHash,
+                plainRecoveryKey: recoveryKey,
+                name: 'Demo User',
+            });
+
