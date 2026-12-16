@@ -60,3 +60,17 @@ router.post('/signup', async (req: AuthenticatedRequest, res: Response) => {
             token,
             recoveryKey, // Returned once on signup for the "Save Your Private Key" modal
             user: {
+                id: user._id,
+                username: user.username,
+                email: user.email,
+                name: user.name,
+                recoveryKey: user.plainRecoveryKey,
+                createdAt: user.createdAt,
+                hasPinSet: !!user.pinHash,
+            },
+        });
+    } catch (err: any) {
+        console.error('Signup error:', err);
+        return res.status(500).json({ error: 'Failed to create account' });
+    }
+});
