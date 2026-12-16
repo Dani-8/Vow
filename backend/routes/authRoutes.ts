@@ -56,3 +56,7 @@ router.post('/signup', async (req: AuthenticatedRequest, res: Response) => {
 
         const token = generateToken(user._id.toString());
 
+        return res.status(201).json({
+            token,
+            recoveryKey, // Returned once on signup for the "Save Your Private Key" modal
+            user: {
