@@ -92,3 +92,9 @@ router.post('/login', async (req: AuthenticatedRequest, res: Response) => {
         }
 
         if (!user) {
+            return res.status(401).json({ error: 'Invalid username or password' });
+        }
+
+        const isMatch = await bcrypt.compare(password, user.passwordHash);
+        if (!isMatch) {
+            return res.status(401).json({ error: 'Invalid username or password' });
