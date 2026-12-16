@@ -24,3 +24,11 @@ router.post('/signup', async (req: AuthenticatedRequest, res: Response) => {
     try {
         const { username, password, name } = req.body;
 
+        const cleanUsername = (username || '').toLowerCase().trim();
+        if (!cleanUsername || cleanUsername.length < 3) {
+            return res.status(400).json({ error: 'Username must be at least 3 characters' });
+        }
+
+        if (!password || password.length < 6) {
+            return res.status(400).json({ error: 'Password must be at least 6 characters' });
+        }
