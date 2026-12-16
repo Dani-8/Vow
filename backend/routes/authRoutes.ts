@@ -50,3 +50,9 @@ router.post('/signup', async (req: AuthenticatedRequest, res: Response) => {
             recoveryKeyHash,
             plainRecoveryKey: recoveryKey,
             name: name?.trim() || cleanUsername,
+        });
+
+        await seedInitialWorkspaceForUser(user._id.toString());
+
+        const token = generateToken(user._id.toString());
+
