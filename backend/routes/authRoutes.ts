@@ -107,3 +107,17 @@ router.post('/login', async (req: AuthenticatedRequest, res: Response) => {
             user.recoveryKeyHash = await bcrypt.hash(newKey, 10);
             await user.save();
         }
+
+        const token = generateToken(user._id.toString());
+
+        return res.json({
+            token,
+            user: {
+                id: user._id,
+                username: user.username,
+                email: user.email,
+                name: user.name,
+                recoveryKey: user.plainRecoveryKey,
+                createdAt: user.createdAt,
+                hasPinSet: !!user.pinHash,
+            },
