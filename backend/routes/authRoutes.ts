@@ -305,3 +305,6 @@ router.post('/verify-pin', authenticateToken, async (req: AuthenticatedRequest, 
         console.error('Verify PIN error:', err);
         return res.status(500).json({ error: 'Failed to verify PIN' });
     }
+});
+
+export default router;
