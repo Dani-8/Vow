@@ -142,3 +142,10 @@ router.post('/reset-password', async (req: AuthenticatedRequest, res: Response) 
         if (newPassword.length < 6) {
             return res.status(400).json({ error: 'New password must be at least 6 characters' });
         }
+
+        const user = await User.findOne({ username: cleanUsername });
+        if (!user) {
+            return res.status(404).json({ error: 'Account not found with this username' });
+        }
+
+        // Validate recovery key (check hash or direct key match)
