@@ -270,3 +270,12 @@ router.post('/:id/complete', authenticateToken, async (req: AuthenticatedRequest
             task.bestStreak = streakResult.bestStreak;
             task.lastCompletedDate = streakResult.lastCompletedDate;
 
+            // Append to completion history if not already present for today
+            const today = new Date();
+            task.completionHistory.push(today);
+        }
+
+        await task.save();
+
+        const streakInfo = calculateTaskEffectiveStreak(task);
+
