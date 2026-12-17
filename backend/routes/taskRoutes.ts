@@ -29,3 +29,15 @@ async function verifyPinHeader(req: AuthenticatedRequest, res: Response): Promis
 
     return true;
 }
+
+// Get visible (public) tasks
+router.get('/', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const rawTasks = await Task.find({ userId: req.userId, isPrivate: false });
+
+        const tasks = rawTasks.map((t) => {
+            const streakInfo = calculateTaskEffectiveStreak(t);
+            return {
+                ...t.toObject(),
+                effectiveCurrentStreak: streakInfo.currentStreak,
+                effectiveBestStreak: streakInfo.bestStreak,
