@@ -56,17 +56,17 @@ router.get('/', authenticateToken, async (req: AuthenticatedRequest, res: Respon
 // Master Streak & Overall Stats
 router.get('/stats/master', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
     try {
-        const allTasks = await Task.find({ userId: req.userId });
+        const publicTasks = await Task.find({ userId: req.userId, isPrivate: false });
 
-        const stats = calculateMasterStreak(allTasks);
+        const stats = calculateMasterStreak(publicTasks);
 
         return res.json({
             masterStreak: stats.masterStreak,
             activeToday: stats.activeToday,
             totalCheckIns: stats.totalCheckIns,
             completedDaysSet: stats.completedDaysSet,
-            totalTasks: allTasks.filter((t) => !t.isHabit).length,
-            totalHabits: allTasks.filter((t) => t.isHabit).length,
+            totalTasks: publicTasks.filter((t) => !t.isHabit).length,
+            totalHabits: publicTasks.filter((t) => t.isHabit).length,
         });
     } catch (err: any) {
         console.error('Error fetching master stats:', err);
@@ -112,8 +112,8 @@ router.post('/checkin-today', authenticateToken, async (req: AuthenticatedReques
             await defaultTask.save();
         }
 
-        const allTasks = await Task.find({ userId: req.userId });
-        const stats = calculateMasterStreak(allTasks);
+        const publicTasks = await Task.find({ userId: req.userId, isPrivate: false });
+        const stats = calculateMasterStreak(publicTasks);
 
         return res.json({
             message: 'Checked in successfully for today!',
