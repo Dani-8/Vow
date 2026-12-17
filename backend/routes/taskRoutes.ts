@@ -213,3 +213,14 @@ router.put('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Res
         if (description !== undefined) task.description = description;
         if (consequencesOfSkipping !== undefined) {
             task.consequencesOfSkipping = Array.isArray(consequencesOfSkipping) ? consequencesOfSkipping : [];
+            task.consequenceOfSkipping = task.consequencesOfSkipping[0] || '';
+        } else if (consequenceOfSkipping !== undefined) {
+            task.consequenceOfSkipping = consequenceOfSkipping;
+            task.consequencesOfSkipping = consequenceOfSkipping ? [consequenceOfSkipping] : [];
+        }
+        if (tags !== undefined) task.tags = tags;
+        if (startTime !== undefined) task.startTime = startTime ? new Date(startTime) : null;
+        if (endTime !== undefined) task.endTime = endTime ? new Date(endTime) : null;
+        if (status !== undefined) task.status = status;
+        if (isHabit !== undefined) task.isHabit = isHabit;
+
