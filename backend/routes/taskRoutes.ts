@@ -144,3 +144,9 @@ router.post('/private-list', authenticateToken, async (req: AuthenticatedRequest
             };
         });
 
+        return res.json({ tasks });
+    } catch (err: any) {
+        console.error('Error getting private tasks:', err);
+        return res.status(500).json({ error: 'Failed to fetch private tasks' });
+    }
+});
