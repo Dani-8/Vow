@@ -224,3 +224,15 @@ router.put('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Res
         if (status !== undefined) task.status = status;
         if (isHabit !== undefined) task.isHabit = isHabit;
 
+        await task.save();
+
+        const streakInfo = calculateTaskEffectiveStreak(task);
+
+        return res.json({
+            task: {
+                ...task.toObject(),
+                effectiveCurrentStreak: streakInfo.currentStreak,
+                effectiveBestStreak: streakInfo.bestStreak,
+                completedToday: streakInfo.completedToday,
+            },
+        });
