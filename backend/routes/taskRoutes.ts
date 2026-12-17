@@ -188,3 +188,8 @@ router.post('/', authenticateToken, async (req: AuthenticatedRequest, res: Respo
 
         return res.status(201).json({ task });
     } catch (err: any) {
+        console.error('Error creating task:', err);
+        return res.status(500).json({ error: 'Failed to create task' });
+    }
+});
+
