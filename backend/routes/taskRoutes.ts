@@ -262,3 +262,11 @@ router.post('/:id/complete', authenticateToken, async (req: AuthenticatedRequest
             // Uncomplete
             task.status = 'todo';
         } else {
+            // Complete
+            task.status = 'completed';
+            const streakResult = registerTaskCompletion(task);
+
+            task.currentStreak = streakResult.currentStreak;
+            task.bestStreak = streakResult.bestStreak;
+            task.lastCompletedDate = streakResult.lastCompletedDate;
+
