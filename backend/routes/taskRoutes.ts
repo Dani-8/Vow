@@ -316,3 +316,11 @@ router.post('/:id/toggle-private', authenticateToken, async (req: AuthenticatedR
     } catch (err: any) {
         console.error('Error toggling private status:', err);
         return res.status(500).json({ error: 'Failed to transfer task' });
+    }
+});
+
+// Delete task
+router.delete('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const { id } = req.params;
+
