@@ -288,3 +288,15 @@ router.post('/:id/complete', authenticateToken, async (req: AuthenticatedRequest
             },
         });
     } catch (err: any) {
+        console.error('Error toggling completion:', err);
+        return res.status(500).json({ error: 'Failed to update completion status' });
+    }
+});
+
+// Move task between visible and private sections
+router.post('/:id/toggle-private', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const { id } = req.params;
+
+        const pinVerified = await verifyPinHeader(req, res);
+        if (!pinVerified) return;
