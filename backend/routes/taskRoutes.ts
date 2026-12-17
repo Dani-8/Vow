@@ -300,3 +300,11 @@ router.post('/:id/toggle-private', authenticateToken, async (req: AuthenticatedR
 
         const pinVerified = await verifyPinHeader(req, res);
         if (!pinVerified) return;
+
+        const task = await Task.findOne({ _id: id, userId: req.userId });
+        if (!task) {
+            return res.status(404).json({ error: 'Task not found' });
+        }
+
+        task.isPrivate = !task.isPrivate;
+        await task.save();
