@@ -193,3 +193,13 @@ router.post('/', authenticateToken, async (req: AuthenticatedRequest, res: Respo
     }
 });
 
+// Update task
+router.put('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const { id } = req.params;
+        const { title, description, consequenceOfSkipping, consequencesOfSkipping, tags, startTime, endTime, status, isHabit } = req.body;
+
+        const task = await Task.findOne({ _id: id, userId: req.userId });
+        if (!task) {
+            return res.status(404).json({ error: 'Task not found' });
+        }
