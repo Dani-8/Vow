@@ -53,3 +53,13 @@ router.get('/', authenticateToken, async (req: AuthenticatedRequest, res: Respon
     }
 });
 
+// Master Streak & Overall Stats
+router.get('/stats/master', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const publicTasks = await Task.find({ userId: req.userId, isPrivate: false });
+
+        const stats = calculateMasterStreak(publicTasks);
+
+        return res.json({
+            masterStreak: stats.masterStreak,
+            activeToday: stats.activeToday,
