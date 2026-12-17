@@ -340,7 +340,3 @@ router.delete('/:id', authenticateToken, async (req: AuthenticatedRequest, res: 
     } catch (err: any) {
         console.error('Error deleting task:', err);
         return res.status(500).json({ error: 'Failed to delete task' });
-    }
-});
-
-export default router;
