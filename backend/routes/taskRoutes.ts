@@ -279,3 +279,12 @@ router.post('/:id/complete', authenticateToken, async (req: AuthenticatedRequest
 
         const streakInfo = calculateTaskEffectiveStreak(task);
 
+        return res.json({
+            task: {
+                ...task.toObject(),
+                effectiveCurrentStreak: streakInfo.currentStreak,
+                effectiveBestStreak: streakInfo.bestStreak,
+                completedToday: streakInfo.completedToday,
+            },
+        });
+    } catch (err: any) {
