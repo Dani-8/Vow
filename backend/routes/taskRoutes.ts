@@ -179,3 +179,12 @@ router.post('/', authenticateToken, async (req: AuthenticatedRequest, res: Respo
             startTime: startTime ? new Date(startTime) : null,
             endTime: endTime ? new Date(endTime) : null,
             isPrivate: !!isPrivate,
+            isHabit: !!isHabit,
+            status: 'todo',
+            currentStreak: 0,
+            bestStreak: 0,
+            completionHistory: [],
+        });
+
+        return res.status(201).json({ task });
+    } catch (err: any) {
