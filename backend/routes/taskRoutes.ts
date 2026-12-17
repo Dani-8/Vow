@@ -160,3 +160,12 @@ router.post('/', authenticateToken, async (req: AuthenticatedRequest, res: Respo
             return res.status(400).json({ error: 'Task title is required' });
         }
 
+        if (isPrivate) {
+            const pinVerified = await verifyPinHeader(req, res);
+            if (!pinVerified) return;
+        }
+
+        const consequences = Array.isArray(consequencesOfSkipping)
+            ? consequencesOfSkipping
+            : (consequenceOfSkipping ? [consequenceOfSkipping] : []);
+
