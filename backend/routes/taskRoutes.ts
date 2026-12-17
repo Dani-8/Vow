@@ -75,3 +75,53 @@ router.get('/stats/master', authenticateToken, async (req: AuthenticatedRequest,
 });
 
 // Direct Daily Check-in from Master Streak banner
+router.post('/checkin-today', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        let defaultTask = await Task.findOne({
+            userId: req.userId,
+            title: 'Daily Vow Check-in',
+            isHabit: true,
+        });
+
+        if (!defaultTask) {
+            defaultTask = await Task.create({
+                userId: req.userId,
+                title: 'Daily Vow Check-in',
+                description: 'Daily operational commitment and streak check-in',
+                tags: ['Daily', 'Habit'],
+                isHabit: true,
+                isPrivate: false,
+                status: 'todo',
+                currentStreak: 0,
+                bestStreak: 0,
+                completionHistory: [],
+            });
+        }
+
+        if (defaultTask.status !== 'completed') {
+            defaultTask.status = 'completed';
+            const streakResult = registerTaskCompletion(defaultTask);
+
+            defaultTask.currentStreak = streakResult.currentStreak;
+            defaultTask.bestStreak = streakResult.bestStreak;
+            defaultTask.lastCompletedDate = streakResult.lastCompletedDate;
+
+            const today = new Date();
+            defaultTask.completionHistory.push(today);
+
+            await defaultTask.save();
+        }
+
+        const publicTasks = await Task.find({ userId: req.userId, isPrivate: false });
+        const stats = calculateMasterStreak(publicTasks);
+
+        return res.json({
+            message: 'Checked in successfully for today!',
+            stats,
+        });
+    } catch (err: any) {
+        console.error('Error logging check-in:', err);
+        return res.status(500).json({ error: 'Failed to log daily check-in' });
+    }
+});
+
