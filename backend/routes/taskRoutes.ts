@@ -125,3 +125,10 @@ router.post('/checkin-today', authenticateToken, async (req: AuthenticatedReques
     }
 });
 
+// Get private tasks (Locked behind PIN)
+router.post('/private-list', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const pinVerified = await verifyPinHeader(req, res);
+        if (!pinVerified) return;
+
+        const rawTasks = await Task.find({ userId: req.userId, isPrivate: true });
