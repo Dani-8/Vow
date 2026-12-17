@@ -236,3 +236,11 @@ router.put('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Res
                 completedToday: streakInfo.completedToday,
             },
         });
+    } catch (err: any) {
+        console.error('Error updating task:', err);
+        return res.status(500).json({ error: 'Failed to update task' });
+    }
+});
+
+// Complete / Uncomplete Task (Streak logic)
+router.post('/:id/complete', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
