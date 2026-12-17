@@ -169,3 +169,13 @@ router.post('/', authenticateToken, async (req: AuthenticatedRequest, res: Respo
             ? consequencesOfSkipping
             : (consequenceOfSkipping ? [consequenceOfSkipping] : []);
 
+        const task = await Task.create({
+            userId: req.userId,
+            title: title.trim(),
+            description: description || '',
+            consequenceOfSkipping: consequenceOfSkipping || (consequences[0] || ''),
+            consequencesOfSkipping: consequences,
+            tags: Array.isArray(tags) ? tags : [],
+            startTime: startTime ? new Date(startTime) : null,
+            endTime: endTime ? new Date(endTime) : null,
+            isPrivate: !!isPrivate,
