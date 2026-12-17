@@ -63,3 +63,15 @@ router.get('/stats/master', authenticateToken, async (req: AuthenticatedRequest,
         return res.json({
             masterStreak: stats.masterStreak,
             activeToday: stats.activeToday,
+            totalCheckIns: stats.totalCheckIns,
+            completedDaysSet: stats.completedDaysSet,
+            totalTasks: publicTasks.filter((t) => !t.isHabit).length,
+            totalHabits: publicTasks.filter((t) => t.isHabit).length,
+        });
+    } catch (err: any) {
+        console.error('Error fetching master stats:', err);
+        return res.status(500).json({ error: 'Failed to compute stats' });
+    }
+});
+
+// Direct Daily Check-in from Master Streak banner
