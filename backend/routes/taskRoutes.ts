@@ -150,3 +150,13 @@ router.post('/private-list', authenticateToken, async (req: AuthenticatedRequest
         return res.status(500).json({ error: 'Failed to fetch private tasks' });
     }
 });
+
+// Create task or habit
+router.post('/', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const { title, description, consequenceOfSkipping, consequencesOfSkipping, tags, startTime, endTime, isPrivate, isHabit } = req.body;
+
+        if (!title || typeof title !== 'string' || !title.trim()) {
+            return res.status(400).json({ error: 'Task title is required' });
+        }
+
