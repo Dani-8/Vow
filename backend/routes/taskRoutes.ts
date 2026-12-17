@@ -132,3 +132,15 @@ router.post('/private-list', authenticateToken, async (req: AuthenticatedRequest
         if (!pinVerified) return;
 
         const rawTasks = await Task.find({ userId: req.userId, isPrivate: true });
+
+        const tasks = rawTasks.map((t) => {
+            const streakInfo = calculateTaskEffectiveStreak(t);
+            return {
+                ...t.toObject(),
+                effectiveCurrentStreak: streakInfo.currentStreak,
+                effectiveBestStreak: streakInfo.bestStreak,
+                completedToday: streakInfo.completedToday,
+                missedPreviousDays: streakInfo.missedPreviousDays,
+            };
+        });
+
