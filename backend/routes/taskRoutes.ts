@@ -333,3 +333,10 @@ router.delete('/:id', authenticateToken, async (req: AuthenticatedRequest, res: 
             const pinVerified = await verifyPinHeader(req, res);
             if (!pinVerified) return;
         }
+
+        await Task.deleteOne({ _id: id });
+
+        return res.json({ message: 'Task removed successfully' });
+    } catch (err: any) {
+        console.error('Error deleting task:', err);
+        return res.status(500).json({ error: 'Failed to delete task' });
