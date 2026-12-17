@@ -203,3 +203,13 @@ router.put('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Res
         if (!task) {
             return res.status(404).json({ error: 'Task not found' });
         }
+
+        if (task.isPrivate) {
+            const pinVerified = await verifyPinHeader(req, res);
+            if (!pinVerified) return;
+        }
+
+        if (title !== undefined) task.title = title;
+        if (description !== undefined) task.description = description;
+        if (consequencesOfSkipping !== undefined) {
+            task.consequencesOfSkipping = Array.isArray(consequencesOfSkipping) ? consequencesOfSkipping : [];
