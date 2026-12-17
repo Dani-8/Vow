@@ -252,3 +252,13 @@ router.post('/:id/complete', authenticateToken, async (req: AuthenticatedRequest
             return res.status(404).json({ error: 'Task not found' });
         }
 
+        if (task.isPrivate) {
+            const pinVerified = await verifyPinHeader(req, res);
+            if (!pinVerified) return;
+        }
+
+        // Toggle completion status
+        if (task.status === 'completed') {
+            // Uncomplete
+            task.status = 'todo';
+        } else {
