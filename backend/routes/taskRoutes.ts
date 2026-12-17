@@ -41,3 +41,15 @@ router.get('/', authenticateToken, async (req: AuthenticatedRequest, res: Respon
                 ...t.toObject(),
                 effectiveCurrentStreak: streakInfo.currentStreak,
                 effectiveBestStreak: streakInfo.bestStreak,
+                completedToday: streakInfo.completedToday,
+                missedPreviousDays: streakInfo.missedPreviousDays,
+            };
+        });
+
+        return res.json({ tasks });
+    } catch (err: any) {
+        console.error('Error getting tasks:', err);
+        return res.status(500).json({ error: 'Failed to fetch tasks' });
+    }
+});
+
