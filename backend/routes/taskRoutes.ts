@@ -244,3 +244,11 @@ router.put('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Res
 
 // Complete / Uncomplete Task (Streak logic)
 router.post('/:id/complete', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const { id } = req.params;
+
+        const task = await Task.findOne({ _id: id, userId: req.userId });
+        if (!task) {
+            return res.status(404).json({ error: 'Task not found' });
+        }
+
