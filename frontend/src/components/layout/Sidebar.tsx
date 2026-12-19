@@ -43,4 +43,12 @@ interface NavItemConfig {
     activeClass: string;
 }
 
-const NAV_ITEMS: NavItemC
+const NAV_ITEMS: NavItemConfig[] = [
+    {
+        id: 'home',
+        label: 'Home',
+        icon: Home,
+        activeViews: ['home'],
+        activeClass: 'neu-inset text-[#549acb]',
+    },
+    {
