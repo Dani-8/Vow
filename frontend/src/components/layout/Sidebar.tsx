@@ -216,3 +216,13 @@ n
                         }`}
                     >
                         {isPrivateUnlocked ? (
+                            <Unlock className="w-4 h-4 shrink-0" />
+                        ) : (
+                            <Lock className="w-4 h-4 shrink-0" />
+                        )}
+                        <div
+                            className={`flex items-center justify-between flex-1 min-w-0 whitespace-nowrap overflow-hidden transition-all duration-300 ${
+                                collapsed ? 'opacity-0 max-w-0' : 'opacity-100 max-w-[150px]'
+                            }`}
+                        >
+                            <span className="truncate">Growth Vault</span>
