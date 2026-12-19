@@ -66,3 +66,9 @@ const NAV_ITEMS: NavItemConfig[] = [
         activeClass: 'neu-inset text-[#549acb]',
     },
     {
+        id: 'challenges',
+        label: 'Challenges',
+        icon: Target,
+        activeViews: ['challenges', 'challenge-detail'],
+        activeClass: 'neu-inset text-[#549acb]',
+    },
