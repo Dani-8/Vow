@@ -110,3 +110,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
             }`}
         >
             <div className="space-y-6">
+                {collapsed ? (
+                    <div className="relative flex flex-col items-center py-1">
+                        <div
+                            onClick={() => onNavigate('home')}
+                            className="w-10 h-10 rounded-2xl neu-button flex items-center justify-center bg-[#549acb] text-white shadow-md hover:scale-105 transition-transform cursor-pointer shrink-0"
+                        >
+                            <span className="font-black text-lg italic">V</span>
+                        </div>
