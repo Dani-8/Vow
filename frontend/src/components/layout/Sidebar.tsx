@@ -308,3 +308,11 @@ n
                                 </span>
                             </button>
 
+                            {onBypassAuth && (
+                                <button
+                                    onClick={onBypassAuth}
+                                    className={`w-full py-1.5 text-[10px] font-bold text-emerald-700 bg-emerald-100/70 rounded-xl hover:bg-emerald-200/80 flex items-center justify-center space-x-1 transition-all duration-300 overflow-hidden ${
+                                        collapsed ? 'opacity-0 max-h-0 p-0 m-0 pointer-events-none' : 'opacity-100 max-h-10'
+                                    }`}
+                                    title="Testing bypass: auto login demo account"
+                                >
