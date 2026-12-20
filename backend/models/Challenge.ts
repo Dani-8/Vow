@@ -247,3 +247,9 @@ export const Challenge = {
                 // Memory fallback
             }
         }
+
+        const mem = inMemoryChallenges.get(id);
+        if (mem) {
+            return new ChallengeInstance(mem);
+        }
+        for (const [, val] of inMemoryChallenges) {
