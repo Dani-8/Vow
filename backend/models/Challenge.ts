@@ -320,3 +320,9 @@ export const Challenge = {
                 // Memory fallback
             }
         }
+
+        const challengeObj = { ...payload, _id: newId, id: payload.id || newId };
+        inMemoryChallenges.set(newId, challengeObj);
+        return new ChallengeInstance(challengeObj);
+    },
+
