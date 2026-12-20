@@ -339,3 +339,10 @@ export const Challenge = {
                     if (snap.exists()) {
                         await deleteDoc(docRef);
                     } else {
+                        const q = query(collection(db, 'challenges'), where('id', '==', idToDelete));
+                        const qSnap = await getDocs(q);
+                        for (const d of qSnap.docs) {
+                            await deleteDoc(doc(db, 'challenges', d.id));
+                        }
+                    }
+                }
