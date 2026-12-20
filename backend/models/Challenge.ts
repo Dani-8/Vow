@@ -356,3 +356,6 @@ export const Challenge = {
             if (v.id === idToDelete || v._id === idToDelete) {
                 inMemoryChallenges.delete(k);
             }
+        }
+    },
+};
