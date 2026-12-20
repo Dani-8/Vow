@@ -205,3 +205,12 @@ export const Challenge = {
             }
         }
 
+        // Fallback to in-memory
+        for (const [, val] of inMemoryChallenges) {
+            if (!filter.userId || String(val.userId) === String(filter.userId)) {
+                const matchStatus = !filter.status || val.status === filter.status;
+                const matchPrivate = filter.isPrivate === undefined || !!val.isPrivate === filter.isPrivate;
+                if (matchStatus && matchPrivate) {
+                    results.push(new ChallengeInstance(val));
+                }
+            }
