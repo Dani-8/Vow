@@ -239,3 +239,11 @@ export const Challenge = {
                         const firstDoc = qSnap.docs[0];
                         const data = firstDoc.data();
                         const obj = new ChallengeInstance({ ...data, _id: firstDoc.id, id: data.id || firstDoc.id });
+                        inMemoryChallenges.set(obj._id, obj.toObject());
+                        return obj;
+                    }
+                }
+            } catch (e) {
+                // Memory fallback
+            }
+        }
