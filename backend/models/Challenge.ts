@@ -299,3 +299,14 @@ export const Challenge = {
             tags: Array.isArray(data.tags) ? data.tags : [],
             status: data.status || 'active',
             logs: Array.isArray(data.logs) ? data.logs : [],
+            sprints: Array.isArray(data.sprints) ? data.sprints : [],
+            currentSprintId: data.currentSprintId || undefined,
+            isPrivate: !!data.isPrivate,
+            isSample: !!data.isSample,
+            createdAt: now,
+            updatedAt: now,
+        };
+
+        let newId = explicitId || payload.id;
+        if (isFirestoreActive()) {
+            try {
