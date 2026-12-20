@@ -253,3 +253,11 @@ export const Challenge = {
             return new ChallengeInstance(mem);
         }
         for (const [, val] of inMemoryChallenges) {
+    },
+
+    async findOne(filter: { _id?: string; id?: string; userId?: string }): Promise<ChallengeInstance | null> {
+        if (filter._id || filter.id) {
+            const searchId = filter._id || filter.id;
+            const found = await this.findById(searchId!);
+            if (found) {
+                if (!filter.userId || String(found.userId) === String(filter.userId)) {
