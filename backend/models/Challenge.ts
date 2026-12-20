@@ -43,6 +43,7 @@ export interface IChallenge {
     logs: IChallengeLog[];
     sprints?: any[];
     currentSprintId?: string;
+    isPrivate?: boolean;
     isSample?: boolean;
     createdAt?: string;
     updatedAt?: string;
@@ -70,6 +71,7 @@ export class ChallengeInstance implements IChallenge {
     logs: IChallengeLog[];
     sprints?: any[];
     currentSprintId?: string;
+    isPrivate: boolean;
     isSample?: boolean;
     createdAt?: string;
     updatedAt?: string;
@@ -96,6 +98,7 @@ export class ChallengeInstance implements IChallenge {
         this.logs = Array.isArray(data.logs) ? data.logs : [];
         this.sprints = Array.isArray(data.sprints) ? data.sprints : [];
         this.currentSprintId = data.currentSprintId || (this.sprints.length > 0 ? this.sprints[0].id : undefined);
+        this.isPrivate = !!data.isPrivate;
         this.isSample = !!data.isSample;
         this.createdAt = data.createdAt || new Date().toISOString();
         this.updatedAt = data.updatedAt || new Date().toISOString();
@@ -122,6 +125,7 @@ export class ChallengeInstance implements IChallenge {
             logs: this.logs,
             sprints: this.sprints,
             currentSprintId: this.currentSprintId,
+            isPrivate: !!this.isPrivate,
             isSample: this.isSample,
             createdAt: this.createdAt,
             updatedAt: this.updatedAt,
@@ -149,6 +153,7 @@ export class ChallengeInstance implements IChallenge {
             logs: this.logs,
             sprints: this.sprints || [],
             currentSprintId: this.currentSprintId,
+            isPrivate: !!this.isPrivate,
             isSample: !!this.isSample,
             createdAt: this.createdAt,
             updatedAt: this.updatedAt,
@@ -172,7 +177,7 @@ export class ChallengeInstance implements IChallenge {
 }
 
 export const Challenge = {
-    async find(filter: { userId?: string; status?: string }): Promise<ChallengeInstance[]> {
+    async find(filter: { userId?: string; status?: string; isPrivate?: boolean }): Promise<ChallengeInstance[]> {
         const results: ChallengeInstance[] = [];
 
         if (isFirestoreActive()) {
@@ -190,7 +195,9 @@ export const Challenge = {
                     snap.forEach((d) => {
                         const data = d.data();
                         const obj = new ChallengeInstance({ ...data, _id: d.id, id: data.id || d.id });
-                        if (!filter.status || obj.status === filter.status) {
+                        const matchStatus = !filter.status || obj.status === filter.status;
+                        const matchPrivate = filter.isPrivate === undefined || !!obj.isPrivate === filter.isPrivate;
+                        if (matchStatus && matchPrivate) {
                             results.push(obj);
                         }
                     });
@@ -204,7 +211,9 @@ export const Challenge = {
         // Fallback to in-memory
         for (const [, val] of inMemoryChallenges) {
             if (!filter.userId || String(val.userId) === String(filter.userId)) {
-                if (!filter.status || val.status === filter.status) {
+                const matchStatus = !filter.status || val.status === filter.status;
+                const matchPrivate = filter.isPrivate === undefined || !!val.isPrivate === filter.isPrivate;
+                if (matchStatus && matchPrivate) {
                     results.push(new ChallengeInstance(val));
                 }
             }
@@ -300,6 +309,7 @@ export const Challenge = {
             logs: Array.isArray(data.logs) ? data.logs : [],
             sprints: Array.isArray(data.sprints) ? data.sprints : [],
             currentSprintId: data.currentSprintId || undefined,
+            isPrivate: !!data.isPrivate,
             isSample: !!data.isSample,
             createdAt: now,
             updatedAt: now,
