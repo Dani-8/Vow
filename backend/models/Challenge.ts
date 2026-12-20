@@ -200,3 +200,8 @@ export const Challenge = {
                     });
                     return results;
                 }
+            } catch (e) {
+                console.warn('Firestore challenges query failed, using memory store fallback:', e);
+            }
+        }
+
