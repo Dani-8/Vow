@@ -131,6 +131,7 @@ export class ChallengeInstance implements IChallenge {
             updatedAt: this.updatedAt,
         };
     }
+
     async save() {
         this.updatedAt = new Date().toISOString();
         const payload = {
@@ -183,12 +184,14 @@ export const Challenge = {
             try {
                 const db = getFirebaseDb();
                 if (db) {
-        const results: ChallengeInstance[] = [];
-
-        if (isFirestoreActive()) {
-            try {
-                const db = getFirebaseDb();
-                if (db) {
+                    const challengesRef = collection(db, 'challenges');
+                    let q;
+                    if (filter.userId) {
+                        q = query(challengesRef, where('userId', '==', String(filter.userId)));
+                    } else {
+                        q = query(challengesRef);
+                    }
+                    const snap = await getDocs(q);
                     snap.forEach((d) => {
                         const data = d.data();
                         const obj = new ChallengeInstance({ ...data, _id: d.id, id: data.id || d.id });
@@ -253,6 +256,11 @@ export const Challenge = {
             return new ChallengeInstance(mem);
         }
         for (const [, val] of inMemoryChallenges) {
+            if (val.id === id || val._id === id) {
+                return new ChallengeInstance(val);
+            }
+        }
+        return null;
     },
 
     async findOne(filter: { _id?: string; id?: string; userId?: string }): Promise<ChallengeInstance | null> {
