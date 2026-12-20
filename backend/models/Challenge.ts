@@ -271,3 +271,9 @@ export const Challenge = {
         return challenges.length > 0 ? challenges[0] : null;
     },
 
+    async create(data: Partial<IChallenge> | any): Promise<any> {
+        const now = new Date().toISOString();
+        const explicitId = data.id || data._id;
+        const targetDays = Number(data.targetDays) || 30;
+        const startDate = data.startDate || now;
+        const targetEndDate = data.targetEndDate || new Date(new Date(startDate).getTime() + targetDays * 86400000).toISOString();
