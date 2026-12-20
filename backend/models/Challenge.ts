@@ -332,3 +332,10 @@ export const Challenge = {
 
         if (isFirestoreActive()) {
             try {
+                const db = getFirebaseDb();
+                if (db) {
+                    const docRef = doc(db, 'challenges', idToDelete);
+                    const snap = await getDoc(docRef);
+                    if (snap.exists()) {
+                        await deleteDoc(docRef);
+                    } else {
