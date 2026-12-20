@@ -326,3 +326,9 @@ export const Challenge = {
         return new ChallengeInstance(challengeObj);
     },
 
+    async deleteOne(filter: { _id?: string; id?: string; userId?: string }): Promise<void> {
+        const idToDelete = filter._id || filter.id;
+        if (!idToDelete) return;
+
+        if (isFirestoreActive()) {
+            try {
