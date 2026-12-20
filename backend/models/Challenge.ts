@@ -261,3 +261,8 @@ export const Challenge = {
             const found = await this.findById(searchId!);
             if (found) {
                 if (!filter.userId || String(found.userId) === String(filter.userId)) {
+                    return found;
+                }
+            }
+            return null;
+        }
