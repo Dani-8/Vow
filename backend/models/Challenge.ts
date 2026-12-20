@@ -281,3 +281,13 @@ export const Challenge = {
         const consequences = Array.isArray(data.consequencesOfSkipping)
             ? data.consequencesOfSkipping
             : (data.consequenceOfSkipping ? [data.consequenceOfSkipping] : []);
+
+        const payload = {
+            id: explicitId || `ch_${Date.now()}_${Math.random().toString(36).substr(2, 5)}`,
+            userId: String(data.userId || ''),
+            title: data.title || 'Untitled Challenge',
+            description: data.description || '',
+            category: data.category || 'engineering',
+            color: data.color || 'purple',
+            icon: data.icon || 'target',
+            targetDays,
