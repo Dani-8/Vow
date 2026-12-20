@@ -266,3 +266,8 @@ export const Challenge = {
             }
             return null;
         }
+
+        const challenges = await this.find(filter);
+        return challenges.length > 0 ? challenges[0] : null;
+    },
+
