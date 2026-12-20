@@ -157,3 +157,15 @@ export class ChallengeInstance implements IChallenge {
             createdAt: this.createdAt,
             updatedAt: this.updatedAt,
         };
+
+        if (isFirestoreActive()) {
+            try {
+                const db = getFirebaseDb();
+                if (db && this._id) {
+                    const docRef = doc(db, 'challenges', this._id);
+                    await updateDoc(docRef, payload);
+                }
+            } catch (e) {
+                console.warn('Challenge Firestore save fallback to memory:', e);
+            }
+        }
