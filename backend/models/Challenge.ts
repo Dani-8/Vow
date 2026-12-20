@@ -50,3 +50,29 @@ export interface IChallenge {
 }
 
 const inMemoryChallenges: Map<string, any> = new Map();
+
+export class ChallengeInstance implements IChallenge {
+    _id: string;
+    id?: string;
+    userId: string;
+    title: string;
+    description: string;
+    category: string;
+    color: string;
+    icon?: string;
+    targetDays: number;
+    startDate: string;
+    targetEndDate: string;
+    rule?: string;
+    consequenceOfSkipping?: string;
+    consequencesOfSkipping?: string[];
+    tags: string[];
+    status: 'active' | 'completed' | 'paused';
+    logs: IChallengeLog[];
+    sprints?: any[];
+    currentSprintId?: string;
+    isPrivate: boolean;
+    isSample?: boolean;
+    createdAt?: string;
+    updatedAt?: string;
+
