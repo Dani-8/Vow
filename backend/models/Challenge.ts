@@ -177,3 +177,15 @@ export class ChallengeInstance implements IChallenge {
 
 export const Challenge = {
     async find(filter: { userId?: string; status?: string; isPrivate?: boolean }): Promise<ChallengeInstance[]> {
+        const results: ChallengeInstance[] = [];
+
+        if (isFirestoreActive()) {
+            try {
+                const db = getFirebaseDb();
+                if (db) {
+        const results: ChallengeInstance[] = [];
+
+        if (isFirestoreActive()) {
+            try {
+                const db = getFirebaseDb();
+                if (db) {
