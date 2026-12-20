@@ -183,3 +183,9 @@ export const Challenge = {
             try {
                 const db = getFirebaseDb();
                 if (db) {
+        const results: ChallengeInstance[] = [];
+
+        if (isFirestoreActive()) {
+            try {
+                const db = getFirebaseDb();
+                if (db) {
