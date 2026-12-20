@@ -277,3 +277,7 @@ export const Challenge = {
         const targetDays = Number(data.targetDays) || 30;
         const startDate = data.startDate || now;
         const targetEndDate = data.targetEndDate || new Date(new Date(startDate).getTime() + targetDays * 86400000).toISOString();
+
+        const consequences = Array.isArray(data.consequencesOfSkipping)
+            ? data.consequencesOfSkipping
+            : (data.consequenceOfSkipping ? [data.consequenceOfSkipping] : []);
