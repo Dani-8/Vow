@@ -189,3 +189,14 @@ export const Challenge = {
             try {
                 const db = getFirebaseDb();
                 if (db) {
+                    snap.forEach((d) => {
+                        const data = d.data();
+                        const obj = new ChallengeInstance({ ...data, _id: d.id, id: data.id || d.id });
+                        const matchStatus = !filter.status || obj.status === filter.status;
+                        const matchPrivate = filter.isPrivate === undefined || !!obj.isPrivate === filter.isPrivate;
+                        if (matchStatus && matchPrivate) {
+                            results.push(obj);
+                        }
+                    });
+                    return results;
+                }
