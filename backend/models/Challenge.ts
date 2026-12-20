@@ -214,3 +214,7 @@ export const Challenge = {
                     results.push(new ChallengeInstance(val));
                 }
             }
+        }
+
+        return results;
+    },
