@@ -18,3 +18,19 @@ export interface IChallengeLog {
     status: 'completed' | 'rest' | 'missed';
     note: string;
     timeSpent?: string;
+    imageUrl?: string;
+    createdAt: string;
+    updatedAt?: string;
+}
+
+export interface IChallenge {
+    _id: string;
+    id?: string;
+    userId: string;
+    title: string;
+    description: string;
+    category: string;
+    color: string;
+    icon?: string;
+    targetDays: number;
+    startDate: string;
