@@ -1,4 +1,4 @@
-export type ActiveView = 'home' | 'feed' | 'feed-post' | 'visible' | 'private' | 'stats' | 'auth' | 'task-detail' | 'landing' | 'task-map' | 'task-map-canvas' | 'challenges' | 'challenge-detail';
+export type ActiveView = 'home' | 'feed' | 'feed-post' | 'visible' | 'private' | 'vault-task-detail' | 'vault-challenge-detail' | 'stats' | 'auth' | 'task-detail' | 'landing' | 'task-map' | 'task-map-canvas' | 'challenges' | 'challenge-detail';
 
 export interface ChallengeLog {
   id: string;
@@ -55,6 +55,7 @@ export interface Challenge {
   logs: ChallengeLog[];
   sprints?: ChallengeSprint[];
   currentSprintId?: string;
+  isPrivate?: boolean;
   isSample?: boolean;
   createdAt?: string;
   updatedAt?: string;
