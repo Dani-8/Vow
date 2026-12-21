@@ -183,3 +183,14 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                                     {challenge.sprints.length === 1 ? 'Phase' : 'Phases'}
                                 </span>
                             )}
+                            {challenge.isSample && (
+                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-100/80 text-amber-800 border border-amber-200/80 shrink-0">
+                                    Sample • Can Delete
+                                </span>
+                            )}
+                        </div>
+                        <p className="text-xs text-[#717699] truncate font-medium mt-0.5">
+                            {challenge.description || 'Build daily momentum and log your journey.'}
+                        </p>
+                    </div>
+                </div>
