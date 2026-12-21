@@ -216,3 +216,16 @@ router.post('/:id/toggle-private', authenticateToken, async (req: AuthenticatedR
         return res.status(500).json({ error: 'Failed to transfer challenge' });
     }
 });
+
+// Add or update a day log in a challenge
+router.post('/:id/log', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const challenge = await Challenge.findOne({ id: req.params.id, userId: req.userId });
+        if (!challenge) {
+            return res.status(404).json({ error: 'Challenge not found' });
+        }
+
+        if (challenge.isPrivate) {
+            const pinVerified = await verifyPinHeader(req, res);
+            if (!pinVerified) return;
+        }
