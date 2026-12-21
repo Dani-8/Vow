@@ -8,6 +8,8 @@ import {
     Coffee,
     Flame,
     Target,
+    Lock,
+    Unlock,
 } from 'lucide-react';
 import { Challenge } from '../../../../../types';
 import { ViewMode } from '../../../../../hooks/usePersistedViewMode';
@@ -19,6 +21,7 @@ interface ChallengeCardProps {
     onSelect: (challenge: Challenge) => void;
     onEdit: (challenge: Challenge) => void;
     onTogglePause: (challenge: Challenge) => void;
+    onTogglePrivate?: (challenge: Challenge) => void;
     onDelete: (challenge: Challenge) => void;
     isMenuOpen: boolean;
     onToggleMenu: (id: string) => void;
@@ -47,6 +50,7 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
     onSelect,
     onEdit,
     onTogglePause,
+    onTogglePrivate,
     onDelete,
     isMenuOpen,
     onToggleMenu,
@@ -92,7 +96,7 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
 
     const renderActionMenu = () =>
         isMenuOpen ? (
-            <div className="absolute right-0 mt-2 w-40 neu-card p-1.5 bg-[#E0E5EC] z-30 shadow-xl rounded-xl">
+            <div className="absolute right-0 mt-2 w-48 neu-card p-1.5 bg-[#E0E5EC] z-30 shadow-xl rounded-xl">
                 <button
                     onClick={(e) => {
                         e.stopPropagation();
@@ -100,7 +104,7 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                     }}
                     className="w-full text-left px-3 py-2 text-xs font-bold text-slate-700 hover:bg-white rounded-lg flex items-center space-x-2"
                 >
-                    <Edit3 className="w-3.5 h-3.5" />
+                    <Edit3 className="w-3.5 h-3.5 text-[#549acb]" />
                     <span>Edit</span>
                 </button>
                 <button
@@ -110,9 +114,30 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                     }}
                     className="w-full text-left px-3 py-2 text-xs font-bold text-slate-700 hover:bg-white rounded-lg flex items-center space-x-2"
                 >
-                    <Coffee className="w-3.5 h-3.5" />
+                    <Coffee className="w-3.5 h-3.5 text-amber-600" />
                     <span>{challenge.status === 'paused' ? 'Resume' : 'Pause'}</span>
                 </button>
+                {onTogglePrivate && (
+                    <button
+                        onClick={(e) => {
+                            e.stopPropagation();
+                            onTogglePrivate(challenge);
+                        }}
+                        className="w-full text-left px-3 py-2 text-xs font-bold text-slate-700 hover:bg-white rounded-lg flex items-center space-x-2"
+                    >
+                        {challenge.isPrivate ? (
+                            <>
+                                <Unlock className="w-3.5 h-3.5 text-purple-600" />
+                                <span>Restore to Public</span>
+                            </>
+                        ) : (
+                            <>
+                                <Lock className="w-3.5 h-3.5 text-purple-600" />
+                                <span>Move to Growth Vault</span>
+                            </>
+                        )}
+                    </button>
+                )}
                 <div className="my-1 border-t border-slate-300/60" />
                 <button
                     onClick={(e) => {
@@ -262,43 +287,7 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                             <MoreVertical className="w-4 h-4" />
                         </button>
 
-                        {isMenuOpen && (
-                            <div className="absolute right-0 mt-2 w-40 neu-card p-1.5 bg-[#E0E5EC] z-30 shadow-xl rounded-xl">
-                                <button
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        onEdit(challenge);
-                                    }}
-                                    className="w-full text-left px-3 py-2 text-xs font-bold text-slate-700 hover:bg-white rounded-lg flex items-center space-x-2"
-                                >
-                                    <Edit3 className="w-3.5 h-3.5" />
-                                    <span>Edit</span>
-                                </button>
-                                <button
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        onTogglePause(challenge);
-                                    }}
-                                    className="w-full text-left px-3 py-2 text-xs font-bold text-slate-700 hover:bg-white rounded-lg flex items-center space-x-2"
-                                >
-                                    <Coffee className="w-3.5 h-3.5" />
-                                    <span>
-                                        {challenge.status === 'paused' ? 'Resume' : 'Pause'}
-                                    </span>
-                                </button>
-                                <div className="my-1 border-t border-slate-300/60" />
-                                <button
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        onDelete(challenge);
-                                    }}
-                                    className="w-full text-left px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-lg flex items-center space-x-2"
-                                >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                    <span>Delete</span>
-                                </button>
-                            </div>
-                        )}
+                        {renderActionMenu()}
                     </div>
                 </div>
 

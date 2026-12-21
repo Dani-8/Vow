@@ -7,13 +7,12 @@ interface StreakLeaderboardProps {
     totalTasksCount: number;
     habitsCount: number;
     goalsCount: number;
-    vaultCount: number;
     filteredTasks: Task[];
     searchQuery: string;
-    typeFilter: 'all' | 'habits' | 'goals' | 'private';
+    typeFilter: 'all' | 'habits' | 'goals';
     sortBy: 'currentStreak' | 'bestStreak' | 'subtasks' | 'title';
     onSearchChange: (q: string) => void;
-    onTypeFilterChange: (t: 'all' | 'habits' | 'goals' | 'private') => void;
+    onTypeFilterChange: (t: 'all' | 'habits' | 'goals') => void;
     onSortChange: (s: 'currentStreak' | 'bestStreak' | 'subtasks' | 'title') => void;
     onResetFilters: () => void;
 }
@@ -22,7 +21,6 @@ export const StreakLeaderboard: React.FC<StreakLeaderboardProps> = ({
     totalTasksCount,
     habitsCount,
     goalsCount,
-    vaultCount,
     filteredTasks,
     searchQuery,
     typeFilter,
@@ -106,15 +104,6 @@ export const StreakLeaderboard: React.FC<StreakLeaderboardProps> = ({
                         }`}
                 >
                     Single Goals ({goalsCount})
-                </button>
-                <button
-                    onClick={() => onTypeFilterChange('private')}
-                    className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${typeFilter === 'private'
-                        ? 'neu-button text-purple-600 bg-[#E0E5EC]'
-                        : 'neu-inset text-[#717699] hover:text-[#1a1c35]'
-                        }`}
-                >
-                    Growth Vault ({vaultCount})
                 </button>
             </div>
 
