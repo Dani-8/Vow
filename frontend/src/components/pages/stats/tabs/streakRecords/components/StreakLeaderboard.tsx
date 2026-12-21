@@ -76,3 +76,16 @@ export const StreakLeaderboard: React.FC<StreakLeaderboardProps> = ({
                 </div>
             </div>
 
+            {/* Filter Pills */}
+            <div className="flex flex-wrap items-center gap-2">
+                <button
+                    onClick={() => onTypeFilterChange('all')}
+                    className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${
+                        typeFilter === 'all'
+                            ? 'neu-button text-[#549acb] bg-[#E0E5EC]'
+                            : 'neu-inset text-[#717699] hover:text-[#1a1c35]'
+                    }`}
+                >
+                    All ({totalTasksCount})
+                </button>
+                <button
