@@ -48,3 +48,10 @@ export const StatsView: React.FC<StatsViewProps> = ({
     const publicChallenges = useMemo(() => challenges.filter((c) => !c.isPrivate), [challenges]);
 
     // Fetch task maps for roadmap metrics
+    useEffect(() => {
+        api.getTaskMaps()
+            .then((res) => {
+                if (res.maps && Array.isArray(res.maps)) {
+                    setTaskMaps(res.maps);
+                }
+            })
