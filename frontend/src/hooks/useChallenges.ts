@@ -227,3 +227,21 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
                 targetEndDate?: string;
                 rule?: string;
             }
+        ) => {
+            const current = findChallengeById(challengeId);
+            if (!current) return;
+
+            const existingSprints = current.sprints || [];
+            const newSprintId = `sprint_${Date.now()}`;
+            const newSprint = {
+                id: newSprintId,
+                phaseNumber: existingSprints.length + 1,
+                title: sprintData.title,
+                targetDays: sprintData.targetDays,
+                startDate: sprintData.startDate,
+                targetEndDate: sprintData.targetEndDate,
+                rule: sprintData.rule,
+                status: 'active' as const,
+                logs: [],
+                createdAt: new Date().toISOString(),
+            };
