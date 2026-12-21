@@ -41,3 +41,10 @@ export const StatsView: React.FC<StatsViewProps> = ({
     challenges = [],
     onNavigateToView,
 }) => {
+    const [activeTab, setActiveTab] = useState<StatsTab>('overview');
+    const [taskMaps, setTaskMaps] = useState<TaskMap[]>([]);
+
+    const publicTasks = useMemo(() => tasks.filter((t) => !t.isPrivate), [tasks]);
+    const publicChallenges = useMemo(() => challenges.filter((c) => !c.isPrivate), [challenges]);
+
+    // Fetch task maps for roadmap metrics
