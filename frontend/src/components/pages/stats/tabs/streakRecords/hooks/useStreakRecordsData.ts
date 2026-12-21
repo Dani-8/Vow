@@ -40,3 +40,19 @@ export function useStreakRecordsData({
             if (typeFilter === 'goals') return !t.isHabit;
             return true;
         });
+
+        return list.sort((a, b) => {
+            if (sortBy === 'currentStreak') {
+                return (b.currentStreak || 0) - (a.currentStreak || 0);
+            }
+            if (sortBy === 'bestStreak') {
+                return (b.bestStreak || 0) - (a.bestStreak || 0);
+            }
+            if (sortBy === 'subtasks') {
+                const progA = calculateTaskSubTaskProgress(a._id, a.subTasks);
+                const progB = calculateTaskSubTaskProgress(b._id, b.subTasks);
+                return progB.percent - progA.percent;
+            }
+            return a.title.localeCompare(b.title);
+        });
+    }, [tasks, searchQuery, typeFilter, sortBy]);
