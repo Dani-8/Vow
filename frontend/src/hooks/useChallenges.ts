@@ -303,3 +303,10 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
                 }
                 return s;
             });
+
+            return await handleUpdateChallenge(challengeId, {
+                sprints: updatedSprints,
+            });
+        },
+    };
+}
