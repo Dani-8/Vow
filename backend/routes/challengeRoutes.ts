@@ -274,3 +274,14 @@ router.post('/:id/log', authenticateToken, async (req: AuthenticatedRequest, res
                 return s;
             });
         }
+
+        // Sort logs descending by dayNumber
+        challenge.logs.sort((a, b) => Number(b.dayNumber) - Number(a.dayNumber));
+
+        await challenge.save();
+        return res.json({ challenge: challenge.toObject(), log: newLog });
+    } catch (err: any) {
+        console.error('Error logging day for challenge:', err);
+        return res.status(500).json({ error: 'Failed to log day' });
+    }
+});
