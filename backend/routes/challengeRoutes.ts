@@ -229,3 +229,11 @@ router.post('/:id/log', authenticateToken, async (req: AuthenticatedRequest, res
             const pinVerified = await verifyPinHeader(req, res);
             if (!pinVerified) return;
         }
+
+        const { dayNumber, date, status, note, timeSpent, imageUrl, sprintId } = req.body;
+        const targetDay = Number(dayNumber) || 1;
+        const logDate = date || new Date().toISOString().split('T')[0];
+        const logStatus = status || 'completed';
+
+        const existingIndex = challenge.logs.findIndex((l) => Number(l.dayNumber) === targetDay);
+
