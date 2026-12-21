@@ -275,3 +275,14 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                             )}
                         </div>
                     </div>
+
+                    <div className="relative">
+                        <button
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onToggleMenu(challengeId);
+                            }}
+                            className="p-1.5 rounded-xl neu-button text-slate-400 hover:text-slate-700"
+                        >
+                            <MoreVertical className="w-4 h-4" />
+                        </button>
