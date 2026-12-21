@@ -10,3 +10,13 @@ import {
     generateActivityHeatmap,
     calculateCategoryDistribution,
 } from './statsHelpers';
+
+interface StatsViewProps {
+    stats: MasterStreakStats | null;
+    tasks: Task[];
+    challenges?: Challenge[];
+    onNavigateToView?: (
+        view: 'home' | 'landing' | 'visible' | 'private' | 'stats' | 'auth' | 'task-map' | 'challenges' | 'challenge-detail',
+        param?: string
+    ) => void;
+}
