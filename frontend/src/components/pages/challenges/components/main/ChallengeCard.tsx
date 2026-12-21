@@ -314,3 +314,21 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                         {challenge.description || 'Ship code. Learn AI. Build in public.'}
                     </p>
                 </div>
+
+                {/* Date Span */}
+                <div className="flex items-center space-x-1.5 text-[11px] font-bold text-[#717699] mt-3">
+                    <Calendar className="w-3.5 h-3.5" style={{ color: cardAccent }} />
+                    <span>
+                        {start.toLocaleDateString('en-US', {
+                            month: 'short',
+                            day: 'numeric',
+                        })}{' '}
+                        –{' '}
+                        {targetEnd.toLocaleDateString('en-US', {
+                            month: 'short',
+                            day: 'numeric',
+                            year: 'numeric',
+                        })}
+                    </span>
+                </div>
+            </div>
