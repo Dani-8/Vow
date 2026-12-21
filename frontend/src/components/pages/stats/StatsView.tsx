@@ -126,3 +126,10 @@ export const StatsView: React.FC<StatsViewProps> = ({
                 />
             )}
 
+            {/* TAB 3: STREAK RECORDS */}
+            {activeTab === 'streaks' && (
+                <StatsStreakRecordsTab tasks={publicTasks} stats={stats} />
+            )}
+        </div>
+    );
+};
