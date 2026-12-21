@@ -74,3 +74,22 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
     const targetEnd = new Date(
         challenge.targetEndDate || start.getTime() + challenge.targetDays * 86400000
     );
+
+    const completedDays = challenge.logs.filter((l) => l.status === 'completed').length;
+
+    let streak = 0;
+    if (!isUpcoming && currentDay >= 1) {
+        const todayLog = challenge.logs.find((l) => Number(l.dayNumber) === currentDay);
+        let checkDay = todayLog?.status === 'completed' ? currentDay : currentDay - 1;
+        while (checkDay >= 1) {
+            const log = challenge.logs.find((l) => Number(l.dayNumber) === checkDay);
+            if (log?.status === 'completed') {
+                streak++;
+                checkDay--;
+            } else if (log?.status === 'rest') {
+                checkDay--;
+            } else {
+                break;
+            }
+        }
+    }
