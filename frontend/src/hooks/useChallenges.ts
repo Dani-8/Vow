@@ -8,3 +8,26 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
     const [selectedChallenge, setSelectedChallenge] = useState<Challenge | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
+    const syncUpdatedChallenge = (updated: Challenge) => {
+        const updatedId = updated.id || updated._id;
+        if (updated.isPrivate) {
+            setPrivateChallenges((prev) =>
+                prev.some((c) => (c.id || c._id) === updatedId)
+                    ? prev.map((c) => ((c.id || c._id) === updatedId ? updated : c))
+                    : [updated, ...prev]
+            );
+            setChallenges((prev) => prev.filter((c) => (c.id || c._id) !== updatedId));
+        } else {
+            setChallenges((prev) =>
+                prev.some((c) => (c.id || c._id) === updatedId)
+                    ? prev.map((c) => ((c.id || c._id) === updatedId ? updated : c))
+                    : [updated, ...prev]
+            );
+            setPrivateChallenges((prev) => prev.filter((c) => (c.id || c._id) !== updatedId));
+        }
+
+        if (selectedChallenge && (selectedChallenge.id || selectedChallenge._id) === updatedId) {
+            setSelectedChallenge(updated);
+        }
+    };
