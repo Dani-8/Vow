@@ -75,3 +75,17 @@ export const PrivatePinModal: React.FC<PrivatePinModalProps> = ({
                 >
                     <X className="w-5 h-5" />
                 </button>
+
+                <div className="flex flex-col items-center text-center mb-6">
+                    <div className="w-14 h-14 rounded-2xl neu-button flex items-center justify-center bg-[#6D5DFC] text-white shadow-lg mb-3">
+                        <Lock className="w-7 h-7" />
+                    </div>
+                    <h2 className="text-xl font-extrabold text-[#1a1c35]">
+                        {hasPinSet ? 'Growth Vault Locked' : 'Set Up Vault PIN'}
+                    </h2>
+                    <p className="text-xs text-[#717699] max-w-xs mt-1 font-medium">
+                        {hasPinSet
+                            ? 'Enter your 4-digit PIN to access confidential personal growth goals.'
+                            : 'Create a 4-digit numeric PIN to safeguard your Growth Vault.'}
+                    </p>
+                </div>
