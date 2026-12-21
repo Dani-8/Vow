@@ -1,18 +1,57 @@
 import { Router, Response } from 'express';
+import bcrypt from 'bcryptjs';
 import { Challenge, IChallengeLog } from '../models/Challenge.js';
+import { User } from '../models/User.js';
 import { authenticateToken, AuthenticatedRequest } from '../middleware/auth.js';
 
 const router = Router();
 
-// Get all challenges for the authenticated user
+async function verifyPinHeader(req: AuthenticatedRequest, res: Response): Promise<boolean> {
+    const pin = req.headers['x-private-pin'] as string;
+    if (!pin) {
+        res.status(403).json({ error: 'Private section access requires PIN authentication' });
+        return false;
+    }
+
+    const user = await User.findById(req.userId);
+    if (!user || !user.pinHash) {
+        res.status(400).json({ error: 'Personal growth section PIN not set up' });
+        return false;
+    }
+
+    const isMatch = await bcrypt.compare(pin, user.pinHash);
+    if (!isMatch) {
+        res.status(401).json({ error: 'Invalid PIN for personal growth area' });
+        return false;
+    }
+
+    return true;
+}
+
+// Get all visible (public) challenges for the authenticated user
 router.get('/', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
     try {
-        const rawChallenges = await Challenge.find({ userId: req.userId });
+        const rawChallenges = await Challenge.find({ userId: req.userId, isPrivate: false });
         const challenges = rawChallenges.map((c) => c.toObject());
         return res.json({ challenges });
     } catch (err: any) {
         console.error('Error fetching challenges:', err);
         return res.status(500).json({ error: 'Failed to fetch challenges' });
+    }
+});
+
+// Get private challenges (Locked behind PIN)
+router.post('/private-list', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const pinVerified = await verifyPinHeader(req, res);
+        if (!pinVerified) return;
+
+        const rawChallenges = await Challenge.find({ userId: req.userId, isPrivate: true });
+        const challenges = rawChallenges.map((c) => c.toObject());
+        return res.json({ challenges });
+    } catch (err: any) {
+        console.error('Error fetching private challenges:', err);
+        return res.status(500).json({ error: 'Failed to fetch private challenges' });
     }
 });
 
@@ -22,6 +61,11 @@ router.get('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Res
         const challenge = await Challenge.findOne({ id: req.params.id, userId: req.userId });
         if (!challenge) {
             return res.status(404).json({ error: 'Challenge not found' });
+        }
+
+        if (challenge.isPrivate) {
+            const pinVerified = await verifyPinHeader(req, res);
+            if (!pinVerified) return;
         }
 
         return res.json({ challenge: challenge.toObject() });
@@ -52,10 +96,16 @@ router.post('/', authenticateToken, async (req: AuthenticatedRequest, res: Respo
             logs,
             sprints,
             currentSprintId,
+            isPrivate,
         } = req.body;
 
         if (!title || typeof title !== 'string') {
             return res.status(400).json({ error: 'Challenge title is required' });
+        }
+
+        if (isPrivate) {
+            const pinVerified = await verifyPinHeader(req, res);
+            if (!pinVerified) return;
         }
 
         const consequences = Array.isArray(consequencesOfSkipping)
@@ -81,6 +131,7 @@ router.post('/', authenticateToken, async (req: AuthenticatedRequest, res: Respo
             logs: Array.isArray(logs) ? logs : [],
             sprints: Array.isArray(sprints) ? sprints : [],
             currentSprintId,
+            isPrivate: !!isPrivate,
         });
 
         return res.status(201).json({ challenge: created.toObject() });
@@ -95,13 +146,21 @@ router.put('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Res
     try {
         const challenge = await Challenge.findOne({ id: req.params.id, userId: req.userId });
         if (!challenge) {
-            // Create if doesn't exist
+            if (req.body.isPrivate) {
+                const pinVerified = await verifyPinHeader(req, res);
+                if (!pinVerified) return;
+            }
             const created = await Challenge.create({
                 id: req.params.id,
                 userId: req.userId,
                 ...req.body,
             });
             return res.json({ challenge: created.toObject() });
+        }
+
+        if (challenge.isPrivate) {
+            const pinVerified = await verifyPinHeader(req, res);
+            if (!pinVerified) return;
         }
 
         if (req.body.title !== undefined) challenge.title = String(req.body.title).trim();
@@ -134,12 +193,41 @@ router.put('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Res
     }
 });
 
+// Move challenge between public Challenges page and Growth Vault
+router.post('/:id/toggle-private', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const pinVerified = await verifyPinHeader(req, res);
+        if (!pinVerified) return;
+
+        const challenge = await Challenge.findOne({ id: req.params.id, userId: req.userId });
+        if (!challenge) {
+            return res.status(404).json({ error: 'Challenge not found' });
+        }
+
+        challenge.isPrivate = !challenge.isPrivate;
+        await challenge.save();
+
+        return res.json({
+            message: challenge.isPrivate ? 'Moved to Growth Vault' : 'Restored to Public Challenges',
+            challenge: challenge.toObject(),
+        });
+    } catch (err: any) {
+        console.error('Error toggling private status for challenge:', err);
+        return res.status(500).json({ error: 'Failed to transfer challenge' });
+    }
+});
+
 // Add or update a day log in a challenge
 router.post('/:id/log', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
     try {
         const challenge = await Challenge.findOne({ id: req.params.id, userId: req.userId });
         if (!challenge) {
             return res.status(404).json({ error: 'Challenge not found' });
+        }
+
+        if (challenge.isPrivate) {
+            const pinVerified = await verifyPinHeader(req, res);
+            if (!pinVerified) return;
         }
 
         const { dayNumber, date, status, note, timeSpent, imageUrl, sprintId } = req.body;
@@ -174,7 +262,7 @@ router.post('/:id/log', authenticateToken, async (req: AuthenticatedRequest, res
                 if (s.id === targetSprintId) {
                     const sLogs = Array.isArray(s.logs) ? s.logs : [];
                     const sIdx = sLogs.findIndex((l: any) => Number(l.dayNumber) === targetDay);
-                    let newSLogs = [...sLogs];
+                    const newSLogs = [...sLogs];
                     if (sIdx >= 0) {
                         newSLogs[sIdx] = newLog;
                     } else {
@@ -206,6 +294,11 @@ router.delete('/:id/log/:logId', authenticateToken, async (req: AuthenticatedReq
             return res.status(404).json({ error: 'Challenge not found' });
         }
 
+        if (challenge.isPrivate) {
+            const pinVerified = await verifyPinHeader(req, res);
+            if (!pinVerified) return;
+        }
+
         const logId = req.params.logId;
         challenge.logs = challenge.logs.filter((l) => l.id !== logId && String(l.dayNumber) !== logId);
 
@@ -233,6 +326,11 @@ router.delete('/:id/log/:logId', authenticateToken, async (req: AuthenticatedReq
 // Delete an entire challenge
 router.delete('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
     try {
+        const challenge = await Challenge.findOne({ id: req.params.id, userId: req.userId });
+        if (challenge?.isPrivate) {
+            const pinVerified = await verifyPinHeader(req, res);
+            if (!pinVerified) return;
+        }
         await Challenge.deleteOne({ id: req.params.id, userId: req.userId });
         return res.json({ success: true });
     } catch (err: any) {
