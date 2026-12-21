@@ -55,3 +55,9 @@ export const StatsView: React.FC<StatsViewProps> = ({
                     setTaskMaps(res.maps);
                 }
             })
+            .catch((err) => {
+                console.warn('Could not fetch task maps for stats overview:', err);
+            });
+    }, []);
+
+    // 1. Ecosystem Overview (Metrics & Consistency)
