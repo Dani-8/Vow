@@ -249,3 +249,17 @@ router.post('/:id/log', authenticateToken, async (req: AuthenticatedRequest, res
             updatedAt: new Date().toISOString(),
         };
 
+        if (existingIndex >= 0) {
+            challenge.logs[existingIndex] = newLog;
+        } else {
+            challenge.logs.unshift(newLog);
+        }
+
+        // Also sync log to target sprint if sprints exist
+        const targetSprintId = sprintId || challenge.currentSprintId || (challenge.sprints && challenge.sprints.length > 0 ? challenge.sprints[challenge.sprints.length - 1].id : undefined);
+        if (targetSprintId && Array.isArray(challenge.sprints)) {
+            challenge.sprints = challenge.sprints.map((s: any) => {
+                if (s.id === targetSprintId) {
+                    const sLogs = Array.isArray(s.logs) ? s.logs : [];
+                    const sIdx = sLogs.findIndex((l: any) => Number(l.dayNumber) === targetDay);
+                    const newSLogs = [...sLogs];
