@@ -64,3 +64,14 @@ export const PrivatePinModal: React.FC<PrivatePinModalProps> = ({
             setLoading(false);
         }
     };
+
+    return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+            <div className="neu-card w-full max-w-md p-6 bg-[#E0E5EC] relative animate-in fade-in zoom-in-95 duration-200">
+                <button
+                    type="button"
+                    onClick={onClose}
+                    className="absolute top-4 right-4 p-2 rounded-xl neu-button text-[#717699] hover:text-[#1a1c35]"
+                >
+                    <X className="w-5 h-5" />
+                </button>
