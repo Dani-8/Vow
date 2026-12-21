@@ -134,3 +134,16 @@ export const StreakLeaderboard: React.FC<StreakLeaderboardProps> = ({
                     )}
                 </div>
             ) : (
+                <div className="space-y-3">
+                    {filteredTasks.map((task, index) => (
+                        <StreakLeaderboardItem
+                            key={task._id}
+                            task={task}
+                            rank={index + 1}
+                        />
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+};
