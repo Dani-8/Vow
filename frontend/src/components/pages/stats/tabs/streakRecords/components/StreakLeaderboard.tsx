@@ -99,11 +99,27 @@ export const StreakLeaderboard: React.FC<StreakLeaderboardProps> = ({
                 <button
                     onClick={() => onTypeFilterChange('goals')}
                     className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${typeFilter === 'goals'
-                            ? 'neu-button text-[#549acb] bg-[#E0E5EC]'
-                            : 'neu-inset text-[#717699] hover:text-[#1a1c35]'
+                        ? 'neu-button text-[#549acb] bg-[#E0E5EC]'
+                        : 'neu-inset text-[#717699] hover:text-[#1a1c35]'
                         }`}
                 >
                     Single Goals ({goalsCount})
                 </button>
             </div>
 
+            {/* List */}
+            {filteredTasks.length === 0 ? (
+                <div className="neu-inset p-8 rounded-2xl text-center space-y-3 border border-dashed border-slate-300">
+                    <div className="w-10 h-10 mx-auto rounded-2xl neu-button flex items-center justify-center text-[#717699] bg-[#E0E5EC]">
+                        <Search className="w-5 h-5" />
+                    </div>
+                    <div className="space-y-1">
+                        <p className="text-xs font-bold text-[#1a1c35]">
+                            {totalTasksCount === 0 ? 'No tasks or habits created yet' : 'No items match your active filters'}
+                        </p>
+                        <p className="text-[11px] text-[#717699]">
+                            {totalTasksCount === 0
+                                ? 'Add a new habit or task in the main dashboard to begin accumulating streaks.'
+                                : 'Try searching for a different keyword or resetting your filter category.'}
+                        </p>
+                    </div>
