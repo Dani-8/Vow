@@ -96,3 +96,9 @@ export const PrivatePinModal: React.FC<PrivatePinModalProps> = ({
                     </div>
                 )}
 
+                <form onSubmit={handleSubmit} className="space-y-4">
+                    <div>
+                        <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 text-center">
+                            {hasPinSet ? 'Enter 4-Digit Vault PIN' : 'New 4-Digit PIN'}
+                        </label>
+                        <input
