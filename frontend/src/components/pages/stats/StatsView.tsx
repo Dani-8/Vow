@@ -67,3 +67,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
     );
 
     // 2. Heatmap Activities (Full 52 weeks / 365 days)
+    const heatmapActivities = useMemo(
+        () => generateActivityHeatmap(publicTasks, publicChallenges, 52),
+        [publicTasks, publicChallenges]
+    );
