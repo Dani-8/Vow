@@ -71,3 +71,9 @@ export const StatsView: React.FC<StatsViewProps> = ({
         () => generateActivityHeatmap(publicTasks, publicChallenges, 52),
         [publicTasks, publicChallenges]
     );
+
+    // 3. Category & Focus Distribution
+    const categoryDistribution = useMemo(
+        () => calculateCategoryDistribution(publicTasks, publicChallenges, taskMaps),
+        [publicTasks, publicChallenges, taskMaps]
+    );
