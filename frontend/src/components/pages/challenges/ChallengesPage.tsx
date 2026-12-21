@@ -14,6 +14,7 @@ interface ChallengesPageProps {
     onCreateChallenge: (challengeData: Partial<Challenge>) => Promise<void>;
     onUpdateChallenge: (id: string, updates: Partial<Challenge>) => Promise<void>;
     onDeleteChallenge: (id: string) => Promise<void>;
+    onTogglePrivate?: (challenge: Challenge) => void;
 }
 
 export const ChallengesPage: React.FC<ChallengesPageProps> = ({
@@ -22,6 +23,7 @@ export const ChallengesPage: React.FC<ChallengesPageProps> = ({
     onCreateChallenge,
     onUpdateChallenge,
     onDeleteChallenge,
+    onTogglePrivate,
 }) => {
     const [activeFilter, setActiveFilter] = useState<'active' | 'completed' | 'paused'>('active');
     const [searchQuery, setSearchQuery] = useState('');
@@ -134,6 +136,7 @@ export const ChallengesPage: React.FC<ChallengesPageProps> = ({
                                                 setIsCreateModalOpen(true);
                                             }}
                                             onTogglePause={handleTogglePause}
+                                            onTogglePrivate={onTogglePrivate}
                                             onDelete={(c) => setChallengeToDelete(c)}
                                             isMenuOpen={cardMenuOpenId === challengeId}
                                             onToggleMenu={(id) =>
