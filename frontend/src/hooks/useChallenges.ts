@@ -1,16 +1,66 @@
 import { useState, useEffect, useCallback } from 'react';
-import { api } from '../api';
+import { api, getStoredPin } from '../api';
 import { Challenge, User } from '../types';
 
-export function useChallenges(user: User | null) {
+export function useChallenges(user: User | null, isPrivateUnlocked: boolean = false) {
     const [challenges, setChallenges] = useState<Challenge[]>([]);
+    const [privateChallenges, setPrivateChallenges] = useState<Challenge[]>([]);
     const [selectedChallenge, setSelectedChallenge] = useState<Challenge | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
+    const syncUpdatedChallenge = (updated: Challenge) => {
+        const updatedId = updated.id || updated._id;
+        if (updated.isPrivate) {
+            setPrivateChallenges((prev) =>
+                prev.some((c) => (c.id || c._id) === updatedId)
+                    ? prev.map((c) => ((c.id || c._id) === updatedId ? updated : c))
+                    : [updated, ...prev]
+            );
+            setChallenges((prev) => prev.filter((c) => (c.id || c._id) !== updatedId));
+        } else {
+            setChallenges((prev) =>
+                prev.some((c) => (c.id || c._id) === updatedId)
+                    ? prev.map((c) => ((c.id || c._id) === updatedId ? updated : c))
+                    : [updated, ...prev]
+            );
+            setPrivateChallenges((prev) => prev.filter((c) => (c.id || c._id) !== updatedId));
+        }
+
+        if (selectedChallenge && (selectedChallenge.id || selectedChallenge._id) === updatedId) {
+            setSelectedChallenge(updated);
+        }
+    };
+
+    const fetchPrivateChallenges = useCallback(async (pinInput?: string) => {
+        if (!user) {
+            setPrivateChallenges([]);
+            return;
+        }
+        const pinToUse = pinInput || getStoredPin();
+        if (!pinToUse) {
+            setPrivateChallenges([]);
+            return;
+        }
+        try {
+            const res = await api.getPrivateChallenges(pinToUse);
+            if (res && res.challenges) {
+                setPrivateChallenges(res.challenges);
+            }
+        } catch (err) {
+            setPrivateChallenges([]);
+        }
+    }, [user]);
+
+    const clearPrivateChallenges = useCallback(() => {
+        setPrivateChallenges([]);
+        setSelectedChallenge((prev) => (prev?.isPrivate ? null : prev));
+    }, []);
+
     const fetchChallenges = useCallback(async () => {
         if (!user) {
             setChallenges([]);
+            setPrivateChallenges([]);
             setSelectedChallenge(null);
             return;
         }
@@ -21,8 +71,7 @@ export function useChallenges(user: User | null) {
             const res = await api.getChallenges();
             if (res && res.challenges) {
                 setChallenges(res.challenges);
-                // If there's an active selected challenge, keep it synchronized
-                if (selectedChallenge) {
+                if (selectedChallenge && !selectedChallenge.isPrivate) {
                     const updated = res.challenges.find(
                         (c) => (c.id || c._id) === (selectedChallenge.id || selectedChallenge._id)
                     );
@@ -31,23 +80,37 @@ export function useChallenges(user: User | null) {
                     }
                 }
             }
+
+            if (getStoredPin()) {
+                await fetchPrivateChallenges();
+            }
         } catch (err: any) {
             console.error('Failed to fetch challenges:', err);
             setError(err.message || 'Failed to load challenges');
         } finally {
             setLoading(false);
         }
-    }, [user, selectedChallenge]);
+    }, [user, selectedChallenge, fetchPrivateChallenges]);
 
     useEffect(() => {
         fetchChallenges();
     }, [user]);
 
+    useEffect(() => {
+        if (!isPrivateUnlocked) {
+            clearPrivateChallenges();
+        }
+    }, [isPrivateUnlocked, clearPrivateChallenges]);
+
     const handleCreateChallenge = async (challengeData: Partial<Challenge>) => {
         try {
             const res = await api.createChallenge(challengeData);
             if (res && res.challenge) {
-                setChallenges((prev) => [res.challenge, ...prev]);
+                if (res.challenge.isPrivate) {
+                    setPrivateChallenges((prev) => [res.challenge, ...prev]);
+                } else {
+                    setChallenges((prev) => [res.challenge, ...prev]);
+                }
                 return res.challenge;
             }
         } catch (err: any) {
@@ -60,12 +123,7 @@ export function useChallenges(user: User | null) {
         try {
             const res = await api.updateChallenge(id, updates);
             if (res && res.challenge) {
-                setChallenges((prev) =>
-                    prev.map((c) => ((c.id || c._id) === id ? res.challenge : c))
-                );
-                if (selectedChallenge && (selectedChallenge.id || selectedChallenge._id) === id) {
-                    setSelectedChallenge(res.challenge);
-                }
+                syncUpdatedChallenge(res.challenge);
                 return res.challenge;
             }
         } catch (err: any) {
@@ -78,12 +136,30 @@ export function useChallenges(user: User | null) {
         try {
             await api.deleteChallenge(id);
             setChallenges((prev) => prev.filter((c) => (c.id || c._id) !== id));
+            setPrivateChallenges((prev) => prev.filter((c) => (c.id || c._id) !== id));
             if (selectedChallenge && (selectedChallenge.id || selectedChallenge._id) === id) {
                 setSelectedChallenge(null);
             }
         } catch (err: any) {
             console.error('Error deleting challenge:', err);
             throw err;
+        }
+    };
+
+    const handleToggleChallengePrivate = async (
+        challenge: Challenge,
+        onOpenPinModal?: () => void
+    ) => {
+        if (!user?.hasPinSet || !isPrivateUnlocked) {
+            onOpenPinModal?.();
+            return;
+        }
+        const id = challenge.id || challenge._id || '';
+        if (!id) return;
+        const res = await api.toggleChallengePrivate(id);
+        if (res && res.challenge) {
+            syncUpdatedChallenge(res.challenge);
+            return res.challenge;
         }
     };
 
@@ -102,12 +178,7 @@ export function useChallenges(user: User | null) {
         try {
             const res = await api.logChallengeDay(id, logData);
             if (res && res.challenge) {
-                setChallenges((prev) =>
-                    prev.map((c) => ((c.id || c._id) === id ? res.challenge : c))
-                );
-                if (selectedChallenge && (selectedChallenge.id || selectedChallenge._id) === id) {
-                    setSelectedChallenge(res.challenge);
-                }
+                syncUpdatedChallenge(res.challenge);
             }
         } catch (err: any) {
             console.error('Error logging day:', err);
@@ -119,15 +190,7 @@ export function useChallenges(user: User | null) {
         try {
             const res = await api.deleteChallengeLog(challengeId, logId);
             if (res && res.challenge) {
-                setChallenges((prev) =>
-                    prev.map((c) => ((c.id || c._id) === challengeId ? res.challenge : c))
-                );
-                if (
-                    selectedChallenge &&
-                    (selectedChallenge.id || selectedChallenge._id) === challengeId
-                ) {
-                    setSelectedChallenge(res.challenge);
-                }
+                syncUpdatedChallenge(res.challenge);
             }
         } catch (err: any) {
             console.error('Error deleting log:', err);
@@ -135,16 +198,24 @@ export function useChallenges(user: User | null) {
         }
     };
 
+    const findChallengeById = (challengeId: string) =>
+        challenges.find((c) => (c.id || c._id) === challengeId) ||
+        privateChallenges.find((c) => (c.id || c._id) === challengeId);
+
     return {
         challenges,
+        privateChallenges,
         selectedChallenge,
         setSelectedChallenge,
         loading,
         error,
         fetchChallenges,
+        fetchPrivateChallenges,
+        clearPrivateChallenges,
         createChallenge: handleCreateChallenge,
         updateChallenge: handleUpdateChallenge,
         deleteChallenge: handleDeleteChallenge,
+        toggleChallengePrivate: handleToggleChallengePrivate,
         logDay: handleLogDay,
         deleteLog: handleDeleteLog,
         startNextSprint: async (
@@ -157,7 +228,7 @@ export function useChallenges(user: User | null) {
                 rule?: string;
             }
         ) => {
-            const current = challenges.find((c) => (c.id || c._id) === challengeId);
+            const current = findChallengeById(challengeId);
             if (!current) return;
 
             const existingSprints = current.sprints || [];
@@ -193,7 +264,7 @@ export function useChallenges(user: User | null) {
             },
             markChallengeCompleted?: boolean
         ) => {
-            const current = challenges.find((c) => (c.id || c._id) === challengeId);
+            const current = findChallengeById(challengeId);
             if (!current || !current.sprints) return;
 
             const updatedSprints = current.sprints.map((s) => {
@@ -219,7 +290,7 @@ export function useChallenges(user: User | null) {
             return await handleUpdateChallenge(challengeId, updates);
         },
         updateSprintRule: async (challengeId: string, sprintId: string, rule: string) => {
-            const current = challenges.find((c) => (c.id || c._id) === challengeId);
+            const current = findChallengeById(challengeId);
             if (!current || !current.sprints) return;
 
             const updatedSprints = current.sprints.map((s) => {
