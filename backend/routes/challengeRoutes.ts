@@ -192,3 +192,27 @@ router.put('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Res
         return res.status(500).json({ error: 'Failed to update challenge' });
     }
 });
+
+// Move challenge between public Challenges page and Growth Vault
+router.post('/:id/toggle-private', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const pinVerified = await verifyPinHeader(req, res);
+        if (!pinVerified) return;
+
+        const challenge = await Challenge.findOne({ id: req.params.id, userId: req.userId });
+        if (!challenge) {
+            return res.status(404).json({ error: 'Challenge not found' });
+        }
+
+        challenge.isPrivate = !challenge.isPrivate;
+        await challenge.save();
+
+        return res.json({
+            message: challenge.isPrivate ? 'Moved to Growth Vault' : 'Restored to Public Challenges',
+            challenge: challenge.toObject(),
+        });
+    } catch (err: any) {
+        console.error('Error toggling private status for challenge:', err);
+        return res.status(500).json({ error: 'Failed to transfer challenge' });
+    }
+});
