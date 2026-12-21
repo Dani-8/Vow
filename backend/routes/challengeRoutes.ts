@@ -263,3 +263,14 @@ router.post('/:id/log', authenticateToken, async (req: AuthenticatedRequest, res
                     const sLogs = Array.isArray(s.logs) ? s.logs : [];
                     const sIdx = sLogs.findIndex((l: any) => Number(l.dayNumber) === targetDay);
                     const newSLogs = [...sLogs];
+                    if (sIdx >= 0) {
+                        newSLogs[sIdx] = newLog;
+                    } else {
+                        newSLogs.unshift(newLog);
+                    }
+                    newSLogs.sort((a: any, b: any) => Number(b.dayNumber) - Number(a.dayNumber));
+                    return { ...s, logs: newSLogs, updatedAt: new Date().toISOString() };
+                }
+                return s;
+            });
+        }
