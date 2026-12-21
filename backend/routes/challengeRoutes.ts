@@ -140,3 +140,20 @@ router.post('/', authenticateToken, async (req: AuthenticatedRequest, res: Respo
         return res.status(500).json({ error: 'Failed to create challenge' });
     }
 });
+
+// Update an existing challenge
+router.put('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const challenge = await Challenge.findOne({ id: req.params.id, userId: req.userId });
+        if (!challenge) {
+            if (req.body.isPrivate) {
+                const pinVerified = await verifyPinHeader(req, res);
+                if (!pinVerified) return;
+            }
+            const created = await Challenge.create({
+                id: req.params.id,
+                userId: req.userId,
+                ...req.body,
+            });
+            return res.json({ challenge: created.toObject() });
+        }
