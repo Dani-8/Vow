@@ -135,3 +135,15 @@ export const PrivatePinModal: React.FC<PrivatePinModalProps> = ({
                             />
                         </div>
                     )}
+
+                    <div className="pt-2">
+                        <button
+                            type="submit"
+                            disabled={loading || pin.length !== 4 || (!hasPinSet && confirmPin.length !== 4)}
+                            className="w-full py-3 rounded-xl neu-button-primary font-bold text-sm flex items-center justify-center space-x-2 shadow-md disabled:opacity-50"
+                        >
+                            <ShieldCheck className="w-4 h-4" />
+                            <span>{loading ? 'Verifying...' : hasPinSet ? 'Unlock Growth Vault' : 'Save 4-Digit PIN & Unlock'}</span>
+                        </button>
+                    </div>
+                </form>
