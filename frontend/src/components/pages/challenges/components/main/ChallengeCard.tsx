@@ -55,3 +55,12 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
     isMenuOpen,
     onToggleMenu,
 }) => {
+    const IconComponent = getCategoryIconComponent(challenge.icon || challenge.category, Target);
+    const cardAccent = getAccentColor(challenge);
+    const challengeId = challenge.id || challenge._id || '';
+
+    // Calculate dates & streak
+    const start = new Date(challenge.startDate || new Date());
+    const startMidnight = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    const nowMidnight = new Date();
+    nowMidnight.setHours(0, 0, 0, 0);
