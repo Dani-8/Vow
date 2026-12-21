@@ -157,3 +157,34 @@ router.put('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Res
             });
             return res.json({ challenge: created.toObject() });
         }
+
+        if (challenge.isPrivate) {
+            const pinVerified = await verifyPinHeader(req, res);
+            if (!pinVerified) return;
+        }
+
+        if (req.body.title !== undefined) challenge.title = String(req.body.title).trim();
+        if (req.body.description !== undefined) challenge.description = String(req.body.description);
+        if (req.body.category !== undefined) challenge.category = String(req.body.category);
+        if (req.body.color !== undefined) challenge.color = String(req.body.color);
+        if (req.body.icon !== undefined) challenge.icon = String(req.body.icon);
+        if (req.body.targetDays !== undefined) challenge.targetDays = Number(req.body.targetDays);
+        if (req.body.startDate !== undefined) challenge.startDate = String(req.body.startDate);
+        if (req.body.targetEndDate !== undefined) challenge.targetEndDate = String(req.body.targetEndDate);
+        if (req.body.rule !== undefined) challenge.rule = String(req.body.rule);
+        if (req.body.consequencesOfSkipping !== undefined) {
+            challenge.consequencesOfSkipping = Array.isArray(req.body.consequencesOfSkipping) ? req.body.consequencesOfSkipping : [];
+            challenge.consequenceOfSkipping = challenge.consequencesOfSkipping[0] || '';
+        } else if (req.body.consequenceOfSkipping !== undefined) {
+            challenge.consequenceOfSkipping = String(req.body.consequenceOfSkipping);
+            challenge.consequencesOfSkipping = challenge.consequenceOfSkipping ? [challenge.consequenceOfSkipping] : [];
+        }
+        if (Array.isArray(req.body.tags)) challenge.tags = req.body.tags;
+        if (req.body.status !== undefined) challenge.status = req.body.status;
+        if (Array.isArray(req.body.logs)) challenge.logs = req.body.logs;
+        if (Array.isArray(req.body.sprints)) challenge.sprints = req.body.sprints;
+        if (req.body.currentSprintId !== undefined) challenge.currentSprintId = req.body.currentSprintId;
+
+        await challenge.save();
+        return res.json({ challenge: challenge.toObject() });
+    } catch (err: any) {
