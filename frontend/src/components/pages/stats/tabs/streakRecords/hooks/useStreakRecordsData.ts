@@ -69,3 +69,14 @@ export function useStreakRecordsData({
             : 0;
     const daysToRecord = Math.max(0, bestMasterStreak - masterStreak);
     const isNewRecord = masterStreak >= bestMasterStreak && masterStreak > 0;
+
+    return {
+        hallOfFame,
+        filteredTasks,
+        masterStreak,
+        bestMasterStreak,
+        recordProgress,
+        daysToRecord,
+        isNewRecord,
+    };
+}
