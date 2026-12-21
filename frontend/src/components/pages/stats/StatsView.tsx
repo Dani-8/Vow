@@ -28,3 +28,9 @@ interface TabItem {
     label: string;
     icon: React.ComponentType<{ className?: string }>;
 }
+
+const STATS_TABS: TabItem[] = [
+    { id: 'overview', label: 'Overview Hub', icon: LayoutDashboard },
+    { id: 'analytics', label: 'Deep Analytics', icon: BarChart3 },
+    { id: 'streaks', label: 'Streak Records', icon: Trophy },
+];
