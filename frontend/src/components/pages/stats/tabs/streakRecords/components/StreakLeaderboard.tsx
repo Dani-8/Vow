@@ -89,3 +89,12 @@ export const StreakLeaderboard: React.FC<StreakLeaderboardProps> = ({
                     All ({totalTasksCount})
                 </button>
                 <button
+                    onClick={() => onTypeFilterChange('habits')}
+                    className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${
+                        typeFilter === 'habits'
+                            ? 'neu-button text-[#549acb] bg-[#E0E5EC]'
+                            : 'neu-inset text-[#717699] hover:text-[#1a1c35]'
+                    }`}
+                >
+                    Daily Habits ({habitsCount})
+                </button>
