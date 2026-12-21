@@ -102,3 +102,16 @@ export const PrivatePinModal: React.FC<PrivatePinModalProps> = ({
                             {hasPinSet ? 'Enter 4-Digit Vault PIN' : 'New 4-Digit PIN'}
                         </label>
                         <input
+                            type="password"
+                            inputMode="numeric"
+                            pattern="[0-9]*"
+                            maxLength={4}
+                            autoComplete="off"
+                            value={pin}
+                            onChange={(e) => setPin(sanitizePinInput(e.target.value))}
+                            placeholder="••••"
+                            className="w-full px-4 py-3 rounded-xl neu-input text-center text-xl font-extrabold tracking-[0.5em] text-slate-800"
+                            autoFocus
+                            required
+                        />
+                    </div>
