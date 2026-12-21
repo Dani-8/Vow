@@ -103,3 +103,14 @@ export const StatsView: React.FC<StatsViewProps> = ({
                 </div>
             </div>
 
+            {/* TAB 1: OVERVIEW HUB */}
+            {activeTab === 'overview' && (
+                <StatsOverviewTab
+                    overview={overview}
+                    heatmapActivities={heatmapActivities}
+                    challenges={publicChallenges}
+                    taskMaps={taskMaps}
+                    onSelectTab={(tab) => setActiveTab(tab)}
+                    onNavigateToView={onNavigateToView}
+                />
+            )}
