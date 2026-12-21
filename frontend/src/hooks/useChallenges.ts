@@ -253,3 +253,16 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
                 status: 'active',
             });
         },
+        completeSprint: async (
+            challengeId: string,
+            sprintId: string,
+            retrospective: {
+                completedAt: string;
+                summary: string;
+                score?: number;
+                keyLearnings?: string;
+            },
+            markChallengeCompleted?: boolean
+        ) => {
+            const current = findChallengeById(challengeId);
+            if (!current || !current.sprints) return;
