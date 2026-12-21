@@ -12,7 +12,7 @@ interface StatsStreakRecordsTabProps {
 
 export const StatsStreakRecordsTab: React.FC<StatsStreakRecordsTabProps> = ({ tasks, stats }) => {
     const [searchQuery, setSearchQuery] = useState('');
-    const [typeFilter, setTypeFilter] = useState<'all' | 'habits' | 'goals' | 'private'>('all');
+    const [typeFilter, setTypeFilter] = useState<'all' | 'habits' | 'goals'>('all');
     const [sortBy, setSortBy] = useState<'currentStreak' | 'bestStreak' | 'subtasks' | 'title'>('currentStreak');
 
     const {
@@ -55,7 +55,6 @@ export const StatsStreakRecordsTab: React.FC<StatsStreakRecordsTabProps> = ({ ta
                 totalTasksCount={tasks.length}
                 habitsCount={tasks.filter((t) => t.isHabit).length}
                 goalsCount={tasks.filter((t) => !t.isHabit).length}
-                vaultCount={tasks.filter((t) => t.isPrivate).length}
                 filteredTasks={filteredTasks}
                 searchQuery={searchQuery}
                 typeFilter={typeFilter}
