@@ -27,3 +27,15 @@ async function verifyPinHeader(req: AuthenticatedRequest, res: Response): Promis
 
     return true;
 }
+
+// Get all visible (public) challenges for the authenticated user
+router.get('/', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const rawChallenges = await Challenge.find({ userId: req.userId, isPrivate: false });
+        const challenges = rawChallenges.map((c) => c.toObject());
+        return res.json({ challenges });
+    } catch (err: any) {
+        console.error('Error fetching challenges:', err);
+        return res.status(500).json({ error: 'Failed to fetch challenges' });
+    }
+});
