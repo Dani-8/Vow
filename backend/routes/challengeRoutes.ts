@@ -39,3 +39,38 @@ router.get('/', authenticateToken, async (req: AuthenticatedRequest, res: Respon
         return res.status(500).json({ error: 'Failed to fetch challenges' });
     }
 });
+
+// Get private challenges (Locked behind PIN)
+router.post('/private-list', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const pinVerified = await verifyPinHeader(req, res);
+        if (!pinVerified) return;
+
+        const rawChallenges = await Challenge.find({ userId: req.userId, isPrivate: true });
+        const challenges = rawChallenges.map((c) => c.toObject());
+        return res.json({ challenges });
+    } catch (err: any) {
+        console.error('Error fetching private challenges:', err);
+        return res.status(500).json({ error: 'Failed to fetch private challenges' });
+    }
+});
+
+// Get a single challenge by ID
+router.get('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const challenge = await Challenge.findOne({ id: req.params.id, userId: req.userId });
+        if (!challenge) {
+            return res.status(404).json({ error: 'Challenge not found' });
+        }
+
+        if (challenge.isPrivate) {
+            const pinVerified = await verifyPinHeader(req, res);
+            if (!pinVerified) return;
+        }
+
+        return res.json({ challenge: challenge.toObject() });
+    } catch (err: any) {
+        console.error('Error fetching challenge:', err);
+        return res.status(500).json({ error: 'Failed to fetch challenge' });
+    }
+});
