@@ -61,3 +61,9 @@ export const StatsView: React.FC<StatsViewProps> = ({
     }, []);
 
     // 1. Ecosystem Overview (Metrics & Consistency)
+    const overview = useMemo(
+        () => calculateEcosystemOverview(publicTasks, publicChallenges, taskMaps, stats),
+        [publicTasks, publicChallenges, taskMaps, stats]
+    );
+
+    // 2. Heatmap Activities (Full 52 weeks / 365 days)
