@@ -313,3 +313,12 @@ router.delete('/:id/log/:logId', authenticateToken, async (req: AuthenticatedReq
                 return s;
             });
         }
+
+        await challenge.save();
+
+        return res.json({ challenge: challenge.toObject() });
+    } catch (err: any) {
+        console.error('Error deleting log:', err);
+        return res.status(500).json({ error: 'Failed to delete log' });
+    }
+});
