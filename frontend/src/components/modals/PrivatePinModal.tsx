@@ -115,3 +115,23 @@ export const PrivatePinModal: React.FC<PrivatePinModalProps> = ({
                             required
                         />
                     </div>
+
+                    {!hasPinSet && (
+                        <div>
+                            <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5 text-center">
+                                Confirm 4-Digit PIN
+                            </label>
+                            <input
+                                type="password"
+                                inputMode="numeric"
+                                pattern="[0-9]*"
+                                maxLength={4}
+                                autoComplete="off"
+                                value={confirmPin}
+                                onChange={(e) => setConfirmPin(sanitizePinInput(e.target.value))}
+                                placeholder="••••"
+                                className="w-full px-4 py-3 rounded-xl neu-input text-center text-xl font-extrabold tracking-[0.5em] text-slate-800"
+                                required
+                            />
+                        </div>
+                    )}
