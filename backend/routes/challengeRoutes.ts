@@ -338,3 +338,5 @@ router.delete('/:id', authenticateToken, async (req: AuthenticatedRequest, res: 
         return res.status(500).json({ error: 'Failed to delete challenge' });
     }
 });
+
+export default router;
