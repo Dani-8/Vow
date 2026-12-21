@@ -278,3 +278,14 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
                 }
                 return s;
             });
+
+            const updates: Partial<Challenge> = {
+                sprints: updatedSprints,
+            };
+
+            if (markChallengeCompleted) {
+                updates.status = 'completed';
+            }
+
+            return await handleUpdateChallenge(challengeId, updates);
+        },
