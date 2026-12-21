@@ -34,3 +34,10 @@ const STATS_TABS: TabItem[] = [
     { id: 'analytics', label: 'Deep Analytics', icon: BarChart3 },
     { id: 'streaks', label: 'Streak Records', icon: Trophy },
 ];
+
+export const StatsView: React.FC<StatsViewProps> = ({
+    stats,
+    tasks,
+    challenges = [],
+    onNavigateToView,
+}) => {
