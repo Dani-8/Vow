@@ -118,3 +118,16 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
             throw err;
         }
     };
+
+    const handleUpdateChallenge = async (id: string, updates: Partial<Challenge>) => {
+        try {
+            const res = await api.updateChallenge(id, updates);
+            if (res && res.challenge) {
+                syncUpdatedChallenge(res.challenge);
+                return res.challenge;
+            }
+        } catch (err: any) {
+            console.error('Error updating challenge:', err);
+            throw err;
+        }
+    };
