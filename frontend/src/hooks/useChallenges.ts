@@ -289,3 +289,17 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
 
             return await handleUpdateChallenge(challengeId, updates);
         },
+        updateSprintRule: async (challengeId: string, sprintId: string, rule: string) => {
+            const current = findChallengeById(challengeId);
+            if (!current || !current.sprints) return;
+
+            const updatedSprints = current.sprints.map((s) => {
+                if (s.id === sprintId) {
+                    return {
+                        ...s,
+                        rule,
+                        updatedAt: new Date().toISOString(),
+                    };
+                }
+                return s;
+            });
