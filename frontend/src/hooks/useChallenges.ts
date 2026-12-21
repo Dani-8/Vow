@@ -185,3 +185,15 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
             throw err;
         }
     };
+
+    const handleDeleteLog = async (challengeId: string, logId: string) => {
+        try {
+            const res = await api.deleteChallengeLog(challengeId, logId);
+            if (res && res.challenge) {
+                syncUpdatedChallenge(res.challenge);
+            }
+        } catch (err: any) {
+            console.error('Error deleting log:', err);
+            throw err;
+        }
+    };
