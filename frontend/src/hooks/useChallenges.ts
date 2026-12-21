@@ -56,3 +56,11 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
         setPrivateChallenges([]);
         setSelectedChallenge((prev) => (prev?.isPrivate ? null : prev));
     }, []);
+
+    const fetchChallenges = useCallback(async () => {
+        if (!user) {
+            setChallenges([]);
+            setPrivateChallenges([]);
+            setSelectedChallenge(null);
+            return;
+        }
