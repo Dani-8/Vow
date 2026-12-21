@@ -285,3 +285,20 @@ router.post('/:id/log', authenticateToken, async (req: AuthenticatedRequest, res
         return res.status(500).json({ error: 'Failed to log day' });
     }
 });
+
+// Delete a day log
+router.delete('/:id/log/:logId', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const challenge = await Challenge.findOne({ id: req.params.id, userId: req.userId });
+        if (!challenge) {
+            return res.status(404).json({ error: 'Challenge not found' });
+        }
+
+        if (challenge.isPrivate) {
+            const pinVerified = await verifyPinHeader(req, res);
+            if (!pinVerified) return;
+        }
+
+        const logId = req.params.logId;
+        challenge.logs = challenge.logs.filter((l) => l.id !== logId && String(l.dayNumber) !== logId);
+
