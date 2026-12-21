@@ -151,3 +151,17 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                 </button>
             </div>
         ) : null;
+
+    if (viewMode === 'list') {
+        return (
+            <div
+                onClick={() => onSelect(challenge)}
+                className="neu-card p-4 bg-[#E0E5EC] hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 relative group flex items-center justify-between gap-4 cursor-pointer select-none rounded-2xl"
+            >
+                <div className="flex items-center space-x-3.5 min-w-0 flex-1">
+                    <div
+                        className="w-11 h-11 rounded-xl neu-button flex items-center justify-center shrink-0 shadow-xs"
+                        style={{ color: cardAccent, backgroundColor: `${cardAccent}18` }}
+                    >
+                        <IconComponent className="w-5 h-5" style={{ color: cardAccent }} />
+                    </div>
