@@ -156,3 +156,6 @@ export const PrivatePinModal: React.FC<PrivatePinModalProps> = ({
                     </div>
                 )}
             </div>
+        </div>
+    );
+};
