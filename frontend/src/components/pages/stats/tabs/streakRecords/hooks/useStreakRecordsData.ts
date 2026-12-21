@@ -26,3 +26,17 @@ export function useStreakRecordsData({
         });
         return sorted.slice(0, 3);
     }, [tasks]);
+
+    // 2. Filtered & Sorted tasks
+    const filteredTasks = useMemo(() => {
+        const list = tasks.filter((t) => {
+            const matchesSearch =
+                t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                (t.category && t.category.toLowerCase().includes(searchQuery.toLowerCase()));
+
+            if (!matchesSearch) return false;
+
+            if (typeFilter === 'habits') return t.isHabit;
+            if (typeFilter === 'goals') return !t.isHabit;
+            return true;
+        });
