@@ -237,3 +237,15 @@ router.post('/:id/log', authenticateToken, async (req: AuthenticatedRequest, res
 
         const existingIndex = challenge.logs.findIndex((l) => Number(l.dayNumber) === targetDay);
 
+        const newLog: IChallengeLog = {
+            id: existingIndex >= 0 ? challenge.logs[existingIndex].id : `log_${Date.now()}_${Math.random().toString(36).substr(2, 4)}`,
+            dayNumber: targetDay,
+            date: logDate,
+            status: logStatus,
+            note: note || '',
+            timeSpent: timeSpent || '',
+            imageUrl: imageUrl || '',
+            createdAt: existingIndex >= 0 ? challenge.logs[existingIndex].createdAt : new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+        };
+
