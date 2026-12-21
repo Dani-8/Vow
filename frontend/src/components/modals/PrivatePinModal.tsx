@@ -89,3 +89,10 @@ export const PrivatePinModal: React.FC<PrivatePinModalProps> = ({
                             : 'Create a 4-digit numeric PIN to safeguard your Growth Vault.'}
                     </p>
                 </div>
+
+                {error && (
+                    <div className="mb-4 p-3 rounded-xl bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold text-center">
+                        {error}
+                    </div>
+                )}
+
