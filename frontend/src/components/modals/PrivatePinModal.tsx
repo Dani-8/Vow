@@ -40,3 +40,27 @@ export const PrivatePinModal: React.FC<PrivatePinModalProps> = ({
             setError('PIN must be exactly 4 digits');
             return;
         }
+
+        try {
+            setLoading(true);
+
+            if (!hasPinSet) {
+                if (pin !== confirmPin) {
+                    setError('PINs do not match');
+                    setLoading(false);
+                    return;
+                }
+                await api.setPin(pin);
+                onSuccessUnlocked();
+                onClose();
+            } else {
+                await api.verifyPin(pin);
+                onSuccessUnlocked();
+                onClose();
+            }
+        } catch (err: any) {
+            setError(err.message || 'Verification failed');
+        } finally {
+            setLoading(false);
+        }
+    };
