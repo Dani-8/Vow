@@ -322,3 +322,19 @@ router.delete('/:id/log/:logId', authenticateToken, async (req: AuthenticatedReq
         return res.status(500).json({ error: 'Failed to delete log' });
     }
 });
+
+// Delete an entire challenge
+router.delete('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const challenge = await Challenge.findOne({ id: req.params.id, userId: req.userId });
+        if (challenge?.isPrivate) {
+            const pinVerified = await verifyPinHeader(req, res);
+            if (!pinVerified) return;
+        }
+        await Challenge.deleteOne({ id: req.params.id, userId: req.userId });
+        return res.json({ success: true });
+    } catch (err: any) {
+        console.error('Error deleting challenge:', err);
+        return res.status(500).json({ error: 'Failed to delete challenge' });
+    }
+});
