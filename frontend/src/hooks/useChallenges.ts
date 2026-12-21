@@ -197,3 +197,7 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
             throw err;
         }
     };
+
+    const findChallengeById = (challengeId: string) =>
+        challenges.find((c) => (c.id || c._id) === challengeId) ||
+        privateChallenges.find((c) => (c.id || c._id) === challengeId);
