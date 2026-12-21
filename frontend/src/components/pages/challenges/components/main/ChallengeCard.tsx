@@ -107,3 +107,13 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                     <Edit3 className="w-3.5 h-3.5 text-[#549acb]" />
                     <span>Edit</span>
                 </button>
+                <button
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        onTogglePause(challenge);
+                    }}
+                    className="w-full text-left px-3 py-2 text-xs font-bold text-slate-700 hover:bg-white rounded-lg flex items-center space-x-2"
+                >
+                    <Coffee className="w-3.5 h-3.5 text-amber-600" />
+                    <span>{challenge.status === 'paused' ? 'Resume' : 'Pause'}</span>
+                </button>
