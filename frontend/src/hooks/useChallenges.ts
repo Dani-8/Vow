@@ -101,3 +101,20 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
             clearPrivateChallenges();
         }
     }, [isPrivateUnlocked, clearPrivateChallenges]);
+
+    const handleCreateChallenge = async (challengeData: Partial<Challenge>) => {
+        try {
+            const res = await api.createChallenge(challengeData);
+            if (res && res.challenge) {
+                if (res.challenge.isPrivate) {
+                    setPrivateChallenges((prev) => [res.challenge, ...prev]);
+                } else {
+                    setChallenges((prev) => [res.challenge, ...prev]);
+                }
+                return res.challenge;
+            }
+        } catch (err: any) {
+            console.error('Error creating challenge:', err);
+            throw err;
+        }
+    };
