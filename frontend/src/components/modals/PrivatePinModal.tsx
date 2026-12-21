@@ -147,3 +147,12 @@ export const PrivatePinModal: React.FC<PrivatePinModalProps> = ({
                         </button>
                     </div>
                 </form>
+
+                {hasPinSet && (
+                    <div className="mt-4 pt-3 border-t border-slate-200 text-center">
+                        <span className="text-[11px] text-slate-400">
+                            Demo Account Vault PIN is <strong className="text-slate-600">1234</strong>
+                        </span>
+                    </div>
+                )}
+            </div>
