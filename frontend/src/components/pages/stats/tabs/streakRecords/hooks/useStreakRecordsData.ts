@@ -6,7 +6,7 @@ interface UseStreakRecordsDataParams {
     tasks: Task[];
     stats: MasterStreakStats | null;
     searchQuery: string;
-    typeFilter: 'all' | 'habits' | 'goals' | 'private';
+    typeFilter: 'all' | 'habits' | 'goals';
     sortBy: 'currentStreak' | 'bestStreak' | 'subtasks' | 'title';
 }
 
@@ -38,7 +38,6 @@ export function useStreakRecordsData({
 
             if (typeFilter === 'habits') return t.isHabit;
             if (typeFilter === 'goals') return !t.isHabit;
-            if (typeFilter === 'private') return t.isPrivate;
             return true;
         });
 
