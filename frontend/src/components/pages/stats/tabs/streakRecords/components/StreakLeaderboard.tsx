@@ -81,8 +81,8 @@ export const StreakLeaderboard: React.FC<StreakLeaderboardProps> = ({
                 <button
                     onClick={() => onTypeFilterChange('all')}
                     className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${typeFilter === 'all'
-                            ? 'neu-button text-[#549acb] bg-[#E0E5EC]'
-                            : 'neu-inset text-[#717699] hover:text-[#1a1c35]'
+                        ? 'neu-button text-[#549acb] bg-[#E0E5EC]'
+                        : 'neu-inset text-[#717699] hover:text-[#1a1c35]'
                         }`}
                 >
                     All ({totalTasksCount})
@@ -90,8 +90,8 @@ export const StreakLeaderboard: React.FC<StreakLeaderboardProps> = ({
                 <button
                     onClick={() => onTypeFilterChange('habits')}
                     className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${typeFilter === 'habits'
-                            ? 'neu-button text-[#549acb] bg-[#E0E5EC]'
-                            : 'neu-inset text-[#717699] hover:text-[#1a1c35]'
+                        ? 'neu-button text-[#549acb] bg-[#E0E5EC]'
+                        : 'neu-inset text-[#717699] hover:text-[#1a1c35]'
                         }`}
                 >
                     Daily Habits ({habitsCount})
@@ -99,8 +99,8 @@ export const StreakLeaderboard: React.FC<StreakLeaderboardProps> = ({
                 <button
                     onClick={() => onTypeFilterChange('goals')}
                     className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${typeFilter === 'goals'
-                            ? 'neu-button text-[#549acb] bg-[#E0E5EC]'
-                            : 'neu-inset text-[#717699] hover:text-[#1a1c35]'
+                        ? 'neu-button text-[#549acb] bg-[#E0E5EC]'
+                        : 'neu-inset text-[#717699] hover:text-[#1a1c35]'
                         }`}
                 >
                     Single Goals ({goalsCount})
