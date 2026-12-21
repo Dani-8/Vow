@@ -8,3 +8,6 @@ interface PrivatePinModalProps {
     onClose: () => void;
     onSuccessUnlocked: () => void;
 }
+
+const sanitizePinInput = (value: string) => value.replace(/\D/g, '').slice(0, 4);
+
