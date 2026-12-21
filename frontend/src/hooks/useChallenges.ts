@@ -162,3 +162,26 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
             return res.challenge;
         }
     };
+
+    const handleLogDay = async (
+        id: string,
+        logData: {
+            dayNumber: number;
+            date?: string;
+            status?: 'completed' | 'rest' | 'missed';
+            note?: string;
+            timeSpent?: string;
+            imageUrl?: string;
+            sprintId?: string;
+        }
+    ) => {
+        try {
+            const res = await api.logChallengeDay(id, logData);
+            if (res && res.challenge) {
+                syncUpdatedChallenge(res.challenge);
+            }
+        } catch (err: any) {
+            console.error('Error logging day:', err);
+            throw err;
+        }
+    };
