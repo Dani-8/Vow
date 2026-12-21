@@ -12,3 +12,18 @@ async function verifyPinHeader(req: AuthenticatedRequest, res: Response): Promis
         res.status(403).json({ error: 'Private section access requires PIN authentication' });
         return false;
     }
+
+    const user = await User.findById(req.userId);
+    if (!user || !user.pinHash) {
+        res.status(400).json({ error: 'Personal growth section PIN not set up' });
+        return false;
+    }
+
+    const isMatch = await bcrypt.compare(pin, user.pinHash);
+    if (!isMatch) {
+        res.status(401).json({ error: 'Invalid PIN for personal growth area' });
+        return false;
+    }
+
+    return true;
+}
