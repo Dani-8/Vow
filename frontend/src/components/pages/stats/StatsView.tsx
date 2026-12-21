@@ -113,3 +113,16 @@ export const StatsView: React.FC<StatsViewProps> = ({
                     onNavigateToView={onNavigateToView}
                 />
             )}
+
+            {/* TAB 2: DEEP ANALYTICS & RADAR */}
+            {activeTab === 'analytics' && (
+                <StatsDeepAnalyticsTab
+                    categories={categoryDistribution}
+                    heatmapActivities={heatmapActivities}
+                    overview={overview}
+                    tasks={publicTasks}
+                    challenges={publicChallenges}
+                    taskMaps={taskMaps}
+                />
+            )}
+
