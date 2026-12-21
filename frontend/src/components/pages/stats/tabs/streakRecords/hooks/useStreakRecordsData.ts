@@ -56,3 +56,14 @@ export function useStreakRecordsData({
             return a.title.localeCompare(b.title);
         });
     }, [tasks, searchQuery, typeFilter, sortBy]);
+
+    // 3. Master Streak calculations
+    const masterStreak = stats?.masterStreak || 0;
+    const bestMasterStreak = Math.max(masterStreak, stats?.bestMasterStreak || 0);
+
+    const recordProgress =
+        bestMasterStreak > 0
+            ? Math.min(100, Math.round((masterStreak / bestMasterStreak) * 100))
+            : masterStreak > 0
+            ? 100
+            : 0;
