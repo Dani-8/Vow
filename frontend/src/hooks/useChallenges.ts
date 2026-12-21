@@ -64,3 +64,22 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
             setSelectedChallenge(null);
             return;
         }
+
+        try {
+            setLoading(true);
+            setError(null);
+            const res = await api.getChallenges();
+            if (res && res.challenges) {
+                setChallenges(res.challenges);
+                if (selectedChallenge && !selectedChallenge.isPrivate) {
+                    const updated = res.challenges.find(
+                        (c) => (c.id || c._id) === (selectedChallenge.id || selectedChallenge._id)
+                    );
+                    if (updated) {
+                        setSelectedChallenge(updated);
+                    }
+                }
+            }
+
+            if (getStoredPin()) {
+                
