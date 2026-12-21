@@ -43,3 +43,15 @@ const getAccentColor = (challenge?: Partial<Challenge>): string => {
     };
     return map[challenge.color] || '#549acb';
 };
+
+export const ChallengeCard: React.FC<ChallengeCardProps> = ({
+    challenge,
+    viewMode = 'grid',
+    onSelect,
+    onEdit,
+    onTogglePause,
+    onTogglePrivate,
+    onDelete,
+    isMenuOpen,
+    onToggleMenu,
+}) => {
