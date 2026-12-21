@@ -243,3 +243,10 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                         >
                             <IconComponent className="w-6 h-6" style={{ color: cardAccent }} />
                         </div>
+                        <div className="flex items-center space-x-2">
+                            <span
+                                className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full neu-inset"
+                                style={{ color: cardAccent, backgroundColor: `${cardAccent}18` }}
+                            >
+                                {challenge.category || 'Engineering'}
+                            </span>
