@@ -31,3 +31,28 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
             setSelectedChallenge(updated);
         }
     };
+
+    const fetchPrivateChallenges = useCallback(async (pinInput?: string) => {
+        if (!user) {
+            setPrivateChallenges([]);
+            return;
+        }
+        const pinToUse = pinInput || getStoredPin();
+        if (!pinToUse) {
+            setPrivateChallenges([]);
+            return;
+        }
+        try {
+            const res = await api.getPrivateChallenges(pinToUse);
+            if (res && res.challenges) {
+                setPrivateChallenges(res.challenges);
+            }
+        } catch (err) {
+            setPrivateChallenges([]);
+        }
+    }, [user]);
+
+    const clearPrivateChallenges = useCallback(() => {
+        setPrivateChallenges([]);
+        setSelectedChallenge((prev) => (prev?.isPrivate ? null : prev));
+    }, []);
