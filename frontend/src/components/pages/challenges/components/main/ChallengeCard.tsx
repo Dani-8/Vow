@@ -93,3 +93,17 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
             }
         }
     }
+
+    const renderActionMenu = () =>
+        isMenuOpen ? (
+            <div className="absolute right-0 mt-2 w-48 neu-card p-1.5 bg-[#E0E5EC] z-30 shadow-xl rounded-xl">
+                <button
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        onEdit(challenge);
+                    }}
+                    className="w-full text-left px-3 py-2 text-xs font-bold text-slate-700 hover:bg-white rounded-lg flex items-center space-x-2"
+                >
+                    <Edit3 className="w-3.5 h-3.5 text-[#549acb]" />
+                    <span>Edit</span>
+                </button>
