@@ -245,3 +245,11 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
                 logs: [],
                 createdAt: new Date().toISOString(),
             };
+
+            const updatedSprints = [...existingSprints, newSprint];
+            return await handleUpdateChallenge(challengeId, {
+                sprints: updatedSprints,
+                currentSprintId: newSprintId,
+                status: 'active',
+            });
+        },
