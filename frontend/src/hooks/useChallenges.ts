@@ -95,3 +95,9 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
     useEffect(() => {
         fetchChallenges();
     }, [user]);
+
+    useEffect(() => {
+        if (!isPrivateUnlocked) {
+            clearPrivateChallenges();
+        }
+    }, [isPrivateUnlocked, clearPrivateChallenges]);
