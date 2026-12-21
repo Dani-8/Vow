@@ -194,3 +194,20 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                         </p>
                     </div>
                 </div>
+
+                <div className="flex items-center space-x-4 shrink-0">
+                    <div className="hidden md:flex items-center space-x-4 text-xs font-extrabold">
+                        {streak > 0 && (
+                            <span className="flex items-center space-x-1 text-amber-600">
+                                <Flame className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                                <span>{streak}d</span>
+                            </span>
+                        )}
+                        <span style={{ color: cardAccent }}>
+                            {isUpcoming
+                                ? `Starts in ${daysUntilStart}d`
+                                : `Day ${currentDay}/${challenge.targetDays}`}
+                        </span>
+                        <span className="text-[#717699] text-[11px]">{completedDays} logged</span>
+                    </div>
+
