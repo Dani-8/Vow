@@ -266,3 +266,15 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
         ) => {
             const current = findChallengeById(challengeId);
             if (!current || !current.sprints) return;
+
+            const updatedSprints = current.sprints.map((s) => {
+                if (s.id === sprintId) {
+                    return {
+                        ...s,
+                        status: 'completed' as const,
+                        retrospective,
+                        updatedAt: new Date().toISOString(),
+                    };
+                }
+                return s;
+            });
