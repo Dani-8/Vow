@@ -131,3 +131,17 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
             throw err;
         }
     };
+
+    const handleDeleteChallenge = async (id: string) => {
+        try {
+            await api.deleteChallenge(id);
+            setChallenges((prev) => prev.filter((c) => (c.id || c._id) !== id));
+            setPrivateChallenges((prev) => prev.filter((c) => (c.id || c._id) !== id));
+            if (selectedChallenge && (selectedChallenge.id || selectedChallenge._id) === id) {
+                setSelectedChallenge(null);
+            }
+        } catch (err: any) {
+            console.error('Error deleting challenge:', err);
+            throw err;
+        }
+    };
