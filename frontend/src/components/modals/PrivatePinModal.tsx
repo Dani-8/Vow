@@ -11,3 +11,13 @@ interface PrivatePinModalProps {
 
 const sanitizePinInput = (value: string) => value.replace(/\D/g, '').slice(0, 4);
 
+export const PrivatePinModal: React.FC<PrivatePinModalProps> = ({
+    isOpen,
+    hasPinSet,
+    onClose,
+    onSuccessUnlocked,
+}) => {
+    const [pin, setPin] = useState('');
+    const [confirmPin, setConfirmPin] = useState('');
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
