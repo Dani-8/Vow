@@ -145,3 +145,20 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
             throw err;
         }
     };
+
+    const handleToggleChallengePrivate = async (
+        challenge: Challenge,
+        onOpenPinModal?: () => void
+    ) => {
+        if (!user?.hasPinSet || !isPrivateUnlocked) {
+            onOpenPinModal?.();
+            return;
+        }
+        const id = challenge.id || challenge._id || '';
+        if (!id) return;
+        const res = await api.toggleChallengePrivate(id);
+        if (res && res.challenge) {
+            syncUpdatedChallenge(res.challenge);
+            return res.challenge;
+        }
+    };
