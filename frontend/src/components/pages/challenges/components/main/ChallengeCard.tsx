@@ -286,3 +286,9 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                         >
                             <MoreVertical className="w-4 h-4" />
                         </button>
+
+                        {renderActionMenu()}
+                    </div>
+                </div>
+
+                {/* Tags */}
