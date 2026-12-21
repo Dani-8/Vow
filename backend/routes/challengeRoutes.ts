@@ -74,3 +74,31 @@ router.get('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Res
         return res.status(500).json({ error: 'Failed to fetch challenge' });
     }
 });
+
+// Create a new challenge
+router.post('/', authenticateToken, async (req: AuthenticatedRequest, res: Response) => {
+    try {
+        const {
+            id,
+            title,
+            description,
+            category,
+            color,
+            icon,
+            targetDays,
+            startDate,
+            targetEndDate,
+            rule,
+            consequenceOfSkipping,
+            consequencesOfSkipping,
+            tags,
+            status,
+            logs,
+            sprints,
+            currentSprintId,
+            isPrivate,
+        } = req.body;
+
+        if (!title || typeof title !== 'string') {
+            return res.status(400).json({ error: 'Challenge title is required' });
+        }
