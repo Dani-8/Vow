@@ -16,3 +16,18 @@ interface StreakLeaderboardProps {
     onSortChange: (s: 'currentStreak' | 'bestStreak' | 'subtasks' | 'title') => void;
     onResetFilters: () => void;
 }
+
+export const StreakLeaderboard: React.FC<StreakLeaderboardProps> = ({
+    totalTasksCount,
+    habitsCount,
+    goalsCount,
+    filteredTasks,
+    searchQuery,
+    typeFilter,
+    sortBy,
+    onSearchChange,
+    onTypeFilterChange,
+    onSortChange,
+    onResetFilters,
+}) => {
+ 
