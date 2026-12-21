@@ -255,6 +255,25 @@ export const api = {
     return fetchAPI<{ challenges: any[] }>('/api/challenges');
   },
 
+  async getPrivateChallenges(pinInput?: string) {
+    const pinToUse = pinInput || getStoredPin();
+    if (!pinToUse) {
+      throw new Error('PIN authentication required');
+    }
+    return fetchAPI<{ challenges: any[] }>('/api/challenges/private-list', {
+      method: 'POST',
+      headers: {
+        'x-private-pin': pinToUse,
+      },
+    });
+  },
+
+  async toggleChallengePrivate(id: string) {
+    return fetchAPI<{ message: string; challenge: any }>(`/api/challenges/${id}/toggle-private`, {
+      method: 'POST',
+    });
+  },
+
   async getChallenge(id: string) {
     return fetchAPI<{ challenge: any }>(`/api/challenges/${id}`);
   },
