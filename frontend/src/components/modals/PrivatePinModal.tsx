@@ -21,3 +21,11 @@ export const PrivatePinModal: React.FC<PrivatePinModalProps> = ({
     const [confirmPin, setConfirmPin] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (isOpen) {
+            setPin('');
+            setConfirmPin('');
+            setError(null);
+        }
+    }, [isOpen, hasPinSet]);
