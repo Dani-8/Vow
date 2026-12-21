@@ -14,7 +14,6 @@ import {
 interface StatsViewProps {
     stats: MasterStreakStats | null;
     tasks: Task[];
-    privateTasks: Task[];
     challenges?: Challenge[];
     onNavigateToView?: (
         view: 'home' | 'landing' | 'visible' | 'private' | 'stats' | 'auth' | 'task-map' | 'challenges' | 'challenge-detail',
@@ -33,21 +32,20 @@ interface TabItem {
 const STATS_TABS: TabItem[] = [
     { id: 'overview', label: 'Overview Hub', icon: LayoutDashboard },
     { id: 'analytics', label: 'Deep Analytics', icon: BarChart3 },
-    { id: 'streaks', label: 'Streak Records & Vault', icon: Trophy },
+    { id: 'streaks', label: 'Streak Records', icon: Trophy },
 ];
 
 export const StatsView: React.FC<StatsViewProps> = ({
     stats,
     tasks,
-    privateTasks,
     challenges = [],
     onNavigateToView,
 }) => {
     const [activeTab, setActiveTab] = useState<StatsTab>('overview');
     const [taskMaps, setTaskMaps] = useState<TaskMap[]>([]);
 
-    // Combine all tasks
-    const allTasks = useMemo(() => [...tasks, ...privateTasks], [tasks, privateTasks]);
+    const publicTasks = useMemo(() => tasks.filter((t) => !t.isPrivate), [tasks]);
+    const publicChallenges = useMemo(() => challenges.filter((c) => !c.isPrivate), [challenges]);
 
     // Fetch task maps for roadmap metrics
     useEffect(() => {
@@ -64,20 +62,20 @@ export const StatsView: React.FC<StatsViewProps> = ({
 
     // 1. Ecosystem Overview (Metrics & Consistency)
     const overview = useMemo(
-        () => calculateEcosystemOverview(allTasks, challenges, taskMaps, stats),
-        [allTasks, challenges, taskMaps, stats]
+        () => calculateEcosystemOverview(publicTasks, publicChallenges, taskMaps, stats),
+        [publicTasks, publicChallenges, taskMaps, stats]
     );
 
     // 2. Heatmap Activities (Full 52 weeks / 365 days)
     const heatmapActivities = useMemo(
-        () => generateActivityHeatmap(allTasks, challenges, 52),
-        [allTasks, challenges]
+        () => generateActivityHeatmap(publicTasks, publicChallenges, 52),
+        [publicTasks, publicChallenges]
     );
 
     // 3. Category & Focus Distribution
     const categoryDistribution = useMemo(
-        () => calculateCategoryDistribution(allTasks, challenges, taskMaps),
-        [allTasks, challenges, taskMaps]
+        () => calculateCategoryDistribution(publicTasks, publicChallenges, taskMaps),
+        [publicTasks, publicChallenges, taskMaps]
     );
 
     return (
@@ -109,7 +107,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
                 <StatsOverviewTab
                     overview={overview}
                     heatmapActivities={heatmapActivities}
-                    challenges={challenges}
+                    challenges={publicChallenges}
                     taskMaps={taskMaps}
                     onSelectTab={(tab) => setActiveTab(tab)}
                     onNavigateToView={onNavigateToView}
@@ -122,15 +120,15 @@ export const StatsView: React.FC<StatsViewProps> = ({
                     categories={categoryDistribution}
                     heatmapActivities={heatmapActivities}
                     overview={overview}
-                    tasks={allTasks}
-                    challenges={challenges}
+                    tasks={publicTasks}
+                    challenges={publicChallenges}
                     taskMaps={taskMaps}
                 />
             )}
 
-            {/* TAB 3: STREAK RECORDS & VAULT */}
+            {/* TAB 3: STREAK RECORDS */}
             {activeTab === 'streaks' && (
-                <StatsStreakRecordsTab tasks={allTasks} stats={stats} />
+                <StatsStreakRecordsTab tasks={publicTasks} stats={stats} />
             )}
         </div>
     );
