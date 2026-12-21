@@ -134,3 +134,9 @@ router.post('/', authenticateToken, async (req: AuthenticatedRequest, res: Respo
             isPrivate: !!isPrivate,
         });
 
+        return res.status(201).json({ challenge: created.toObject() });
+    } catch (err: any) {
+        console.error('Error creating challenge:', err);
+        return res.status(500).json({ error: 'Failed to create challenge' });
+    }
+});
