@@ -165,3 +165,21 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
                     >
                         <IconComponent className="w-5 h-5" style={{ color: cardAccent }} />
                     </div>
+
+                    <div className="min-w-0 flex-1">
+                        <div className="flex items-center space-x-2 flex-wrap gap-y-1">
+                            <h3 className="text-sm font-black text-[#1a1c35] truncate group-hover:text-indigo-900">
+                                {challenge.title}
+                            </h3>
+                            <span
+                                className="text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full neu-inset shrink-0"
+                                style={{ color: cardAccent, backgroundColor: `${cardAccent}18` }}
+                            >
+                                {challenge.category || 'Challenge'}
+                            </span>
+                            {challenge.sprints && challenge.sprints.length > 0 && (
+                                <span className="text-[9px] font-extrabold px-2 py-0.5 rounded-full neu-inset text-slate-700 bg-slate-100/80 shrink-0">
+                                    {challenge.sprints.length}{' '}
+                                    {challenge.sprints.length === 1 ? 'Phase' : 'Phases'}
+                                </span>
+                            )}
