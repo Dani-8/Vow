@@ -82,4 +82,16 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
             }
 
             if (getStoredPin()) {
-                
+                await fetchPrivateChallenges();
+            }
+        } catch (err: any) {
+            console.error('Failed to fetch challenges:', err);
+            setError(err.message || 'Failed to load challenges');
+        } finally {
+            setLoading(false);
+        }
+    }, [user, selectedChallenge, fetchPrivateChallenges]);
+
+    useEffect(() => {
+        fetchChallenges();
+    }, [user]);
