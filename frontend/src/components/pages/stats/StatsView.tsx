@@ -20,3 +20,11 @@ interface StatsViewProps {
         param?: string
     ) => void;
 }
+
+export type StatsTab = 'overview' | 'analytics' | 'streaks';
+
+interface TabItem {
+    id: StatsTab;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+}
