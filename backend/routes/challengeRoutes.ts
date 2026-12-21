@@ -188,3 +188,7 @@ router.put('/:id', authenticateToken, async (req: AuthenticatedRequest, res: Res
         await challenge.save();
         return res.json({ challenge: challenge.toObject() });
     } catch (err: any) {
+        console.error('Error updating challenge:', err);
+        return res.status(500).json({ error: 'Failed to update challenge' });
+    }
+});
