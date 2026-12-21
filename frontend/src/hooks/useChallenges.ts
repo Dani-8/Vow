@@ -201,3 +201,29 @@ export function useChallenges(user: User | null, isPrivateUnlocked: boolean = fa
     const findChallengeById = (challengeId: string) =>
         challenges.find((c) => (c.id || c._id) === challengeId) ||
         privateChallenges.find((c) => (c.id || c._id) === challengeId);
+
+    return {
+        challenges,
+        privateChallenges,
+        selectedChallenge,
+        setSelectedChallenge,
+        loading,
+        error,
+        fetchChallenges,
+        fetchPrivateChallenges,
+        clearPrivateChallenges,
+        createChallenge: handleCreateChallenge,
+        updateChallenge: handleUpdateChallenge,
+        deleteChallenge: handleDeleteChallenge,
+        toggleChallengePrivate: handleToggleChallengePrivate,
+        logDay: handleLogDay,
+        deleteLog: handleDeleteLog,
+        startNextSprint: async (
+            challengeId: string,
+            sprintData: {
+                title: string;
+                targetDays: number;
+                startDate: string;
+                targetEndDate?: string;
+                rule?: string;
+            }
