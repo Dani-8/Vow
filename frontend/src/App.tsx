@@ -233,3 +233,14 @@ export default function App() {
           );
           modalState.setIsTaskModalOpen(false);
         }}
+        editingTask={modalState.editingTask}
+        isPinModalOpen={modalState.isPinModalOpen}
+        onClosePinModal={() => modalState.setIsPinModalOpen(false)}
+        onSuccessPinUnlocked={async () => {
+          setIsPrivateUnlocked(true);
+          setUser((prev) => (prev ? { ...prev, hasPinSet: true } : prev));
+          try {
+            const [privTaskRes] = await Promise.all([
+              (await import('./api')).api.getPrivateTasks(),
+              challengeState.fetchPrivateChallenges(),
+            ]);
