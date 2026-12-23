@@ -341,3 +341,8 @@ export default function App() {
         onClose={() => setIsProfileModalOpen(false)}
         user={user}
         stats={taskData.stats}
+        onLogout={taskData.handleLogout}
+      />
+    </MainLayout>
+  );
+}
