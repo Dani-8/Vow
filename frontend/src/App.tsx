@@ -38,3 +38,14 @@ export default function App() {
   const { deleteMap } = useDeleteTaskMap(setTaskMaps, activeMap, navigateToMapsList);
   const {
     isFinishedModalOpen,
+    closeFinishedModal,
+    justFinishedSession,
+    activeSession,
+    isConflictModalOpen,
+    conflictPendingSession,
+    closeConflictModal,
+    confirmConflictSwitch,
+    isZenModeOpen,
+    closeZenMode,
+  } = useFocusTimer();
+
