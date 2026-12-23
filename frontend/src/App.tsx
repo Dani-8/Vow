@@ -208,3 +208,15 @@ export default function App() {
           )
         }
         onLogChallengeDay={challengeState.logDay}
+        onDeleteChallengeLog={challengeState.deleteLog}
+        onStartNextSprint={challengeState.startNextSprint}
+        onCompleteSprint={challengeState.completeSprint}
+        onUpdateSprintRule={challengeState.updateSprintRule}
+        taskMaps={taskMaps}
+        activeTaskMap={activeMap}
+        onOpenTaskMap={navigateToMapById}
+        onBackToTaskMaps={navigateToMapsList}
+        onCreateTaskMap={createMap}
+        onUpdateTaskMap={updateMap}
+        onDeleteTaskMap={deleteMap}
+      />
