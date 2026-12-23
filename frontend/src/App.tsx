@@ -168,3 +168,12 @@ export default function App() {
         onCheckInToday={taskData.handleDirectCheckIn}
         onToggleComplete={(task) =>
           taskData.handleToggleComplete(task, (t, status) => {
+            if (
+              modalState.selectedTaskForDetail &&
+              modalState.selectedTaskForDetail._id === t._id
+            ) {
+              modalState.setSelectedTaskForDetail({ ...t, status: status as any });
+            }
+          })
+        }
+        onTogglePrivate={(task) =>
