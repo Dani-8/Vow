@@ -185,3 +185,9 @@ export default function App() {
         onDeleteTask={taskData.handleDeleteTask}
         onOpenAIAssist={modalState.openAIAssistModal}
         onOpenCreateModal={modalState.openCreateTaskModal}
+        onOpenPinModal={() => {
+          modalState.setIsPinModalOpen(true);
+          navigateToView('private');
+        }}
+        onRefreshTasks={refreshData}
+        onRefreshChallenges={challengeState.fetchChallenges}
