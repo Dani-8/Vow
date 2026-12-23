@@ -147,3 +147,11 @@ export default function App() {
       onLogout={taskData.handleLogout}
       onBypassAuth={handleBypassAuth}
     >
+      <AppRouter
+        activeView={activeView}
+        location={taskData.location}
+        user={user}
+        tasks={taskData.tasks}
+        privateTasks={privateTasks}
+        filteredTasks={taskData.filteredTasks}
+        stats={taskData.stats}
