@@ -83,6 +83,13 @@ export default function App() {
             navigateToView('home');
           }
         }}
+        onOpenAuth={() => navigateToView('auth')}
+        onBypassAuth={handleBypassAuth}
+      />
+    );
+  }
+
+  // Standalone Auth View
   if (activeView === 'auth') {
     return (
       <>
