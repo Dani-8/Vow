@@ -7,3 +7,11 @@ import { useTaskMapRouting } from './components/pages/task-map/hooks/useTaskMapR
 import { useCreateTaskMap } from './components/pages/task-map/hooks/useCreateTaskMap';
 import { useUpdateTaskMap } from './components/pages/task-map/hooks/useUpdateTaskMap';
 import { useDeleteTaskMap } from './components/pages/task-map/hooks/useDeleteTaskMap';
+
+import { LandingPage } from './components/pages/landing/LandingPage';
+import { AuthPage } from './components/pages/auth/AuthPage';
+import { MainLayout } from './components/layout/MainLayout';
+import { AppRouter } from './components/pages/router/AppRouter';
+import { GlobalModals } from './components/modals/GlobalModals';
+import { GlobalFloatingTimerBar } from './components/common/GlobalFloatingTimerBar';
+import { FocusFinishedModal } from './components/modals/FocusFinishedModal';
