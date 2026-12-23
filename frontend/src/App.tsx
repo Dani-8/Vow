@@ -191,3 +191,10 @@ export default function App() {
         }}
         onRefreshTasks={refreshData}
         onRefreshChallenges={challengeState.fetchChallenges}
+        onClearPrivateVault={() => {
+          setPrivateTasks([]);
+          challengeState.clearPrivateChallenges();
+        }}
+        challenges={challengeState.challenges}
+        privateChallenges={challengeState.privateChallenges}
+        selectedChallenge={challengeState.selectedChallenge}
