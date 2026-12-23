@@ -260,3 +260,16 @@ export default function App() {
           navigateToView('visible');
         }}
       />
+
+      <GlobalFloatingTimerBar
+        activeView={activeView}
+        onNavigateToTarget={(sourceType, sourceId) => {
+          if (sourceType === 'task') {
+            const allTasks = [...taskData.tasks, ...privateTasks];
+            const found = allTasks.find((t) => t._id === sourceId);
+            if (found) {
+              modalState.setSelectedTaskForDetail(found);
+              taskData.navigate(`/app/task/${getTaskSlug(found)}`);
+            } else {
+              navigateToView('home');
+            }
