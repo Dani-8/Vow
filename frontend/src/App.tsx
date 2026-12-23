@@ -155,3 +155,16 @@ export default function App() {
         privateTasks={privateTasks}
         filteredTasks={taskData.filteredTasks}
         stats={taskData.stats}
+        isPrivateUnlocked={taskData.isPrivateUnlocked}
+        selectedTaskForDetail={modalState.selectedTaskForDetail}
+        setSelectedTaskForDetail={modalState.setSelectedTaskForDetail}
+        searchQuery={taskData.searchQuery}
+        setSearchQuery={taskData.setSearchQuery}
+        filter={taskData.filter}
+        setFilter={taskData.setFilter}
+        navigate={taskData.navigate}
+        navigateToView={navigateToView}
+        setIsPrivateUnlocked={setIsPrivateUnlocked}
+        onCheckInToday={taskData.handleDirectCheckIn}
+        onToggleComplete={(task) =>
+          taskData.handleToggleComplete(task, (t, status) => {
