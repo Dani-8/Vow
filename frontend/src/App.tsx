@@ -244,3 +244,14 @@ export default function App() {
               (await import('./api')).api.getPrivateTasks(),
               challengeState.fetchPrivateChallenges(),
             ]);
+            setPrivateTasks(privTaskRes.tasks);
+          } catch (err) {
+            console.error('Failed to load vault items:', err);
+          }
+        }}
+        isAIAssistOpen={modalState.isAIAssistOpen}
+        onCloseAIAssist={() => modalState.setIsAIAssistOpen(false)}
+        selectedTaskForAI={modalState.selectedTaskForAI}
+        isAuthModalOpen={modalState.isAuthModalOpen}
+        onCloseAuthModal={() => modalState.setIsAuthModalOpen(false)}
+        onSuccessAuth={async (loggedUser) => {
