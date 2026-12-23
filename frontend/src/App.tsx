@@ -28,3 +28,13 @@ export default function App() {
   const challengeState = useChallenges(taskData.user, taskData.isPrivateUnlocked);
   const { maps: taskMaps, setMaps: setTaskMaps } = useFetchTaskMaps(taskData.user);
   const {
+    activeMap,
+    navigateToMap,
+    navigateToMapById,
+    navigateToMapsList,
+  } = useTaskMapRouting(taskMaps);
+  const { createMap } = useCreateTaskMap(setTaskMaps, navigateToMap);
+  const { updateMap } = useUpdateTaskMap(setTaskMaps);
+  const { deleteMap } = useDeleteTaskMap(setTaskMaps, activeMap, navigateToMapsList);
+  const {
+    isFinishedModalOpen,
