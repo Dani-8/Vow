@@ -302,3 +302,11 @@ export default function App() {
         onClose={closeZenMode}
       />
 
+      <FocusFinishedModal
+        isOpen={isFinishedModalOpen}
+        onClose={closeFinishedModal}
+        session={justFinishedSession}
+        onCompleteTask={(taskId) => {
+          const allTasks = [...taskData.tasks, ...privateTasks];
+          const found = allTasks.find((t) => t._id === taskId);
+          if (found && found.status !== 'completed') {
