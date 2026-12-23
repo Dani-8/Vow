@@ -255,3 +255,8 @@ export default function App() {
         isAuthModalOpen={modalState.isAuthModalOpen}
         onCloseAuthModal={() => modalState.setIsAuthModalOpen(false)}
         onSuccessAuth={async (loggedUser) => {
+          setUser(loggedUser);
+          await refreshData();
+          navigateToView('visible');
+        }}
+      />
