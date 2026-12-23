@@ -329,3 +329,15 @@ export default function App() {
               date: dateStr || new Date().toISOString().split('T')[0],
               status: 'completed',
               note: `Completed ${minutes}m deep focus session.`,
+              timeSpent: `${minutes}m`,
+            });
+          }
+        }}
+      />
+
+      {/* Account Profile & Credentials Vault Modal */}
+      <AccountProfileModal
+        isOpen={isProfileModalOpen}
+        onClose={() => setIsProfileModalOpen(false)}
+        user={user}
+        stats={taskData.stats}
