@@ -83,3 +83,12 @@ export default function App() {
             navigateToView('home');
           }
         }}
+  if (activeView === 'auth') {
+    return (
+      <>
+        <AuthPage
+          onSuccess={async (loggedUser, token, recoveryKey) => {
+            setUser(loggedUser);
+            await refreshData();
+            if (recoveryKey) {
+              // Newly registered account: show the "Save Your Private Key" modal first
