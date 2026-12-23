@@ -220,3 +220,16 @@ export default function App() {
         onUpdateTaskMap={updateMap}
         onDeleteTaskMap={deleteMap}
       />
+
+      <GlobalModals
+        user={user}
+        activeView={activeView}
+        isTaskModalOpen={modalState.isTaskModalOpen}
+        onCloseTaskModal={() => modalState.setIsTaskModalOpen(false)}
+        onSubmitTask={async (data) => {
+          await taskData.handleCreateOrUpdateTask(
+            data,
+            modalState.editingTask?._id
+          );
+          modalState.setIsTaskModalOpen(false);
+        }}
