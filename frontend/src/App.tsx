@@ -198,3 +198,13 @@ export default function App() {
         challenges={challengeState.challenges}
         privateChallenges={challengeState.privateChallenges}
         selectedChallenge={challengeState.selectedChallenge}
+        setSelectedChallenge={challengeState.setSelectedChallenge}
+        onCreateChallenge={challengeState.createChallenge}
+        onUpdateChallenge={challengeState.updateChallenge}
+        onDeleteChallenge={challengeState.deleteChallenge}
+        onToggleChallengePrivate={(ch) =>
+          challengeState.toggleChallengePrivate(ch, () =>
+            modalState.setIsPinModalOpen(true)
+          )
+        }
+        onLogChallengeDay={challengeState.logDay}
