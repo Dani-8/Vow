@@ -283,3 +283,16 @@ export default function App() {
             } else {
               navigateToView('challenges');
             }
+          } else {
+            navigateToView('home');
+          }
+        }}
+      />
+
+      <ActiveTimerConflictModal
+        isOpen={isConflictModalOpen}
+        onClose={closeConflictModal}
+        activeSession={activeSession}
+        newSessionTarget={conflictPendingSession}
+        onConfirmSwitch={confirmConflictSwitch}
+      />
