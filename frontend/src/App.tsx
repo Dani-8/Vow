@@ -92,3 +92,11 @@ export default function App() {
             await refreshData();
             if (recoveryKey) {
               // Newly registered account: show the "Save Your Private Key" modal first
+              setNewSignupKeyModal({
+                isOpen: true,
+                user: loggedUser,
+                recoveryKey,
+              });
+            } else {
+              navigateToView('home');
+            }
