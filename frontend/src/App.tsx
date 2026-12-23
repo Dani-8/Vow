@@ -115,3 +115,13 @@ export default function App() {
             navigateToView('home');
           }}
         />
+      </>
+    );
+  }
+
+  return (
+    <MainLayout
+      user={user}
+      stats={taskData.stats}
+      activeView={activeView}
+      sidebarCollapsed={taskData.sidebarCollapsed}
