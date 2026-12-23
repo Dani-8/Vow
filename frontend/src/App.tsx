@@ -25,7 +25,7 @@ import { AccountProfileModal } from './components/modals/AccountProfileModal';
 export default function App() {
   const taskData = useTaskData();
   const modalState = useModalState();
-  const challengeState = useChallenges(taskData.user);
+  const challengeState = useChallenges(taskData.user, taskData.isPrivateUnlocked);
   const { maps: taskMaps, setMaps: setTaskMaps } = useFetchTaskMaps(taskData.user);
   const {
     activeMap,
@@ -196,12 +196,24 @@ export default function App() {
           modalState.setIsPinModalOpen(true);
           navigateToView('private');
         }}
+        onRefreshTasks={refreshData}
+        onRefreshChallenges={challengeState.fetchChallenges}
+        onClearPrivateVault={() => {
+          setPrivateTasks([]);
+          challengeState.clearPrivateChallenges();
+        }}
         challenges={challengeState.challenges}
+        privateChallenges={challengeState.privateChallenges}
         selectedChallenge={challengeState.selectedChallenge}
         setSelectedChallenge={challengeState.setSelectedChallenge}
         onCreateChallenge={challengeState.createChallenge}
         onUpdateChallenge={challengeState.updateChallenge}
         onDeleteChallenge={challengeState.deleteChallenge}
+        onToggleChallengePrivate={(ch) =>
+          challengeState.toggleChallengePrivate(ch, () =>
+            modalState.setIsPinModalOpen(true)
+          )
+        }
         onLogChallengeDay={challengeState.logDay}
         onDeleteChallengeLog={challengeState.deleteLog}
         onStartNextSprint={challengeState.startNextSprint}
@@ -233,12 +245,15 @@ export default function App() {
         onClosePinModal={() => modalState.setIsPinModalOpen(false)}
         onSuccessPinUnlocked={async () => {
           setIsPrivateUnlocked(true);
-          navigateToView('private');
+          setUser((prev) => (prev ? { ...prev, hasPinSet: true } : prev));
           try {
-            const privRes = await (await import('./api')).api.getPrivateTasks();
-            setPrivateTasks(privRes.tasks);
+            const [privTaskRes] = await Promise.all([
+              (await import('./api')).api.getPrivateTasks(),
+              challengeState.fetchPrivateChallenges(),
+            ]);
+            setPrivateTasks(privTaskRes.tasks);
           } catch (err) {
-            console.error('Failed to load private tasks:', err);
+            console.error('Failed to load vault items:', err);
           }
         }}
         isAIAssistOpen={modalState.isAIAssistOpen}
