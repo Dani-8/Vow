@@ -190,3 +190,10 @@ export const AppRouter: React.FC<AppRouterProps> = ({
             setSelectedChallenge(ch);
             navigate(`/app/vault/challenge/${getChallengeSlug(ch)}`);
           }}
+          onUpdateChallenge={onUpdateChallenge}
+          onDeleteChallenge={onDeleteChallenge}
+          onToggleChallengePrivate={onToggleChallengePrivate}
+        />
+      );
+    }
+
