@@ -246,3 +246,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         onEditTask={onEditTask}
         onDeleteTask={onDeleteTask}
         onViewTaskDetails={(t) => {
+          setSelectedTaskForDetail(t);
