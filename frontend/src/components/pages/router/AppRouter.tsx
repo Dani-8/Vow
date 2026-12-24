@@ -234,3 +234,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         privateChallenges={privateChallenges}
         onOpenPinModal={onOpenPinModal}
         onLockVault={() => {
+          clearStoredPin();
