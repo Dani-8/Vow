@@ -233,3 +233,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         publicChallenges={challenges}
         privateChallenges={privateChallenges}
         onOpenPinModal={onOpenPinModal}
+        onLockVault={() => {
