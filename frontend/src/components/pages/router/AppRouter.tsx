@@ -247,3 +247,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         onDeleteTask={onDeleteTask}
         onViewTaskDetails={(t) => {
           setSelectedTaskForDetail(t);
+          navigate(`/app/vault/task/${getTaskSlug(t)}`);
