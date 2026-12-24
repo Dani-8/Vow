@@ -230,3 +230,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         isVaultUnlocked={isPrivateUnlocked}
         publicTasks={tasks}
         privateTasks={privateTasks}
+        publicChallenges={challenges}
