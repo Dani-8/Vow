@@ -245,3 +245,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         onOpenAIAssist={onOpenAIAssist}
         onEditTask={onEditTask}
         onDeleteTask={onDeleteTask}
+        onViewTaskDetails={(t) => {
