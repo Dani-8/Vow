@@ -235,3 +235,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         onOpenPinModal={onOpenPinModal}
         onLockVault={() => {
           clearStoredPin();
+          setIsPrivateUnlocked(false);
