@@ -229,3 +229,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         hasPinSet={!!user?.hasPinSet}
         isVaultUnlocked={isPrivateUnlocked}
         publicTasks={tasks}
+        privateTasks={privateTasks}
