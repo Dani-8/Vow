@@ -185,3 +185,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           onViewTaskDetails={(t) => {
             setSelectedTaskForDetail(t);
             navigate(`/app/vault/task/${getTaskSlug(t)}`);
+          }}
+          onSelectChallenge={(ch) => {
+            setSelectedChallenge(ch);
+            navigate(`/app/vault/challenge/${getChallengeSlug(ch)}`);
+          }}
