@@ -238,3 +238,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           setIsPrivateUnlocked(false);
           onClearPrivateVault();
         }}
+        onRefreshTasks={onRefreshTasks}
