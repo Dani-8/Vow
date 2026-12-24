@@ -203,3 +203,15 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       findTaskBySlugParam(tasks, activeTaskParam) ||
       (selectedTaskForDetail?.isPrivate ? selectedTaskForDetail : null);
 
+    if (vaultTask) {
+      return (
+        <TaskDetailPage
+          task={vaultTask}
+          onBack={() => navigate('/app/vault')}
+          onToggleComplete={onToggleComplete}
+          onTogglePrivate={(t) => {
+            onTogglePrivate(t);
+            if (t.isPrivate) {
+              navigate('/app/vault');
+            }
+          }}
