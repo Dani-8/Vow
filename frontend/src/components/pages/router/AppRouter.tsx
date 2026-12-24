@@ -243,3 +243,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         onToggleTaskComplete={onToggleComplete}
         onToggleTaskPrivate={onTogglePrivate}
         onOpenAIAssist={onOpenAIAssist}
+        onEditTask={onEditTask}
