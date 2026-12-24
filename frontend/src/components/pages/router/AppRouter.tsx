@@ -82,3 +82,14 @@ interface AppRouterProps {
       rule?: string;
     }
   ) => Promise<void>;
+  onCompleteSprint?: (
+    challengeId: string,
+    sprintId: string,
+    retrospective: {
+      completedAt: string;
+      summary: string;
+      score?: number;
+      keyLearnings?: string;
+    },
+    markChallengeCompleted?: boolean
+  ) => Promise<void>;
