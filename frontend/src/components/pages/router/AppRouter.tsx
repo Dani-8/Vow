@@ -9,3 +9,12 @@ import {
   getChallengeSlug,
   findChallengeBySlugParam,
 } from '../../../utils/slugs';
+
+import { TaskDetailPage } from '../tasks/TaskDetailPage';
+import { TasksPage } from '../tasks/TasksPage';
+import { VaultPage } from '../vault/VaultPage';
+import { StatsView } from '../stats/StatsView';
+import { HomeView } from '../home/HomeView';
+import { TaskMapPage } from '../task-map/TaskMapPage';
+import { TaskMapCanvasPage } from '../task-map/TaskMapCanvasPage';
+import { ChallengesPage } from '../challenges/ChallengesPage';
