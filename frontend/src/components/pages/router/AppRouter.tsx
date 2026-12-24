@@ -231,3 +231,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         publicTasks={tasks}
         privateTasks={privateTasks}
         publicChallenges={challenges}
+        privateChallenges={privateChallenges}
