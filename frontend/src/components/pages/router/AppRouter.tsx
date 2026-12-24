@@ -23,3 +23,18 @@ import { FeedPostPage } from '../feed/FeedPostPage';
 import { useFeedData } from '../feed/components/main/hooks/useFeedData';
 
 import { FilterCategory } from '../tasks/components/main/TaskControlsBar';
+
+interface AppRouterProps {
+  activeView: ActiveView;
+  location: Location;
+  user: User | null;
+  tasks: Task[];
+  privateTasks: Task[];
+  filteredTasks: Task[];
+  stats: MasterStreakStats | null;
+  isPrivateUnlocked: boolean;
+  selectedTaskForDetail: Task | null;
+  setSelectedTaskForDetail: (task: Task | null) => void;
+  searchQuery: string;
+  setSearchQuery: (query: string) => void;
+  filter: FilterCategory;
