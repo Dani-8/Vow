@@ -93,3 +93,11 @@ interface AppRouterProps {
     },
     markChallengeCompleted?: boolean
   ) => Promise<void>;
+  onUpdateSprintRule?: (challengeId: string, sprintId: string, rule: string) => Promise<void>;
+  taskMaps: TaskMap[];
+  activeTaskMap: TaskMap | null;
+  onOpenTaskMap: (mapId: string) => void;
+  onBackToTaskMaps: () => void;
+  onCreateTaskMap: (
+    name: string,
+    description?: string,
