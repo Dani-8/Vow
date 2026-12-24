@@ -197,3 +197,9 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       );
     }
 
+    const activeTaskParam = decodeURIComponent(location.pathname.replace('/app/vault/task/', ''));
+    const vaultTask =
+      findTaskBySlugParam(privateTasks, activeTaskParam) ||
+      findTaskBySlugParam(tasks, activeTaskParam) ||
+      (selectedTaskForDetail?.isPrivate ? selectedTaskForDetail : null);
+
