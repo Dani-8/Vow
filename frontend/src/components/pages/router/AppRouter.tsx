@@ -237,3 +237,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           clearStoredPin();
           setIsPrivateUnlocked(false);
           onClearPrivateVault();
+        }}
