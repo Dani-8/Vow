@@ -157,3 +157,16 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   onBackToTaskMaps,
   onCreateTaskMap,
   onUpdateTaskMap,
+  onDeleteTaskMap,
+}) => {
+  if (activeView === 'vault-task-detail') {
+    if (!isPrivateUnlocked) {
+      return (
+        <VaultPage
+          hasPinSet={!!user?.hasPinSet}
+          isVaultUnlocked={false}
+          publicTasks={tasks}
+          privateTasks={privateTasks}
+          publicChallenges={challenges}
+          privateChallenges={privateChallenges}
+          onOpenPinModal={onOpenPinModal}
