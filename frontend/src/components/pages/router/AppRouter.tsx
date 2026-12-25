@@ -508,3 +508,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           onUpdateChallenge={onUpdateChallenge}
           onDeleteChallenge={onDeleteChallenge}
           onLogDay={onLogChallengeDay}
+          onDeleteLog={onDeleteChallengeLog}
+          onStartNextSprint={onStartNextSprint}
+          onCompleteSprint={onCompleteSprint}
+          onUpdateSprintRule={onUpdateSprintRule}
