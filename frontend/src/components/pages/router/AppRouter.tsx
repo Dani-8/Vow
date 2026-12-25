@@ -1,6 +1,5 @@
 import React from 'react';
 import { Location, NavigateFunction } from 'react-router-dom';
-import { Unlock } from 'lucide-react';
 import { clearStoredPin } from '../../../api';
 import { Task, User, MasterStreakStats, ActiveView, Challenge, TaskMap, MapAccentColor } from '../../../types';
 
@@ -13,6 +12,7 @@ import {
 
 import { TaskDetailPage } from '../tasks/TaskDetailPage';
 import { TasksPage } from '../tasks/TasksPage';
+import { VaultPage } from '../vault/VaultPage';
 import { StatsView } from '../stats/StatsView';
 import { HomeView } from '../home/HomeView';
 import { TaskMapPage } from '../task-map/TaskMapPage';
@@ -51,12 +51,17 @@ interface AppRouterProps {
   onOpenAIAssist: (task?: Task) => void;
   onOpenCreateModal: () => void;
   onOpenPinModal: () => void;
+  onRefreshTasks: () => Promise<void>;
+  onRefreshChallenges: () => Promise<void>;
+  onClearPrivateVault: () => void;
   challenges: Challenge[];
+  privateChallenges: Challenge[];
   selectedChallenge: Challenge | null;
   setSelectedChallenge: (challenge: Challenge | null) => void;
   onCreateChallenge: (data: Partial<Challenge>) => Promise<void>;
   onUpdateChallenge: (id: string, updates: Partial<Challenge>) => Promise<void>;
   onDeleteChallenge: (id: string) => Promise<void>;
+  onToggleChallengePrivate: (challenge: Challenge) => void;
   onLogChallengeDay: (
     id: string,
     logData: {
@@ -131,12 +136,17 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   onOpenAIAssist,
   onOpenCreateModal,
   onOpenPinModal,
+  onRefreshTasks,
+  onRefreshChallenges,
+  onClearPrivateVault,
   challenges,
+  privateChallenges,
   selectedChallenge,
   setSelectedChallenge,
   onCreateChallenge,
   onUpdateChallenge,
   onDeleteChallenge,
+  onToggleChallengePrivate,
   onLogChallengeDay,
   onDeleteChallengeLog,
   onStartNextSprint,
@@ -150,14 +160,216 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   onUpdateTaskMap,
   onDeleteTaskMap,
 }) => {
+  if (activeView === 'vault-task-detail') {
+    if (!isPrivateUnlocked) {
+      return (
+        <VaultPage
+          hasPinSet={!!user?.hasPinSet}
+          isVaultUnlocked={false}
+          publicTasks={tasks}
+          privateTasks={privateTasks}
+          publicChallenges={challenges}
+          privateChallenges={privateChallenges}
+          onOpenPinModal={onOpenPinModal}
+          onLockVault={() => {
+            clearStoredPin();
+            setIsPrivateUnlocked(false);
+            onClearPrivateVault();
+          }}
+          onRefreshTasks={onRefreshTasks}
+          onRefreshChallenges={onRefreshChallenges}
+          onToggleTaskComplete={onToggleComplete}
+          onToggleTaskPrivate={onTogglePrivate}
+          onOpenAIAssist={onOpenAIAssist}
+          onEditTask={onEditTask}
+          onDeleteTask={onDeleteTask}
+          onViewTaskDetails={(t) => {
+            setSelectedTaskForDetail(t);
+            navigate(`/app/vault/task/${getTaskSlug(t)}`);
+          }}
+          onSelectChallenge={(ch) => {
+            setSelectedChallenge(ch);
+            navigate(`/app/vault/challenge/${getChallengeSlug(ch)}`);
+          }}
+          onUpdateChallenge={onUpdateChallenge}
+          onDeleteChallenge={onDeleteChallenge}
+          onToggleChallengePrivate={onToggleChallengePrivate}
+        />
+      );
+    }
+
+    const activeTaskParam = decodeURIComponent(location.pathname.replace('/app/vault/task/', ''));
+    const vaultTask =
+      findTaskBySlugParam(privateTasks, activeTaskParam) ||
+      findTaskBySlugParam(tasks, activeTaskParam) ||
+      (selectedTaskForDetail?.isPrivate ? selectedTaskForDetail : null);
+
+    if (vaultTask) {
+      return (
+        <TaskDetailPage
+          task={vaultTask}
+          onBack={() => navigate('/app/vault')}
+          onToggleComplete={onToggleComplete}
+          onTogglePrivate={(t) => {
+            onTogglePrivate(t);
+            if (t.isPrivate) {
+              navigate('/app/vault');
+            }
+          }}
+          onEditTask={onEditTask}
+          onDeleteTask={(t) => {
+            onDeleteTask(t);
+            navigate('/app/vault');
+          }}
+        />
+      );
+    }
+
+    return (
+      <VaultPage
+        hasPinSet={!!user?.hasPinSet}
+        isVaultUnlocked={isPrivateUnlocked}
+        publicTasks={tasks}
+        privateTasks={privateTasks}
+        publicChallenges={challenges}
+        privateChallenges={privateChallenges}
+        onOpenPinModal={onOpenPinModal}
+        onLockVault={() => {
+          clearStoredPin();
+          setIsPrivateUnlocked(false);
+          onClearPrivateVault();
+        }}
+        onRefreshTasks={onRefreshTasks}
+        onRefreshChallenges={onRefreshChallenges}
+        onToggleTaskComplete={onToggleComplete}
+        onToggleTaskPrivate={onTogglePrivate}
+        onOpenAIAssist={onOpenAIAssist}
+        onEditTask={onEditTask}
+        onDeleteTask={onDeleteTask}
+        onViewTaskDetails={(t) => {
+          setSelectedTaskForDetail(t);
+          navigate(`/app/vault/task/${getTaskSlug(t)}`);
+        }}
+        onSelectChallenge={(ch) => {
+          setSelectedChallenge(ch);
+          navigate(`/app/vault/challenge/${getChallengeSlug(ch)}`);
+        }}
+        onUpdateChallenge={onUpdateChallenge}
+        onDeleteChallenge={onDeleteChallenge}
+        onToggleChallengePrivate={onToggleChallengePrivate}
+      />
+    );
+  }
+
+  if (activeView === 'vault-challenge-detail') {
+    if (!isPrivateUnlocked) {
+      return (
+        <VaultPage
+          hasPinSet={!!user?.hasPinSet}
+          isVaultUnlocked={false}
+          publicTasks={tasks}
+          privateTasks={privateTasks}
+          publicChallenges={challenges}
+          privateChallenges={privateChallenges}
+          onOpenPinModal={onOpenPinModal}
+          onLockVault={() => {
+            clearStoredPin();
+            setIsPrivateUnlocked(false);
+            onClearPrivateVault();
+          }}
+          onRefreshTasks={onRefreshTasks}
+          onRefreshChallenges={onRefreshChallenges}
+          onToggleTaskComplete={onToggleComplete}
+          onToggleTaskPrivate={onTogglePrivate}
+          onOpenAIAssist={onOpenAIAssist}
+          onEditTask={onEditTask}
+          onDeleteTask={onDeleteTask}
+          onViewTaskDetails={(t) => {
+            setSelectedTaskForDetail(t);
+            navigate(`/app/vault/task/${getTaskSlug(t)}`);
+          }}
+          onSelectChallenge={(ch) => {
+            setSelectedChallenge(ch);
+            navigate(`/app/vault/challenge/${getChallengeSlug(ch)}`);
+          }}
+          onUpdateChallenge={onUpdateChallenge}
+          onDeleteChallenge={onDeleteChallenge}
+          onToggleChallengePrivate={onToggleChallengePrivate}
+        />
+      );
+    }
+
+    const challengeParam = decodeURIComponent(location.pathname.replace('/app/vault/challenge/', ''));
+    const vaultChallenge =
+      findChallengeBySlugParam(privateChallenges, challengeParam) ||
+      findChallengeBySlugParam(challenges, challengeParam) ||
+      (selectedChallenge?.isPrivate ? selectedChallenge : null);
+
+    if (vaultChallenge) {
+      return (
+        <ChallengeDetailPage
+          challenge={vaultChallenge}
+          onBack={() => {
+            setSelectedChallenge(null);
+            navigate('/app/vault');
+          }}
+          onUpdateChallenge={onUpdateChallenge}
+          onDeleteChallenge={async (id) => {
+            await onDeleteChallenge(id);
+            navigate('/app/vault');
+          }}
+          onLogDay={onLogChallengeDay}
+          onDeleteLog={onDeleteChallengeLog}
+          onStartNextSprint={onStartNextSprint}
+          onCompleteSprint={onCompleteSprint}
+          onUpdateSprintRule={onUpdateSprintRule}
+        />
+      );
+    }
+
+    return (
+      <VaultPage
+        hasPinSet={!!user?.hasPinSet}
+        isVaultUnlocked={isPrivateUnlocked}
+        publicTasks={tasks}
+        privateTasks={privateTasks}
+        publicChallenges={challenges}
+        privateChallenges={privateChallenges}
+        onOpenPinModal={onOpenPinModal}
+        onLockVault={() => {
+          clearStoredPin();
+          setIsPrivateUnlocked(false);
+          onClearPrivateVault();
+        }}
+        onRefreshTasks={onRefreshTasks}
+        onRefreshChallenges={onRefreshChallenges}
+        onToggleTaskComplete={onToggleComplete}
+        onToggleTaskPrivate={onTogglePrivate}
+        onOpenAIAssist={onOpenAIAssist}
+        onEditTask={onEditTask}
+        onDeleteTask={onDeleteTask}
+        onViewTaskDetails={(t) => {
+          setSelectedTaskForDetail(t);
+          navigate(`/app/vault/task/${getTaskSlug(t)}`);
+        }}
+        onSelectChallenge={(ch) => {
+          setSelectedChallenge(ch);
+          navigate(`/app/vault/challenge/${getChallengeSlug(ch)}`);
+        }}
+        onUpdateChallenge={onUpdateChallenge}
+        onDeleteChallenge={onDeleteChallenge}
+        onToggleChallengePrivate={onToggleChallengePrivate}
+      />
+    );
+  }
+
   if (activeView === 'task-detail') {
     const activeTaskParam = decodeURIComponent(location.pathname.replace('/app/task/', ''));
 
-    const allTasks = [...tasks, ...privateTasks];
     const currentTask =
-      findTaskBySlugParam(allTasks, activeTaskParam) ||
+      findTaskBySlugParam(tasks, activeTaskParam) ||
       selectedTaskForDetail ||
-      allTasks[0] || {
+      tasks[0] || {
         _id: 'default',
         userId: user?.id || 'demo',
         title: 'Draft Q3 Personal Growth Blueprint',
@@ -229,10 +441,10 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   if (activeView === 'feed-post' || location.pathname.startsWith('/app/feed/')) {
     const postIdParam = decodeURIComponent(location.pathname.replace('/app/feed/', ''));
     return (
-      <FeedPostPageWrapper
-        postId={postIdParam}
-        onBack={() => navigateToView('feed')}
-        onNavigateToView={navigateToView}
+        <FeedPostPageWrapper
+          postId={postIdParam}
+          onBack={() => navigateToView('feed')}
+          onNavigateToView={navigateToView}
       />
     );
   }
@@ -242,7 +454,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       <StatsView
         stats={stats}
         tasks={tasks}
-        privateTasks={privateTasks}
         challenges={challenges}
         onNavigateToView={navigateToView}
       />
@@ -254,7 +465,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       <TaskMapCanvasPage
         currentMap={activeTaskMap}
         maps={taskMaps}
-        tasks={[...tasks, ...privateTasks]}
+        tasks={tasks}
         onSelectMap={onOpenTaskMap}
         onBackToMaps={onBackToTaskMaps}
         onCreateMap={onCreateTaskMap}
@@ -267,7 +478,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
     return (
       <TaskMapPage
         maps={taskMaps}
-        tasks={[...tasks, ...privateTasks]}
+        tasks={tasks}
         onOpenMap={onOpenTaskMap}
         onCreateMap={onCreateTaskMap}
         onUpdateMap={onUpdateTaskMap}
@@ -276,7 +487,10 @@ export const AppRouter: React.FC<AppRouterProps> = ({
     );
   }
 
-  if (activeView === 'challenge-detail' || (selectedChallenge && activeView === 'challenges' && location.pathname.startsWith('/app/challenges/'))) {
+  if (
+    activeView === 'challenge-detail' ||
+    (selectedChallenge && activeView === 'challenges' && location.pathname.startsWith('/app/challenges/'))
+  ) {
     const challengeParam = decodeURIComponent(location.pathname.replace('/app/challenges/', ''));
     const currentChallenge =
       findChallengeBySlugParam(challenges, challengeParam) ||
@@ -288,8 +502,9 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         <ChallengeDetailPage
           challenge={currentChallenge}
           onBack={() => {
+            const wasPrivate = currentChallenge.isPrivate;
             setSelectedChallenge(null);
-            navigateToView('challenges');
+            navigateToView(wasPrivate ? 'private' : 'challenges');
           }}
           onUpdateChallenge={onUpdateChallenge}
           onDeleteChallenge={onDeleteChallenge}
@@ -314,6 +529,44 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         onCreateChallenge={onCreateChallenge}
         onUpdateChallenge={onUpdateChallenge}
         onDeleteChallenge={onDeleteChallenge}
+        onTogglePrivate={onToggleChallengePrivate}
+      />
+    );
+  }
+
+  if (activeView === 'private') {
+    return (
+      <VaultPage
+        hasPinSet={!!user?.hasPinSet}
+        isVaultUnlocked={isPrivateUnlocked}
+        publicTasks={tasks}
+        privateTasks={privateTasks}
+        publicChallenges={challenges}
+        privateChallenges={privateChallenges}
+        onOpenPinModal={onOpenPinModal}
+        onLockVault={() => {
+          clearStoredPin();
+          setIsPrivateUnlocked(false);
+          onClearPrivateVault();
+        }}
+        onRefreshTasks={onRefreshTasks}
+        onRefreshChallenges={onRefreshChallenges}
+        onToggleTaskComplete={onToggleComplete}
+        onToggleTaskPrivate={onTogglePrivate}
+        onOpenAIAssist={onOpenAIAssist}
+        onEditTask={onEditTask}
+        onDeleteTask={onDeleteTask}
+        onViewTaskDetails={(t) => {
+          setSelectedTaskForDetail(t);
+          navigate(`/app/vault/task/${getTaskSlug(t)}`);
+        }}
+        onSelectChallenge={(ch) => {
+          setSelectedChallenge(ch);
+          navigate(`/app/vault/challenge/${getChallengeSlug(ch)}`);
+        }}
+        onUpdateChallenge={onUpdateChallenge}
+        onDeleteChallenge={onDeleteChallenge}
+        onToggleChallengePrivate={onToggleChallengePrivate}
       />
     );
   }
@@ -321,13 +574,13 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   return (
     <TasksPage
       tasks={filteredTasks}
-      allTasks={activeView === 'private' ? privateTasks : tasks}
+      allTasks={tasks}
       searchQuery={searchQuery}
       onSearchChange={setSearchQuery}
       activeFilter={filter}
       onFilterChange={setFilter}
       onToggleComplete={onToggleComplete}
-      onTogglePrivate={(t) => onTogglePrivate(t)}
+      onTogglePrivate={onTogglePrivate}
       onOpenAIAssist={onOpenAIAssist}
       onEditTask={onEditTask}
       onDeleteTask={onDeleteTask}
@@ -336,17 +589,9 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         navigate(`/app/task/${getTaskSlug(t)}`);
       }}
       onCreateNewGoal={onOpenCreateModal}
-      isVaultView={activeView === 'private'}
-      isVaultUnlocked={isPrivateUnlocked}
-      onOpenPinModal={onOpenPinModal}
-      onLockVault={() => {
-        clearStoredPin();
-        setIsPrivateUnlocked(false);
-        navigateToView('visible');
-      }}
     />
   );
-}
+};
 
 // Clean internal wrapper connecting FeedPostPage with useFeedData
 function FeedPostPageWrapper({
@@ -385,4 +630,4 @@ function FeedPostPageWrapper({
       onSelectPost={(p) => onNavigateToView('feed-post', p.id)}
     />
   );
-};
+}
