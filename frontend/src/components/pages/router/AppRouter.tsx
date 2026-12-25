@@ -343,3 +343,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         onRefreshTasks={onRefreshTasks}
         onRefreshChallenges={onRefreshChallenges}
         onToggleTaskComplete={onToggleComplete}
+        onToggleTaskPrivate={onTogglePrivate}
+        onOpenAIAssist={onOpenAIAssist}
+        onEditTask={onEditTask}
+        onDeleteTask={onDeleteTask}
+        onViewTaskDetails={(t) => {
