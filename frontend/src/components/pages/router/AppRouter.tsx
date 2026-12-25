@@ -623,3 +623,4 @@ function FeedPostPageWrapper({
       isLiked={currentPost ? likedIds.includes(currentPost.id) : false}
       isSaved={currentPost ? savedIds.includes(currentPost.id) : false}
       isCopied={currentPost ? copiedId === currentPost.id : false}
+      onToggleLike={handleToggleLike}
