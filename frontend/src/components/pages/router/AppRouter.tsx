@@ -611,3 +611,5 @@ function FeedPostPageWrapper({
     handleToggleSave,
     handleShare,
   } = useFeedData();
+
+  const currentPost = posts.find((p) => p.id === postId) || null;
