@@ -534,3 +534,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   }
 
   if (activeView === 'private') {
+    return (
+      <VaultPage
+        hasPinSet={!!user?.hasPinSet}
+        isVaultUnlocked={isPrivateUnlocked}
