@@ -596,3 +596,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
 function FeedPostPageWrapper({
   postId,
   onBack,
+  onNavigateToView,
