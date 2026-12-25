@@ -626,3 +626,4 @@ function FeedPostPageWrapper({
       onToggleLike={handleToggleLike}
       onToggleSave={handleToggleSave}
       onShare={handleShare}
+      onSelectPost={(p) => onNavigateToView('feed-post', p.id)}
