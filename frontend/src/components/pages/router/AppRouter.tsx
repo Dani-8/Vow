@@ -599,3 +599,5 @@ function FeedPostPageWrapper({
   onNavigateToView,
 }: {
   postId: string;
+  onBack: () => void;
+  onNavigateToView: (view: any, param?: string) => void;
