@@ -384,3 +384,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       };
+
+    return (
+      <TaskDetailPage
+        task={currentTask}
+        onBack={() => {
