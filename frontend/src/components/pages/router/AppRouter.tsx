@@ -415,3 +415,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       <HomeView
         tasks={tasks}
         stats={stats}
+        onToggleComplete={onToggleComplete}
+        onCheckInToday={onCheckInToday}
+        onOpenCreateModal={onOpenCreateModal}
+        onOpenAIAssist={onOpenAIAssist}
