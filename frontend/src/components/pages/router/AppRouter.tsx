@@ -312,3 +312,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({
             setSelectedChallenge(null);
             navigate('/app/vault');
           }}
+          onUpdateChallenge={onUpdateChallenge}
+          onDeleteChallenge={async (id) => {
+            await onDeleteChallenge(id);
+            navigate('/app/vault');
+          }}
