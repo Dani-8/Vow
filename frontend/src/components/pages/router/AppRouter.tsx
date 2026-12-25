@@ -337,3 +337,9 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         onOpenPinModal={onOpenPinModal}
         onLockVault={() => {
           clearStoredPin();
+          setIsPrivateUnlocked(false);
+          onClearPrivateVault();
+        }}
+        onRefreshTasks={onRefreshTasks}
+        onRefreshChallenges={onRefreshChallenges}
+        onToggleTaskComplete={onToggleComplete}
