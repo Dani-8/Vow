@@ -485,3 +485,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       />
     );
   }
+
+  if (
+    activeView === 'challenge-detail' ||
+    (selectedChallenge && activeView === 'challenges' && location.pathname.startsWith('/app/challenges/'))
+  ) {
