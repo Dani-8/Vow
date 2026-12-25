@@ -613,3 +613,6 @@ function FeedPostPageWrapper({
   } = useFeedData();
 
   const currentPost = posts.find((p) => p.id === postId) || null;
+
+  return (
+    <FeedPostPage
