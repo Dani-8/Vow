@@ -571,3 +571,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   }
 
   return (
+    <TasksPage
+      tasks={filteredTasks}
+      allTasks={tasks}
