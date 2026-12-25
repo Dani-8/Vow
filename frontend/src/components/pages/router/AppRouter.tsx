@@ -379,3 +379,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         priority: 'High',
         isPrivate: false,
         isHabit: false,
+        currentStreak: 4,
+        bestStreak: 12,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      };
