@@ -434,3 +434,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         onNavigateToView={navigateToView}
         onViewPostPage={(post) => navigateToView('feed-post', post.id)}
       />
+    );
