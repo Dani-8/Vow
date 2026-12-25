@@ -590,3 +590,5 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       onCreateNewGoal={onOpenCreateModal}
     />
   );
+};
+
