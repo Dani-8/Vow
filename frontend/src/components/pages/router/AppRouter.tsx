@@ -325,3 +325,9 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         />
       );
     }
+
+    return (
+      <VaultPage
+        hasPinSet={!!user?.hasPinSet}
+        isVaultUnlocked={isPrivateUnlocked}
+        publicTasks={tasks}
