@@ -297,3 +297,9 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         />
       );
     }
+
+    const challengeParam = decodeURIComponent(location.pathname.replace('/app/vault/challenge/', ''));
+    const vaultChallenge =
+      findChallengeBySlugParam(privateChallenges, challengeParam) ||
+      findChallengeBySlugParam(challenges, challengeParam) ||
+      (selectedChallenge?.isPrivate ? selectedChallenge : null);
