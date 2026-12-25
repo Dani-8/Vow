@@ -580,3 +580,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       onFilterChange={setFilter}
       onToggleComplete={onToggleComplete}
       onTogglePrivate={onTogglePrivate}
+      onOpenAIAssist={onOpenAIAssist}
+      onEditTask={onEditTask}
+      onDeleteTask={onDeleteTask}
