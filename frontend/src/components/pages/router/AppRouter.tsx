@@ -549,3 +549,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           onClearPrivateVault();
         }}
         onRefreshTasks={onRefreshTasks}
+        onRefreshChallenges={onRefreshChallenges}
