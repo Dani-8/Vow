@@ -608,3 +608,6 @@ function FeedPostPageWrapper({
     likedIds,
     copiedId,
     handleToggleLike,
+    handleToggleSave,
+    handleShare,
+  } = useFeedData();
