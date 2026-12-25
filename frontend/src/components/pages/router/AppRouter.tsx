@@ -625,3 +625,4 @@ function FeedPostPageWrapper({
       isCopied={currentPost ? copiedId === currentPost.id : false}
       onToggleLike={handleToggleLike}
       onToggleSave={handleToggleSave}
+      onShare={handleShare}
