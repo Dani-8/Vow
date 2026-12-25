@@ -496,3 +496,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       selectedChallenge ||
       challenges[0];
 
+    if (currentChallenge) {
+      return (
+        <ChallengeDetailPage
