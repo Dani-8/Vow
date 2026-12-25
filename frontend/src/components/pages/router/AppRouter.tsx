@@ -407,3 +407,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           }
         }}
       />
+    );
