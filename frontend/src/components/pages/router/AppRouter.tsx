@@ -265,4 +265,15 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       return (
         <VaultPage
           hasPinSet={!!user?.hasPinSet}
+          isVaultUnlocked={false}
+          publicTasks={tasks}
+          privateTasks={privateTasks}
+          publicChallenges={challenges}
+          privateChallenges={privateChallenges}
+          onOpenPinModal={onOpenPinModal}
+          onLockVault={() => {
+            clearStoredPin();
+            setIsPrivateUnlocked(false);
+            onClearPrivateVault();
+          }}
    
