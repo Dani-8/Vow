@@ -465,3 +465,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         currentMap={activeTaskMap}
         maps={taskMaps}
         tasks={tasks}
+        onSelectMap={onOpenTaskMap}
+        onBackToMaps={onBackToTaskMaps}
+        onCreateMap={onCreateTaskMap}
