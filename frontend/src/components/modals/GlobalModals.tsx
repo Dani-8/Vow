@@ -61,7 +61,7 @@ export const GlobalModals: React.FC<GlobalModalsProps> = ({
                 onClose={onCloseTaskModal}
                 onSubmit={onSubmitTask}
                 editingTask={editingTask}
-                defaultIsPrivate={activeView === 'private'}
+                defaultIsPrivate={false}
             />
 
             <PrivatePinModal
