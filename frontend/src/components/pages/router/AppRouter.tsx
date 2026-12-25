@@ -404,3 +404,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
             navigate('/app/vault');
           } else {
             navigate('/app/tasks');
+          }
