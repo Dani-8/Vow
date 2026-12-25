@@ -471,3 +471,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         onUpdateMap={onUpdateTaskMap}
       />
     );
+  }
+
+  if (activeView === 'task-map' || activeView === 'task-map-canvas') {
