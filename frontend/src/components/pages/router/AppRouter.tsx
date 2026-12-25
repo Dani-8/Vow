@@ -616,3 +616,6 @@ function FeedPostPageWrapper({
 
   return (
     <FeedPostPage
+      post={currentPost}
+      postId={postId}
+      allPosts={posts}
