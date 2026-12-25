@@ -597,3 +597,5 @@ function FeedPostPageWrapper({
   postId,
   onBack,
   onNavigateToView,
+}: {
+  postId: string;
