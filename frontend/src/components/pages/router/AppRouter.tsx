@@ -588,3 +588,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         navigate(`/app/task/${getTaskSlug(t)}`);
       }}
       onCreateNewGoal={onOpenCreateModal}
+    />
