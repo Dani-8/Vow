@@ -358,3 +358,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         onUpdateChallenge={onUpdateChallenge}
         onDeleteChallenge={onDeleteChallenge}
         onToggleChallengePrivate={onToggleChallengePrivate}
+      />
