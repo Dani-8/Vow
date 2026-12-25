@@ -512,3 +512,5 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           onStartNextSprint={onStartNextSprint}
           onCompleteSprint={onCompleteSprint}
           onUpdateSprintRule={onUpdateSprintRule}
+        />
+      );
