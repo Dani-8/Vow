@@ -574,3 +574,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
     <TasksPage
       tasks={filteredTasks}
       allTasks={tasks}
+      searchQuery={searchQuery}
+      onSearchChange={setSearchQuery}
+      activeFilter={filter}
