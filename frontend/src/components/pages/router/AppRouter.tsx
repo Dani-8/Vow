@@ -453,3 +453,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       <StatsView
         stats={stats}
         tasks={tasks}
+        challenges={challenges}
+        onNavigateToView={navigateToView}
+      />
