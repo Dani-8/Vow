@@ -18,6 +18,7 @@ import { HomeView } from '../home/HomeView';
 import { TaskMapPage } from '../task-map/TaskMapPage';
 import { TaskMapCanvasPage } from '../task-map/TaskMapCanvasPage';
 import { ChallengesPage } from '../challenges/ChallengesPage';
+import { ChallengeDetailPage } from '../challenges/ChallengeDetailPage';
 import { FeedPage } from '../feed/FeedPage';
 import { FeedPostPage } from '../feed/FeedPostPage';
 import { useFeedData } from '../feed/components/main/hooks/useFeedData';
