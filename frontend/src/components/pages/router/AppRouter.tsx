@@ -402,3 +402,5 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           onDeleteTask(t);
           if (t.isPrivate) {
             navigate('/app/vault');
+          } else {
+            navigate('/app/tasks');
