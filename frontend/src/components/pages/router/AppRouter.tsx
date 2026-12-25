@@ -396,3 +396,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           }
         }}
         onToggleComplete={onToggleComplete}
+        onTogglePrivate={onTogglePrivate}
+        onEditTask={onEditTask}
+        onDeleteTask={(t) => {
+          onDeleteTask(t);
