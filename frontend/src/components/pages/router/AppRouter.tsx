@@ -586,3 +586,5 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       onViewDetails={(t) => {
         setSelectedTaskForDetail(t);
         navigate(`/app/task/${getTaskSlug(t)}`);
+      }}
+      onCreateNewGoal={onOpenCreateModal}
