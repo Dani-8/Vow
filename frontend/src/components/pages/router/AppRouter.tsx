@@ -303,3 +303,12 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       findChallengeBySlugParam(privateChallenges, challengeParam) ||
       findChallengeBySlugParam(challenges, challengeParam) ||
       (selectedChallenge?.isPrivate ? selectedChallenge : null);
+
+    if (vaultChallenge) {
+      return (
+        <ChallengeDetailPage
+          challenge={vaultChallenge}
+          onBack={() => {
+            setSelectedChallenge(null);
+            navigate('/app/vault');
+          }}
