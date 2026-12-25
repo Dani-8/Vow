@@ -490,3 +490,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
     activeView === 'challenge-detail' ||
     (selectedChallenge && activeView === 'challenges' && location.pathname.startsWith('/app/challenges/'))
   ) {
+    const challengeParam = decodeURIComponent(location.pathname.replace('/app/challenges/', ''));
+    const currentChallenge =
+      findChallengeBySlugParam(challenges, challengeParam) ||
