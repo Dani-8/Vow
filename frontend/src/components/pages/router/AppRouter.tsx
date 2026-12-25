@@ -431,3 +431,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
     return (
       <FeedPage
         currentUser={user}
+        onNavigateToView={navigateToView}
