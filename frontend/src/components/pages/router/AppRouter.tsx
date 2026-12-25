@@ -478,3 +478,8 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       <TaskMapPage
         maps={taskMaps}
         tasks={tasks}
+        onOpenMap={onOpenTaskMap}
+        onCreateMap={onCreateTaskMap}
+        onUpdateMap={onUpdateTaskMap}
+        onDeleteMap={onDeleteTaskMap}
+      />
