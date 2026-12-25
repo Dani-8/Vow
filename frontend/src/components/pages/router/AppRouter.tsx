@@ -619,3 +619,4 @@ function FeedPostPageWrapper({
       post={currentPost}
       postId={postId}
       allPosts={posts}
+      onBack={onBack}
