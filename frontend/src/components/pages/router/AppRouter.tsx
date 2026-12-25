@@ -538,3 +538,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       <VaultPage
         hasPinSet={!!user?.hasPinSet}
         isVaultUnlocked={isPrivateUnlocked}
+        publicTasks={tasks}
+        privateTasks={privateTasks}
+        publicChallenges={challenges}
