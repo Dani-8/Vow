@@ -593,3 +593,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
 };
 
 // Clean internal wrapper connecting FeedPostPage with useFeedData
+function FeedPostPageWrapper({
