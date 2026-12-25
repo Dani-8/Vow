@@ -531,3 +531,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         onTogglePrivate={onToggleChallengePrivate}
       />
     );
+  }
+
+  if (activeView === 'private') {
