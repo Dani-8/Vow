@@ -389,3 +389,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       <TaskDetailPage
         task={currentTask}
         onBack={() => {
+          if (selectedTaskForDetail?.isPrivate || currentTask.isPrivate) {
+            navigate('/app/vault');
+          } else {
+            navigate('/app/tasks');
