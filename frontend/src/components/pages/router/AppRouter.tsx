@@ -474,3 +474,7 @@ export const AppRouter: React.FC<AppRouterProps> = ({
   }
 
   if (activeView === 'task-map' || activeView === 'task-map-canvas') {
+    return (
+      <TaskMapPage
+        maps={taskMaps}
+        tasks={tasks}
