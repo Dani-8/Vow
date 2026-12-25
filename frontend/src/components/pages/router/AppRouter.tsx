@@ -525,3 +525,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           setSelectedChallenge(ch);
           navigateToView('challenge-detail', getChallengeSlug(ch));
         }}
+        onCreateChallenge={onCreateChallenge}
+        onUpdateChallenge={onUpdateChallenge}
+        onDeleteChallenge={onDeleteChallenge}
