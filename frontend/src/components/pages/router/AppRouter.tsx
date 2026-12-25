@@ -317,3 +317,9 @@ export const AppRouter: React.FC<AppRouterProps> = ({
             await onDeleteChallenge(id);
             navigate('/app/vault');
           }}
+          onLogDay={onLogChallengeDay}
+          onDeleteLog={onDeleteChallengeLog}
+          onStartNextSprint={onStartNextSprint}
+          onCompleteSprint={onCompleteSprint}
+          onUpdateSprintRule={onUpdateSprintRule}
+        />
