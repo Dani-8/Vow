@@ -628,3 +628,4 @@ function FeedPostPageWrapper({
       onShare={handleShare}
       onSelectPost={(p) => onNavigateToView('feed-post', p.id)}
     />
+  );
