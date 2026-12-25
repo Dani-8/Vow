@@ -505,3 +505,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
             setSelectedChallenge(null);
             navigateToView(wasPrivate ? 'private' : 'challenges');
           }}
+          onUpdateChallenge={onUpdateChallenge}
+          onDeleteChallenge={onDeleteChallenge}
+          onLogDay={onLogChallengeDay}
