@@ -405,3 +405,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
           } else {
             navigate('/app/tasks');
           }
+        }}
