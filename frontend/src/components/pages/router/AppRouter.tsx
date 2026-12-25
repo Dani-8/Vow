@@ -422,3 +422,4 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         onViewTaskDetail={(t) => {
           setSelectedTaskForDetail(t);
           navigate(`/app/task/${getTaskSlug(t)}`);
+        }}
