@@ -499,3 +499,9 @@ export const AppRouter: React.FC<AppRouterProps> = ({
     if (currentChallenge) {
       return (
         <ChallengeDetailPage
+          challenge={currentChallenge}
+          onBack={() => {
+            const wasPrivate = currentChallenge.isPrivate;
+            setSelectedChallenge(null);
+            navigateToView(wasPrivate ? 'private' : 'challenges');
+          }}
