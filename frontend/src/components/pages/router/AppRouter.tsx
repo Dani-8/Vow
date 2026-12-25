@@ -259,3 +259,10 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       />
     );
   }
+
+  if (activeView === 'vault-challenge-detail') {
+    if (!isPrivateUnlocked) {
+      return (
+        <VaultPage
+          hasPinSet={!!user?.hasPinSet}
+   
