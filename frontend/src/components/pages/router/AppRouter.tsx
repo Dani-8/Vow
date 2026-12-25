@@ -620,3 +620,4 @@ function FeedPostPageWrapper({
       postId={postId}
       allPosts={posts}
       onBack={onBack}
+      isLiked={currentPost ? likedIds.includes(currentPost.id) : false}
