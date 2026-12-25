@@ -577,3 +577,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
       searchQuery={searchQuery}
       onSearchChange={setSearchQuery}
       activeFilter={filter}
+      onFilterChange={setFilter}
+      onToggleComplete={onToggleComplete}
+      onTogglePrivate={onTogglePrivate}
