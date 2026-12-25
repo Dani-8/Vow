@@ -419,3 +419,6 @@ export const AppRouter: React.FC<AppRouterProps> = ({
         onCheckInToday={onCheckInToday}
         onOpenCreateModal={onOpenCreateModal}
         onOpenAIAssist={onOpenAIAssist}
+        onViewTaskDetail={(t) => {
+          setSelectedTaskForDetail(t);
+          navigate(`/app/task/${getTaskSlug(t)}`);
