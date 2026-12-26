@@ -84,3 +84,4 @@ export const TasksPage: React.FC<TasksPageProps> = ({
         onOpenAIAssist={onOpenAIAssist}
         onEditTask={onEditTask}
         onDeleteTask={onDeleteTask}
+        onViewDetails={onViewDetails}
