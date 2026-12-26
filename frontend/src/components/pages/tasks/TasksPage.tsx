@@ -90,3 +90,4 @@ export const TasksPage: React.FC<TasksPageProps> = ({
 
       <HowTasksWorkModal
         isOpen={isGuideOpen}
+        onClose={() => setIsGuideOpen(false)}
