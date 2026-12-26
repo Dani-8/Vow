@@ -54,3 +54,10 @@ export const TaskGrid: React.FC<TaskGridProps> = ({
           : 'space-y-3'
       }
     >
+      {tasks.map((task) => (
+        <TaskCard
+          key={task._id}
+          task={task}
+          viewMode={viewMode}
+          onToggleComplete={onToggleComplete}
+          onTogglePrivate={onTogglePrivate}
