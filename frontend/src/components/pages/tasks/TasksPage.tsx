@@ -30,3 +30,14 @@ export const TasksPage: React.FC<TasksPageProps> = ({
   onFilterChange,
   onToggleComplete,
   onTogglePrivate,
+  onOpenAIAssist,
+  onEditTask,
+  onDeleteTask,
+  onViewDetails,
+  onCreateNewGoal,
+}) => {
+  const [viewMode, setViewMode] = usePersistedViewMode('vow_view_mode_tasks', 'grid');
+  const [isGuideOpen, setIsGuideOpen] = useState(false);
+
+  const sourceList = allTasks ?? tasks;
+
