@@ -83,3 +83,4 @@ export const TasksPage: React.FC<TasksPageProps> = ({
         onTogglePrivate={onTogglePrivate}
         onOpenAIAssist={onOpenAIAssist}
         onEditTask={onEditTask}
+        onDeleteTask={onDeleteTask}
