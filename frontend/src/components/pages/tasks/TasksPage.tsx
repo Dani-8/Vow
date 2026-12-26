@@ -41,3 +41,16 @@ export const TasksPage: React.FC<TasksPageProps> = ({
 
   const sourceList = allTasks ?? tasks;
 
+  const counts = useMemo(
+    () => ({
+      all: sourceList.length,
+      habits: sourceList.filter((t) => t.isHabit).length,
+      tasks: sourceList.filter((t) => !t.isHabit).length,
+      todo: sourceList.filter((t) => t.status !== 'completed').length,
+      completed: sourceList.filter((t) => t.status === 'completed').length,
+    }),
+    [sourceList]
+  );
+
+  const isTrulyEmpty = sourceList.length === 0;
+
