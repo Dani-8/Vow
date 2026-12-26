@@ -87,3 +87,4 @@ export const TasksPage: React.FC<TasksPageProps> = ({
         onViewDetails={onViewDetails}
         onCreateNewGoal={onCreateNewGoal}
       />
+
