@@ -75,3 +75,4 @@ export const TasksPage: React.FC<TasksPageProps> = ({
         searchQuery={searchQuery}
         activeFilter={activeFilter}
         viewMode={viewMode}
+        onClearFilters={() => {
