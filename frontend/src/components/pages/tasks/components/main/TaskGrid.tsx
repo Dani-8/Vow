@@ -13,4 +13,9 @@ interface TaskGridProps {
   onClearFilters?: () => void;
   onToggleComplete: (task: Task) => void;
   onTogglePrivate: (task: Task) => void;
-  onOpenAIAssist: (task: 
+  onOpenAIAssist: (task: Task) => void;
+  onEditTask: (task: Task) => void;
+  onDeleteTask: (task: Task) => void;
+  onViewDetails: (task: Task) => void;
+  onCreateNewGoal: () => void;
+}
