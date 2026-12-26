@@ -21,3 +21,12 @@ interface TasksPageProps {
   onCreateNewGoal: () => void;
 }
 
+export const TasksPage: React.FC<TasksPageProps> = ({
+  tasks,
+  allTasks,
+  searchQuery,
+  onSearchChange,
+  activeFilter,
+  onFilterChange,
+  onToggleComplete,
+  onTogglePrivate,
