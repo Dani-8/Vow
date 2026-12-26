@@ -76,3 +76,5 @@ export const TasksPage: React.FC<TasksPageProps> = ({
         activeFilter={activeFilter}
         viewMode={viewMode}
         onClearFilters={() => {
+          onSearchChange('');
+          onFilterChange('all');
