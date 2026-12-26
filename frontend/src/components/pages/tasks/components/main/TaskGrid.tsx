@@ -34,3 +34,10 @@ export const TaskGrid: React.FC<TaskGridProps> = ({
   onViewDetails,
   onCreateNewGoal,
 }) => {
+  if (tasks.length === 0) {
+    return (
+      <TasksEmptyState
+        isFiltered={Boolean(searchQuery.trim()) || activeFilter !== 'all'}
+        searchQuery={searchQuery}
+        activeFilter={activeFilter}
+        onClearFilters={onClearFilters}
