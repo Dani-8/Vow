@@ -4,3 +4,10 @@ import { usePersistedViewMode } from '../../../hooks/usePersistedViewMode';
 import { TaskControlsBar, FilterCategory } from './components/main/TaskControlsBar';
 import { TaskGrid } from './components/main/TaskGrid';
 import { HowTasksWorkModal } from './components/main/HowTasksWorkModal';
+
+interface TasksPageProps {
+  tasks: Task[];
+  allTasks?: Task[];
+  searchQuery: string;
+  onSearchChange: (query: string) => void;
+  activeFilter: FilterCategory;
