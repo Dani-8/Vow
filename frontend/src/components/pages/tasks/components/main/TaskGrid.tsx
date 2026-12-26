@@ -67,3 +67,4 @@ export const TaskGrid: React.FC<TaskGridProps> = ({
           onViewDetails={onViewDetails}
         />
       ))}
+    </div>
