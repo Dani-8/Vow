@@ -41,3 +41,8 @@ export const TaskGrid: React.FC<TaskGridProps> = ({
         searchQuery={searchQuery}
         activeFilter={activeFilter}
         onClearFilters={onClearFilters}
+        onCreateNewGoal={onCreateNewGoal}
+      />
+    );
+  }
+
