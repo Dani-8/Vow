@@ -73,3 +73,4 @@ export const TasksPage: React.FC<TasksPageProps> = ({
       <TaskGrid
         tasks={tasks}
         searchQuery={searchQuery}
+        activeFilter={activeFilter}
