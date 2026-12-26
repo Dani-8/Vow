@@ -93,3 +93,4 @@ export const TasksPage: React.FC<TasksPageProps> = ({
         onClose={() => setIsGuideOpen(false)}
       />
     </div>
+  );
