@@ -78,3 +78,4 @@ export const TasksPage: React.FC<TasksPageProps> = ({
         onClearFilters={() => {
           onSearchChange('');
           onFilterChange('all');
+        }}
