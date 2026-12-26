@@ -46,3 +46,7 @@ export const TaskGrid: React.FC<TaskGridProps> = ({
     );
   }
 
+  return (
+    <div
+      className={
+        viewMode === 'grid'
