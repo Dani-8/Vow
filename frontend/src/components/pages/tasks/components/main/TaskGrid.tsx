@@ -6,3 +6,11 @@ import { TasksEmptyState } from './TasksEmptyState';
 import { FilterCategory } from './TaskControlsBar';
 
 interface TaskGridProps {
+  tasks: Task[];
+  searchQuery: string;
+  activeFilter?: FilterCategory;
+  viewMode?: ViewMode;
+  onClearFilters?: () => void;
+  onToggleComplete: (task: Task) => void;
+  onTogglePrivate: (task: Task) => void;
+  onOpenAIAssist: (task: 
