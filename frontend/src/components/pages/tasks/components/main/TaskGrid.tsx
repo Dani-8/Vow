@@ -68,3 +68,4 @@ export const TaskGrid: React.FC<TaskGridProps> = ({
         />
       ))}
     </div>
+  );
