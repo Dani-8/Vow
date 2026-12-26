@@ -71,3 +71,4 @@ export const TasksPage: React.FC<TasksPageProps> = ({
       )}
 
       <TaskGrid
+        tasks={tasks}
