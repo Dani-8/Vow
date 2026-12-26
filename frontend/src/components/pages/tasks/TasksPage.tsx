@@ -70,3 +70,4 @@ export const TasksPage: React.FC<TasksPageProps> = ({
         />
       )}
 
+      <TaskGrid
