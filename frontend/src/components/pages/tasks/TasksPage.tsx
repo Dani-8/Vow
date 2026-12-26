@@ -88,3 +88,4 @@ export const TasksPage: React.FC<TasksPageProps> = ({
         onCreateNewGoal={onCreateNewGoal}
       />
 
+      <HowTasksWorkModal
