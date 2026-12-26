@@ -79,3 +79,4 @@ export const TasksPage: React.FC<TasksPageProps> = ({
           onSearchChange('');
           onFilterChange('all');
         }}
+        onToggleComplete={onToggleComplete}
