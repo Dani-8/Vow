@@ -27,3 +27,10 @@ export const TaskGrid: React.FC<TaskGridProps> = ({
   viewMode = 'grid',
   onClearFilters,
   onToggleComplete,
+  onTogglePrivate,
+  onOpenAIAssist,
+  onEditTask,
+  onDeleteTask,
+  onViewDetails,
+  onCreateNewGoal,
+}) => {
