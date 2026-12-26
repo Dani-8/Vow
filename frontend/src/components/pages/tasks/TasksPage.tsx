@@ -1,11 +1,9 @@
 import React, { useState, useMemo } from 'react';
-import { Unlock } from 'lucide-react';
 import { Task } from '../../../types';
 import { usePersistedViewMode } from '../../../hooks/usePersistedViewMode';
 import { TaskControlsBar, FilterCategory } from './components/main/TaskControlsBar';
 import { TaskGrid } from './components/main/TaskGrid';
 import { HowTasksWorkModal } from './components/main/HowTasksWorkModal';
-import { LockedVaultCard } from '../../dashboard/LockedVaultCard';
 
 interface TasksPageProps {
     tasks: Task[];
@@ -21,10 +19,6 @@ interface TasksPageProps {
     onDeleteTask: (task: Task) => void;
     onViewDetails: (task: Task) => void;
     onCreateNewGoal: () => void;
-    isVaultView?: boolean;
-    isVaultUnlocked?: boolean;
-    onOpenPinModal?: () => void;
-    onLockVault?: () => void;
 }
 
 export const TasksPage: React.FC<TasksPageProps> = ({
@@ -41,10 +35,6 @@ export const TasksPage: React.FC<TasksPageProps> = ({
     onDeleteTask,
     onViewDetails,
     onCreateNewGoal,
-    isVaultView = false,
-    isVaultUnlocked = false,
-    onOpenPinModal,
-    onLockVault,
 }) => {
     const [viewMode, setViewMode] = usePersistedViewMode('vow_view_mode_tasks', 'grid');
     const [isGuideOpen, setIsGuideOpen] = useState(false);
@@ -61,10 +51,6 @@ export const TasksPage: React.FC<TasksPageProps> = ({
         }),
         [sourceList]
     );
-
-    if (isVaultView && !isVaultUnlocked) {
-        return <LockedVaultCard onEnterPin={onOpenPinModal || (() => { })} />;
-    }
 
     const isTrulyEmpty = sourceList.length === 0;
 
@@ -84,36 +70,11 @@ export const TasksPage: React.FC<TasksPageProps> = ({
                 />
             )}
 
-            {isVaultView && (
-                <div className="neu-badge p-4 rounded-2xl flex items-center justify-between border border-purple-200">
-                    <div className="flex items-center space-x-3">
-                        <Unlock className="w-5 h-5 text-purple-600" />
-                        <div>
-                            <h3 className="text-sm font-extrabold text-[#1a1c35]">
-                                Growth Vault Unlocked
-                            </h3>
-                            <p className="text-xs text-[#717699]">
-                                Confidential personal habits and growth targets
-                            </p>
-                        </div>
-                    </div>
-                    {onLockVault && (
-                        <button
-                            onClick={onLockVault}
-                            className="neu-button px-3 py-1.5 rounded-xl text-xs font-bold text-[#717699] hover:text-purple-600"
-                        >
-                            Lock Vault
-                        </button>
-                    )}
-                </div>
-            )}
-
             <TaskGrid
                 tasks={tasks}
                 searchQuery={searchQuery}
                 activeFilter={activeFilter}
                 viewMode={viewMode}
-                isVaultView={isVaultView}
                 onClearFilters={() => {
                     onSearchChange('');
                     onFilterChange('all');
