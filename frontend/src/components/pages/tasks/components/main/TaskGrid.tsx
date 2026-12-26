@@ -19,3 +19,11 @@ interface TaskGridProps {
   onViewDetails: (task: Task) => void;
   onCreateNewGoal: () => void;
 }
+
+export const TaskGrid: React.FC<TaskGridProps> = ({
+  tasks,
+  searchQuery,
+  activeFilter = 'all',
+  viewMode = 'grid',
+  onClearFilters,
+  onToggleComplete,
