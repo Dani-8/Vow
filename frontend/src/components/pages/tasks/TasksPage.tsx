@@ -1,3 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { Task } from '../../../types';
 import { usePersistedViewMode } from '../../../hooks/usePersistedViewMode';
+import { TaskControlsBar, FilterCategory } from './components/main/TaskControlsBar';
+import { TaskGrid } from './components/main/TaskGrid';
+import { HowTasksWorkModal } from './components/main/HowTasksWorkModal';
