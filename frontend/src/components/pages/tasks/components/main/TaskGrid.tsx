@@ -64,3 +64,4 @@ export const TaskGrid: React.FC<TaskGridProps> = ({
           onOpenAIAssist={onOpenAIAssist}
           onEditTask={onEditTask}
           onDeleteTask={onDeleteTask}
+          onViewDetails={onViewDetails}
