@@ -81,3 +81,4 @@ export const TasksPage: React.FC<TasksPageProps> = ({
         }}
         onToggleComplete={onToggleComplete}
         onTogglePrivate={onTogglePrivate}
+        onOpenAIAssist={onOpenAIAssist}
