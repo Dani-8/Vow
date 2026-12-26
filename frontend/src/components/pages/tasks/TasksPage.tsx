@@ -80,3 +80,4 @@ export const TasksPage: React.FC<TasksPageProps> = ({
           onFilterChange('all');
         }}
         onToggleComplete={onToggleComplete}
+        onTogglePrivate={onTogglePrivate}
