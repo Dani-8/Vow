@@ -61,3 +61,6 @@ export const TaskGrid: React.FC<TaskGridProps> = ({
           viewMode={viewMode}
           onToggleComplete={onToggleComplete}
           onTogglePrivate={onTogglePrivate}
+          onOpenAIAssist={onOpenAIAssist}
+          onEditTask={onEditTask}
+          onDeleteTask={onDeleteTask}
