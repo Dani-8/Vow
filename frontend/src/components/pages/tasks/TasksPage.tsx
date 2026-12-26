@@ -54,3 +54,19 @@ export const TasksPage: React.FC<TasksPageProps> = ({
 
   const isTrulyEmpty = sourceList.length === 0;
 
+  return (
+    <div className="space-y-6 animate-in fade-in duration-300">
+      {!isTrulyEmpty && (
+        <TaskControlsBar
+          searchQuery={searchQuery}
+          onSearchChange={onSearchChange}
+          activeFilter={activeFilter}
+          onFilterChange={onFilterChange}
+          counts={counts}
+          viewMode={viewMode}
+          onViewModeChange={setViewMode}
+          onOpenGuide={() => setIsGuideOpen(true)}
+          onCreateNewGoal={onCreateNewGoal}
+        />
+      )}
+
