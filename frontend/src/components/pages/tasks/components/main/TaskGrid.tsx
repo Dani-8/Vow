@@ -66,3 +66,4 @@ export const TaskGrid: React.FC<TaskGridProps> = ({
           onDeleteTask={onDeleteTask}
           onViewDetails={onViewDetails}
         />
+      ))}
