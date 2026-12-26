@@ -11,3 +11,9 @@ interface TasksPageProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;
   activeFilter: FilterCategory;
+  onFilterChange: (filter: FilterCategory) => void;
+  onToggleComplete: (task: Task) => void;
+  onTogglePrivate: (task: Task) => void;
+  onOpenAIAssist: (task: Task) => void;
+  onEditTask: (task: Task) => void;
+  onDeleteTask: (task: Task) => void;
