@@ -1,6 +1,5 @@
 import React from 'react';
 import { Lock } from 'lucide-react';
-        <Lock className="w-8 h-8" />
       </div>
 
       <h3 className="text-xl font-extrabold text-[#1a1c35]">
