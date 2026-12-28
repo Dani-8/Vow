@@ -1,6 +1,5 @@
 import React from 'react';
 import { Lock } from 'lucide-react';
-      <h3 className="text-xl font-extrabold text-[#1a1c35]">
         Personal Growth Vault Locked
       </h3>
 
