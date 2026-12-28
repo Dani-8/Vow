@@ -1,6 +1,5 @@
 import React from 'react';
 import { Lock } from 'lucide-react';
-  onEnterPin: () => void;
 }
 
 export const LockedVaultCard: React.FC<LockedVaultCardProps> = ({ onEnterPin }) => {
