@@ -1,6 +1,5 @@
 import React from 'react';
 import { Lock } from 'lucide-react';
-        Personal Growth Vault Locked
       </h3>
 
       <p className="text-xs text-[#717699] mt-2 leading-relaxed">
