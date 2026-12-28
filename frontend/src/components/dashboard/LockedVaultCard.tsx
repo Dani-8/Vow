@@ -1,6 +1,5 @@
 import React from 'react';
 import { Lock } from 'lucide-react';
-
 export const LockedVaultCard: React.FC<LockedVaultCardProps> = ({ onEnterPin }) => {
   return (
     <div className="neu-card p-12 text-center max-w-md mx-auto my-8">
