@@ -1,4 +1,3 @@
-      </p>
 
       <button
         onClick={onEnterPin}
