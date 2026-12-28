@@ -1,6 +1,5 @@
 import React from 'react';
 import { Lock } from 'lucide-react';
-      </h3>
 
       <p className="text-xs text-[#717699] mt-2 leading-relaxed">
         This area is protected by your independent secondary PIN for private goals.
