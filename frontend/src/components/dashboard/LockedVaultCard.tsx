@@ -1,6 +1,5 @@
 import React from 'react';
 import { Lock } from 'lucide-react';
-
 interface LockedVaultCardProps {
   onEnterPin: () => void;
 }
