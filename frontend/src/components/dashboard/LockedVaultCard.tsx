@@ -1,4 +1,3 @@
-        className="mt-6 neu-button-primary px-6 py-2.5 rounded-xl text-sm font-bold"
       >
         Enter Vault PIN
       </button>
