@@ -1,6 +1,5 @@
 import React from 'react';
 import { Lock } from 'lucide-react';
-  return (
     <div className="neu-card p-12 text-center max-w-md mx-auto my-8">
       <div className="w-16 h-16 rounded-3xl neu-button flex items-center justify-center text-purple-600 bg-purple-50 mx-auto mb-4">
         <Lock className="w-8 h-8" />
