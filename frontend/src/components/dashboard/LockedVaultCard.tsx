@@ -1,6 +1,5 @@
 import React from 'react';
 import { Lock } from 'lucide-react';
-        This area is protected by your independent secondary PIN for private goals.
       </p>
 
       <button
