@@ -73,3 +73,8 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
                         <div className="w-48 h-48 rounded-full border border-dashed border-[#549acb]/30 animate-pulse" />
                     </div>
 
+                    <div className="relative w-full h-full flex items-center justify-center">
+                        {/* Center Node */}
+                        <div className="w-16 h-16 rounded-2xl neu-button bg-[#549acb] text-white flex items-center justify-center shadow-lg z-10">
+                            <CheckSquare className="w-8 h-8" />
+                        </div>
