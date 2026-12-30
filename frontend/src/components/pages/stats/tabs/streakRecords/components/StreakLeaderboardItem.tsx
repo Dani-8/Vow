@@ -46,3 +46,8 @@ export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ ta
                         )}
                         {subProgress.total > 0 && (
                             <span className="text-[10px] font-bold text-[#549acb] flex items-center space-x-1">
+                                <span>{subProgress.completed}/{subProgress.total} Subtasks ({subProgress.percent}%)</span>
+                            </span>
+                        )}
+                    </div>
+                </div>
