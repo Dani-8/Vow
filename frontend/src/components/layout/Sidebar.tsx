@@ -26,4 +26,11 @@ interface SidebarProps {
     onNavigate: (view: 'home' | 'feed' | 'landing' | 'visible' | 'private' | 'stats' | 'auth' | 'task-map' | 'challenges') => void;
     user: User | null;
     isPrivateUnlocked: boolean;
-    stats
+    stats: MasterStreakStats | null;
+    onOpenCreateModal: () => void;
+    onOpenAuthModal: () => void;
+    onOpenProfileModal?: () => void;
+    onOpenPinModal: () => void;
+    onLogout: () => void;
+    onBypassAuth?: () => void;
+}
