@@ -113,3 +113,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
         transitionDelay: '0ms',
     });
 
+    const compactLabelTransition = (_isCollapsed: boolean): React.CSSProperties => ({
+        transitionProperty: 'max-width, opacity, transform',
+        transitionDuration: '300ms',
+        transitionTimingFunction: 'ease-in-out',
+        transitionDelay: '0ms',
+    });
+
