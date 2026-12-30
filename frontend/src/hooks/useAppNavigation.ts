@@ -89,3 +89,11 @@ export function useAppNavigation() {
                     navigate('/app/challenges');
                 }
                 break;
+            case 'task-detail':
+                if (param) {
+                    navigate(`/app/task/${param}`);
+                } else {
+                    navigate('/app/tasks');
+                }
+                break;
+        }
