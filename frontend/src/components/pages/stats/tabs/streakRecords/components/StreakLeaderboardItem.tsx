@@ -87,3 +87,6 @@ export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ ta
                         <span>Best: {bestStreak} Days</span>
                     </span>
                 </div>
+            </div>
+        </div>
+    );
