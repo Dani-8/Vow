@@ -23,3 +23,7 @@ export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ ta
                 <span className="w-6 text-center text-xs font-black text-[#717699] shrink-0">
                     #{rank}
                 </span>
+
+                <div className="w-10 h-10 rounded-2xl neu-button flex items-center justify-center text-[#549acb] bg-[#E0E5EC] shrink-0">
+                    <Icon className="w-5 h-5" />
+                </div>
