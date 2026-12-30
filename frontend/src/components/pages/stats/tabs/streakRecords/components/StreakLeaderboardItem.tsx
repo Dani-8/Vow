@@ -35,3 +35,7 @@ export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ ta
                         </h4>
                     </div>
 
+                    <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                        <span className="text-[11px] font-bold text-[#717699]">
+                            {task.isHabit ? 'Daily Habit' : 'Single Goal'}
+                        </span>
