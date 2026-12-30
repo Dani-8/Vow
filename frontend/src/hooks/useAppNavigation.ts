@@ -105,3 +105,4 @@ export function useAppNavigation() {
         location,
         navigate,
     };
+}
