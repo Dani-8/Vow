@@ -66,3 +66,5 @@ export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ ta
                             <span>Pending</span>
                         </span>
                     )}
+                </div>
+
