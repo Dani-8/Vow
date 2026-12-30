@@ -53,3 +53,8 @@ export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ ta
                 </div>
             </div>
 
+            <div className="flex items-center justify-between sm:justify-end w-full sm:w-auto space-x-4 shrink-0 pl-9 sm:pl-0">
+                <div className="flex items-center space-x-1.5">
+                    {isDoneToday ? (
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-black text-emerald-700 bg-emerald-500/15 border border-emerald-500/30 flex items-center space-x-1">
+                            <CheckCircle2 className="w-3 h-3 text-emerald-600" />
