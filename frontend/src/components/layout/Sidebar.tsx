@@ -88,3 +88,15 @@ const NAV_ITEMS: NavItemConfig[] = [
     },
 ];
 
+export const Sidebar: React.FC<SidebarProps> = ({
+    collapsed,
+    onToggleCollapse,
+    activeView,
+    onNavigate,
+    user,
+    isPrivateUnlocked,
+    stats,
+    onOpenCreateModal,
+    onOpenAuthModal,
+    onOpenProfileModal,
+    onOpenPinModal,
