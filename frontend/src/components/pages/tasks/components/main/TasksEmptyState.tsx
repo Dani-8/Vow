@@ -29,3 +29,18 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
         return (
             <div className="neu-card p-10 sm:p-14 bg-[#E0E5EC] flex flex-col items-center justify-center text-center space-y-4 animate-in fade-in duration-300">
                 <div className="w-16 h-16 rounded-2xl neu-inset flex items-center justify-center text-[#549acb] bg-sky-50/60 shadow-inner">
+         <Search className="w-8 h-8 text-[#549acb]" />
+        </div>
+        <div className="space-y-1.5 max-w-md">
+          <h3 className="text-lg font-black text-[#1a1c35]">
+            {searchQuery
+              ? 'No Matching Goals Found'
+              : `No ${activeFilter === 'habits' ? 'Habits' : activeFilter === 'tasks' ? 'Tasks' : activeFilter === 'completed' ? 'Completed Goals' : 'To-Do Goals'} Yet`}
+          </h3>
+          <p className="text-xs font-medium text-[#717699] leading-relaxed">
+            {searchQuery
+              ? `Nothing matched "${searchQuery}". Try another keyword or reset your filters.`
+              : 'Nothing matches this filter right now. Switch back to all goals or create a new one.'}
+          </p>
+        </div>
+ 
