@@ -13,4 +13,10 @@ import {
     User as UserIcon,
     ShieldCheck,
     LogIn,
-    LogOu
+    LogOut,
+    Flame,
+    Sparkles,
+} from 'lucide-react';
+import { User, MasterStreakStats, ActiveView } from '../../types';
+
+interface
