@@ -41,3 +41,8 @@ interface NavItemConfig {
     icon: React.ComponentType<{ className?: string }>;
     activeViews: ActiveView[];
     activeClass: string;
+}
+
+const NAV_ITEMS: NavItemConfig[] = [
+    {
+        id: 'home',
