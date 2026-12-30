@@ -118,3 +118,9 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
                         Create your first task or daily habit with sub-tasks, sticky notes, priority levels, and streak tracking.
                     </p>
                 </div>
+
+        <div className="flex flex-col items-center space-y-4 pt-2">
+          <button
+            onClick={onCreateNewGoal}
+            className="neu-button-primary px-8 py-3.5 rounded-2xl font-extrabold text-xs text-white shadow-xl flex items-center space-x-2 hover:scale-105 transition-transform"
+          >
