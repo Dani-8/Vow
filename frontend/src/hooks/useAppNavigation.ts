@@ -51,3 +51,13 @@ export function useAppNavigation() {
             case 'visible':
                 navigate('/app/tasks');
                 break;
+            case 'private':
+                navigate('/app/vault');
+                break;
+            case 'vault-task-detail':
+                if (param) {
+                    navigate(`/app/vault/task/${param}`);
+                } else {
+                    navigate('/app/vault');
+                }
+                break;
