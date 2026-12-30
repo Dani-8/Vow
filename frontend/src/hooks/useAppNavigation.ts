@@ -35,3 +35,11 @@ export function useAppNavigation() {
             case 'feed':
                 navigate('/app/feed');
                 break;
+            case 'feed-post':
+                if (param) {
+                    navigate(`/app/feed/${param}`);
+                } else {
+                    navigate('/app/feed');
+                }
+                break;
+            case 'landing':
