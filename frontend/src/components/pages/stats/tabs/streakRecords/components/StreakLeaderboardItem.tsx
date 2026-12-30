@@ -39,3 +39,10 @@ export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ ta
                         <span className="text-[11px] font-bold text-[#717699]">
                             {task.isHabit ? 'Daily Habit' : 'Single Goal'}
                         </span>
+                        {task.category && (
+                            <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full neu-inset text-[#44476A]">
+                                {task.category}
+                            </span>
+                        )}
+                        {subProgress.total > 0 && (
+                            <span className="text-[10px] font-bold text-[#549acb] flex items-center space-x-1">
