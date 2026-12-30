@@ -52,3 +52,9 @@ const NAV_ITEMS: NavItemConfig[] = [
         activeClass: 'neu-inset text-[#549acb]',
     },
     {
+        id: 'feed',
+        label: 'Mindset Feed',
+        icon: Sparkles,
+        activeViews: ['feed'],
+        activeClass: 'neu-inset text-[#549acb]',
+    },
