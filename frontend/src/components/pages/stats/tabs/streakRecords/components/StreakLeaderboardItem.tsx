@@ -27,3 +27,8 @@ export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ ta
                 <div className="w-10 h-10 rounded-2xl neu-button flex items-center justify-center text-[#549acb] bg-[#E0E5EC] shrink-0">
                     <Icon className="w-5 h-5" />
                 </div>
+
+                <div className="min-w-0 flex-1">
+                    <div className="flex items-center space-x-2">
+                        <h4 className="font-extrabold text-sm text-[#1a1c35] truncate">
+                            {task.title}
