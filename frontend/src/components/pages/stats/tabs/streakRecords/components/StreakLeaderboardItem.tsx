@@ -77,3 +77,8 @@ export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ ta
                             <span>{curStreak}d Streak</span>
                         </span>
                         {isRecordMatched && (
+                            <span className="px-1.5 py-0.2 rounded-md bg-amber-500/20 text-amber-600 text-[9px] font-black uppercase">
+                                Record!
+                            </span>
+                        )}
+                    </div>
