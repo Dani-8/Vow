@@ -37,6 +37,10 @@ export const Header: React.FC<HeaderProps> = ({
                 return 'Tasks & Habits';
             case 'private':
                 return 'Growth Vault (PIN Safeguarded)';
+            case 'vault-task-detail':
+                return 'Growth Vault • Task Workspace';
+            case 'vault-challenge-detail':
+                return 'Growth Vault • Challenge Workspace';
             case 'stats':
                 return 'Progress & Insights';
             case 'task-detail':

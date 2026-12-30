@@ -9,7 +9,9 @@ export function useAppNavigation() {
     // Map URL pathname to current ActiveView
     const getActiveViewFromPath = useCallback((path: string): ActiveView => {
         if (path === '/auth') return 'auth';
-        if (path === '/app/vault') return 'private';
+        if (path.startsWith('/app/vault/task/')) return 'vault-task-detail';
+        if (path.startsWith('/app/vault/challenge/')) return 'vault-challenge-detail';
+        if (path === '/app/vault' || path.startsWith('/app/vault')) return 'private';
         if (path === '/app/stats') return 'stats';
         if (path.startsWith('/app/feed/') && path !== '/app/feed') return 'feed-post';
         if (path === '/app/feed' || path.startsWith('/app/feed')) return 'feed';
@@ -51,6 +53,20 @@ export function useAppNavigation() {
                 break;
             case 'private':
                 navigate('/app/vault');
+                break;
+            case 'vault-task-detail':
+                if (param) {
+                    navigate(`/app/vault/task/${param}`);
+                } else {
+                    navigate('/app/vault');
+                }
+                break;
+            case 'vault-challenge-detail':
+                if (param) {
+                    navigate(`/app/vault/challenge/${param}`);
+                } else {
+                    navigate('/app/vault');
+                }
                 break;
             case 'stats':
                 navigate('/app/stats');
