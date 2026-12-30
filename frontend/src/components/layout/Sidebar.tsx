@@ -58,3 +58,10 @@ const NAV_ITEMS: NavItemConfig[] = [
         activeViews: ['feed'],
         activeClass: 'neu-inset text-[#549acb]',
     },
+    {
+        id: 'visible',
+        label: 'Tasks & Habits',
+        icon: CheckSquare,
+        activeViews: ['visible', 'task-detail'],
+        activeClass: 'neu-inset text-[#549acb]',
+    },
