@@ -43,13 +43,13 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
                             : 'Nothing matches this filter right now. Switch back to all goals or create a new one.'}
                     </p>
                 </div>
-       <div className="flex items-center space-x-3 pt-1">
-          {onClearFilters && (
-            <button
-              onClick={onClearFilters}
-              className="neu-button px-5 py-2 rounded-xl font-bold text-xs text-[#549acb] hover:text-[#1a1c35] transition-all"
-            >
-              Reset Filters
-            </button>
-          )}
-          <button
+                <div className="flex items-center space-x-3 pt-1">
+                    {onClearFilters && (
+                        <button
+                            onClick={onClearFilters}
+                            className="neu-button px-5 py-2 rounded-xl font-bold text-xs text-[#549acb] hover:text-[#1a1c35] transition-all"
+                        >
+                            Reset Filters
+                        </button>
+                    )}
+                    <button
