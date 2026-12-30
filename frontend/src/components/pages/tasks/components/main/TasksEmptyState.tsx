@@ -56,3 +56,11 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
                         onClick={onCreateNewGoal}
                         className="neu-button-primary px-5 py-2 rounded-xl font-bold text-xs text-white flex items-center space-x-1.5 shadow-md hover:scale-105 transition-transform"
                     >
+            <Plus className="w-4 h-4" />
+            <span>Create Goal</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
