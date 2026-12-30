@@ -79,3 +79,13 @@ export function useAppNavigation() {
                     navigate('/app/map');
                 }
                 break;
+            case 'challenges':
+                navigate('/app/challenges');
+                break;
+            case 'challenge-detail':
+                if (param) {
+                    navigate(`/app/challenges/${param}`);
+                } else {
+                    navigate('/app/challenges');
+                }
+                break;
