@@ -27,3 +27,11 @@ export function useAppNavigation() {
 
     const activeView = getActiveViewFromPath(location.pathname);
 
+    const navigateToView = useCallback((view: ActiveView, param?: string) => {
+        switch (view) {
+            case 'home':
+                navigate('/app');
+                break;
+            case 'feed':
+                navigate('/app/feed');
+                break;
