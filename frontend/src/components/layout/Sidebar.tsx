@@ -103,6 +103,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
     onLogout,
     onBypassAuth,
 }) => {
+    const sidebarLabelTransition = (_isCollapsed: boolean): React.CSSProperties => ({
+        width: _isCollapsed ? 0 : 'calc(100% - 2.5rem)',
+        opacity: _isCollapsed ? 0 : 1,
+        overflow: 'hidden',
+        transitionProperty: 'width, opacity',
+        transitionDuration: '300ms',
+        transitionTimingFunction: 'ease-in-out',
+        transitionDelay: '0ms',
+    });
+
+    const compactLabelTransition = (_isCollapsed: boolean): React.CSSProperties => ({
+        transitionProperty: 'max-width, opacity, transform',
+        transitionDuration: '300ms',
+        transitionTimingFunction: 'ease-in-out',
+        transitionDelay: '0ms',
+    });
+
     return (
         <aside
             className={`neu-card flex flex-col justify-between py-6 transition-all duration-300 z-30 shrink-0 sticky top-4 h-[calc(100vh-2rem)] ${collapsed ? 'w-20 px-3' : 'w-64 px-5'
@@ -158,13 +175,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         }
                         onOpenCreateModal();
                     }}
-                    className={`w-full py-3 rounded-2xl neu-button-primary font-bold text-xs flex items-center justify-center space-x-2 transition-all duration-300 ${collapsed ? 'px-0' : 'px-4'
+                    className={`w-full py-3 rounded-2xl neu-button-primary font-bold text-xs flex items-center justify-center transition-all duration-300 ${collapsed ? 'gap-0 px-0' : 'gap-2 px-4'
                         }`}
                     title="Create New Goal / Habit"
                 >
                     <Plus className="w-4 h-4 shrink-0" />
                     <span
-                        className={`whitespace-nowrap overflow-hidden transition-all duration-300 ${collapsed ? 'opacity-0 max-w-0' : 'opacity-100 max-w-[120px]'
+                        style={compactLabelTransition(collapsed)}
+                        className={`whitespace-nowrap overflow-hidden ${collapsed ? 'opacity-0 max-w-0' : 'opacity-100 max-w-[120px]'
                             }`}
                     >
                         New Goal
@@ -180,18 +198,23 @@ export const Sidebar: React.FC<SidebarProps> = ({
                             <button
                                 key={item.id}
                                 onClick={() => onNavigate(item.id)}
-                                className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl font-bold text-xs transition-all ${isActive
-                                    ? item.activeClass
-                                    : 'text-[#717699] hover:text-[#1a1c35] neu-button border-none bg-transparent shadow-none'
-                                    }`}
-                            >
-                                <Icon className="w-4 h-4 shrink-0" />
-                                <span
-                                    className={`whitespace-nowrap overflow-hidden transition-all duration-300 ${collapsed ? 'opacity-0 max-w-0' : 'opacity-100 max-w-[150px]'
+                                className={`relative w-full py-2.5 rounded-xl font-bold text-xs text-left transition-all ${isActive
+                                        ? item.activeClass
+                                        : 'text-[#717699] hover:text-[#1a1c35] neu-button border-none bg-transparent shadow-none'
                                         }`}
+                            >
+                                <Icon
+                                    className={`absolute top-1/2 w-4 h-4 shrink-0 transition-[left,transform] duration-300 ease-in-out ${collapsed
+                                        ? 'left-1/2 -translate-x-1/2 -translate-y-1/2'
+                                        : 'left-3 translate-x-0 -translate-y-1/2'
+                                        }`}
+                                />
+                                <div
+                                    style={sidebarLabelTransition(collapsed)}
+                                    className="ml-10 whitespace-nowrap"
                                 >
-                                    {item.label}
-                                </span>
+                                    <span className="block whitespace-nowrap">{item.label}</span>
+                                </div>
                             </button>
                         );
                     })}
@@ -204,23 +227,33 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                 onNavigate('private');
                             }
                         }}
-                        className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl font-bold text-xs transition-all ${['private', 'vault-task-detail', 'vault-challenge-detail'].includes(activeView)
+                        className={`relative w-full py-2.5 rounded-xl font-bold text-xs text-left transition-all ${['private', 'vault-task-detail', 'vault-challenge-detail'].includes(activeView)
                             ? 'neu-inset text-purple-600'
                             : 'text-[#717699] hover:text-[#1a1c35] neu-button border-none bg-transparent shadow-none'
                             }`}
                     >
                         {isPrivateUnlocked ? (
-                            <Unlock className="w-4 h-4 shrink-0" />
+                            <Unlock
+                                className={`absolute top-1/2 w-4 h-4 shrink-0 transition-[left,transform] duration-300 ease-in-out ${collapsed
+                                    ? 'left-1/2 -translate-x-1/2 -translate-y-1/2'
+                                    : 'left-3 translate-x-0 -translate-y-1/2'
+                                    }`}
+                            />
                         ) : (
-                            <Lock className="w-4 h-4 shrink-0" />
+                            <Lock
+                                className={`absolute top-1/2 w-4 h-4 shrink-0 transition-[left,transform] duration-300 ease-in-out ${collapsed
+                                    ? 'left-1/2 -translate-x-1/2 -translate-y-1/2'
+                                    : 'left-3 translate-x-0 -translate-y-1/2'
+                                    }`}
+                            />
                         )}
                         <div
-                            className={`flex items-center justify-between flex-1 min-w-0 whitespace-nowrap overflow-hidden transition-all duration-300 ${collapsed ? 'opacity-0 max-w-0' : 'opacity-100 max-w-[150px]'
-                                }`}
+                            style={sidebarLabelTransition(collapsed)}
+                            className="ml-10 flex items-center justify-between whitespace-nowrap"
                         >
                             <span className="truncate">Growth Vault</span>
                             <span
-                                className={`text-[9px] px-1.5 py-0.5 rounded neu-inset font-bold ml-2 shrink-0 ${activeView === 'private' ? 'text-purple-600' : 'text-[#717699]'
+                                className={`text-[9px] px-1.5 py-0.5 rounded neu-inset font-bold ml-2 shrink-0 ${['private', 'vault-task-detail', 'vault-challenge-detail'].includes(activeView) ? 'text-purple-600' : 'text-[#717699]'
                                     }`}
                             >
                                 {isPrivateUnlocked ? 'OPEN' : 'PIN'}
@@ -257,14 +290,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                             <button
                                 type="button"
                                 onClick={onOpenProfileModal}
-                                className="flex items-center space-x-2 min-w-0 text-left hover:opacity-80 transition-opacity cursor-pointer group"
+                                className={`flex items-center min-w-0 text-left hover:opacity-80 transition-opacity cursor-pointer group ${collapsed ? 'gap-0' : 'gap-2'
+                                    }`}
                                 title="View Profile & Recovery Key"
                             >
                                 <div className="w-8 h-8 rounded-xl neu-button flex items-center justify-center text-[#549acb] font-black text-xs shrink-0 group-hover:scale-105 transition-transform">
                                     {user.name.slice(0, 2).toUpperCase()}
                                 </div>
                                 <div
-                                    className={`min-w-0 whitespace-nowrap overflow-hidden transition-all duration-300 ${collapsed ? 'opacity-0 max-w-0 pointer-events-none' : 'opacity-100 max-w-[110px]'
+                                    style={compactLabelTransition(collapsed)}
+                                    className={`min-w-0 whitespace-nowrap overflow-hidden ${collapsed ? 'opacity-0 max-w-0 pointer-events-none' : 'opacity-100 max-w-[110px]'
                                         }`}
                                 >
                                     <p className="text-xs font-black text-[#1a1c35] truncate group-hover:text-[#549acb] transition-colors">{user.name}</p>
@@ -284,12 +319,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         <div className="space-y-2">
                             <button
                                 onClick={onOpenAuthModal}
-                                className={`w-full py-2.5 rounded-xl neu-button text-[#549acb] font-bold text-xs flex items-center justify-center space-x-2 transition-all duration-300 ${collapsed ? 'px-0' : 'px-3'
+                                className={`w-full py-2.5 rounded-xl neu-button text-[#549acb] font-bold text-xs flex items-center justify-center transition-all duration-300 ${collapsed ? 'gap-0 px-0' : 'gap-2 px-3'
                                     }`}
                             >
                                 <LogIn className="w-4 h-4 shrink-0" />
                                 <span
-                                    className={`whitespace-nowrap overflow-hidden transition-all duration-300 ${collapsed ? 'opacity-0 max-w-0' : 'opacity-100 max-w-[120px]'
+                                    style={compactLabelTransition(collapsed)}
+                                    className={`whitespace-nowrap overflow-hidden ${collapsed ? 'opacity-0 max-w-0' : 'opacity-100 max-w-[120px]'
                                         }`}
                                 >
                                     Sign In / Demo
