@@ -32,3 +32,6 @@ export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ ta
                     <div className="flex items-center space-x-2">
                         <h4 className="font-extrabold text-sm text-[#1a1c35] truncate">
                             {task.title}
+                        </h4>
+                    </div>
+
