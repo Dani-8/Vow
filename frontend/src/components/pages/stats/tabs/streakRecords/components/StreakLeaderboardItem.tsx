@@ -8,3 +8,9 @@ interface StreakLeaderboardItemProps {
     task: Task;
     rank: number;
 }
+
+export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ task, rank }) => {
+    const Icon = getCategoryIconComponent(task.icon || task.category);
+    const subProgress = calculateTaskSubTaskProgress(task._id, task.subTasks);
+    const curStreak = task.currentStreak || 0;
+ 
