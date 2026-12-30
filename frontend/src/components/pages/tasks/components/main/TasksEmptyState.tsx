@@ -130,3 +130,5 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
                 </div>
             </div>
         </div>
+  );
+};
