@@ -89,7 +89,7 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
                             <ListChecks className="w-4 h-4 text-emerald-600" />
                         </div>
 
-            {/* Bottom Left: Priority */}
-            <div className="absolute bottom-4 left-4 w-10 h-10 rounded-xl bg-purple-100 border border-purple-300 shadow-md flex items-center justify-center z-10">
-              <Flag className="w-4 h-4 text-purple-600" />
-            </div>
+                        {/* Bottom Left: Priority */}
+                        <div className="absolute bottom-4 left-4 w-10 h-10 rounded-xl bg-purple-100 border border-purple-300 shadow-md flex items-center justify-center z-10">
+                            <Flag className="w-4 h-4 text-purple-600" />
+                        </div>
