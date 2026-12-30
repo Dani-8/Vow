@@ -108,3 +108,13 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
                         </svg>
                     </div>
                 </div>
+
+        {/* Text and Actions */}
+        <div className="space-y-3">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#1a1c35] tracking-tight">
+            No Tasks or Habits Yet
+          </h2>
+          <p className="text-xs sm:text-sm text-[#717699] max-w-md mx-auto leading-relaxed font-medium">
+            Create your first task or daily habit with sub-tasks, sticky notes, priority levels, and streak tracking.
+          </p>
+        </div>
