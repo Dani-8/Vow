@@ -7,7 +7,6 @@ import {
     StickyNote,
     Plus,
     Search,
-    Lock,
 } from 'lucide-react';
 import { FilterCategory } from './TaskControlsBar';
 
@@ -15,7 +14,6 @@ interface TasksEmptyStateProps {
     isFiltered?: boolean;
     searchQuery?: string;
     activeFilter?: FilterCategory;
-    isVaultView?: boolean;
     onClearFilters?: () => void;
     onCreateNewGoal: () => void;
 }
@@ -24,7 +22,6 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
     isFiltered = false,
     searchQuery = '',
     activeFilter = 'all',
-    isVaultView = false,
     onClearFilters,
     onCreateNewGoal,
 }) => {
@@ -79,11 +76,7 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
                     <div className="relative w-full h-full flex items-center justify-center">
                         {/* Center Node */}
                         <div className="w-16 h-16 rounded-2xl neu-button bg-[#549acb] text-white flex items-center justify-center shadow-lg z-10">
-                            {isVaultView ? (
-                                <Lock className="w-8 h-8" />
-                            ) : (
-                                <CheckSquare className="w-8 h-8" />
-                            )}
+                            <CheckSquare className="w-8 h-8" />
                         </div>
 
                         {/* Top Left: Daily Habit Streak */}
@@ -119,12 +112,10 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
                 {/* Text and Actions */}
                 <div className="space-y-3">
                     <h2 className="text-2xl sm:text-3xl font-black text-[#1a1c35] tracking-tight">
-                        {isVaultView ? 'Growth Vault is Empty' : 'No Tasks or Habits Yet'}
+                        No Tasks or Habits Yet
                     </h2>
                     <p className="text-xs sm:text-sm text-[#717699] max-w-md mx-auto leading-relaxed font-medium">
-                        {isVaultView
-                            ? 'Store private goals and personal habits behind your PIN lock, complete with sub-tasks and notes.'
-                            : 'Create your first task or daily habit with sub-tasks, sticky notes, priority levels, and streak tracking.'}
+                        Create your first task or daily habit with sub-tasks, sticky notes, priority levels, and streak tracking.
                     </p>
                 </div>
 
@@ -134,7 +125,7 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
                         className="neu-button-primary px-8 py-3.5 rounded-2xl font-extrabold text-xs text-white shadow-xl flex items-center space-x-2 hover:scale-105 transition-transform"
                     >
                         <Plus className="w-4 h-4" />
-                        <span>{isVaultView ? 'Add Private Goal' : 'Create Your First Goal'}</span>
+                        <span>Create Your First Goal</span>
                     </button>
                 </div>
             </div>
