@@ -127,3 +127,6 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
                         <Plus className="w-4 h-4" />
                         <span>Create Your First Goal</span>
                     </button>
+        </div>
+      </div>
+    </div>
