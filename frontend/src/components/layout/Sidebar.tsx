@@ -19,4 +19,11 @@ import {
 } from 'lucide-react';
 import { User, MasterStreakStats, ActiveView } from '../../types';
 
-interface
+interface SidebarProps {
+    collapsed: boolean;
+    onToggleCollapse: () => void;
+    activeView: ActiveView;
+    onNavigate: (view: 'home' | 'feed' | 'landing' | 'visible' | 'private' | 'stats' | 'auth' | 'task-map' | 'challenges') => void;
+    user: User | null;
+    isPrivateUnlocked: boolean;
+    stats
