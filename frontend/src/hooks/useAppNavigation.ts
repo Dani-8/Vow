@@ -97,3 +97,4 @@ export function useAppNavigation() {
                 }
                 break;
         }
+    }, [navigate]);
