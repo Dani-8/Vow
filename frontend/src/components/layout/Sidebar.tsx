@@ -108,3 +108,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         opacity: _isCollapsed ? 0 : 1,
         overflow: 'hidden',
         transitionProperty: 'width, opacity',
+        transitionDuration: '300ms',
+        transitionTimingFunction: 'ease-in-out',
+        transitionDelay: '0ms',
+    });
+
