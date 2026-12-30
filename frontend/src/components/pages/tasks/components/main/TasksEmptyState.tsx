@@ -79,7 +79,7 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
                             <CheckSquare className="w-8 h-8" />
                         </div>
 
-            {/* Top Left: Daily Habit Streak */}
-            <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 shadow-md flex items-center justify-center z-10">
-              <Flame className="w-4 h-4 text-amber-600" />
-            </div>
+                        {/* Top Left: Daily Habit Streak */}
+                        <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 shadow-md flex items-center justify-center z-10">
+                            <Flame className="w-4 h-4 text-amber-600" />
+                        </div>
