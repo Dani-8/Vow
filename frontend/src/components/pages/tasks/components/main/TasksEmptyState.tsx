@@ -53,6 +53,6 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
                         </button>
                     )}
                     <button
-            onClick={onCreateNewGoal}
-            className="neu-button-primary px-5 py-2 rounded-xl font-bold text-xs text-white flex items-center space-x-1.5 shadow-md hover:scale-105 transition-transform"
-          >
+                        onClick={onCreateNewGoal}
+                        className="neu-button-primary px-5 py-2 rounded-xl font-bold text-xs text-white flex items-center space-x-1.5 shadow-md hover:scale-105 transition-transform"
+                    >
