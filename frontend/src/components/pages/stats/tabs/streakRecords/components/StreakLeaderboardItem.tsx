@@ -62,3 +62,7 @@ export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ ta
                         </span>
                     ) : (
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-black text-[#717699] bg-slate-300/40 border border-slate-300 flex items-center space-x-1">
+                            <Clock className="w-3 h-3 text-[#717699]" />
+                            <span>Pending</span>
+                        </span>
+                    )}
