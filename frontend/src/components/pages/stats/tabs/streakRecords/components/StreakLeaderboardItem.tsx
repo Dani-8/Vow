@@ -73,3 +73,7 @@ export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ ta
                         <span className={`text-sm font-black flex items-center space-x-1 ${
                             curStreak > 0 ? 'text-amber-500' : 'text-[#717699]'
                         }`}>
+                            <Flame className={`w-4 h-4 ${curStreak > 0 ? 'fill-amber-500' : ''}`} />
+                            <span>{curStreak}d Streak</span>
+                        </span>
+                        {isRecordMatched && (
