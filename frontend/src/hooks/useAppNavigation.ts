@@ -43,3 +43,11 @@ export function useAppNavigation() {
                 }
                 break;
             case 'landing':
+                navigate('/');
+                break;
+            case 'auth':
+                navigate('/auth');
+                break;
+            case 'visible':
+                navigate('/app/tasks');
+                break;
