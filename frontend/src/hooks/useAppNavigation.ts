@@ -61,3 +61,10 @@ export function useAppNavigation() {
                     navigate('/app/vault');
                 }
                 break;
+            case 'vault-challenge-detail':
+                if (param) {
+                    navigate(`/app/vault/challenge/${param}`);
+                } else {
+                    navigate('/app/vault');
+                }
+                break;
