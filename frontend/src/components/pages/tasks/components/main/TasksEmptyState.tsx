@@ -13,3 +13,7 @@ import { FilterCategory } from './TaskControlsBar';
 interface TasksEmptyStateProps {
   isFiltered?: boolean;
   searchQuery?: string;
+  activeFilter?: FilterCategory;
+  onClearFilters?: () => void;
+  onCreateNewGoal: () => void;
+}
