@@ -9,3 +9,7 @@ import {
   Search,
 } from 'lucide-react';
 import { FilterCategory } from './TaskControlsBar';
+
+interface TasksEmptyStateProps {
+  isFiltered?: boolean;
+  searchQuery?: string;
