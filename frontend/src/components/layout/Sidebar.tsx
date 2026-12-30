@@ -144,3 +144,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         </button>
                     </div>
                 ) : (
+                    <div className="flex items-center justify-between">
+                        <div
+                            onClick={() => onNavigate('home')}
+                            className="flex items-center space-x-3 cursor-pointer group"
+                        >
