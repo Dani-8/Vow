@@ -99,12 +99,12 @@ export const TasksEmptyState: React.FC<TasksEmptyStateProps> = ({
                             <StickyNote className="w-4 h-4 text-[#549acb]" />
                         </div>
 
-            {/* Connecting soft lines */}
-            <svg className="absolute inset-0 w-full h-full pointer-events-none stroke-[#549acb]/40 stroke-2">
-              <line x1="25%" y1="25%" x2="50%" y2="50%" strokeDasharray="3 3" />
-              <line x1="75%" y1="25%" x2="50%" y2="50%" strokeDasharray="3 3" />
-              <line x1="25%" y1="75%" x2="50%" y2="50%" strokeDasharray="3 3" />
-              <line x1="75%" y1="75%" x2="50%" y2="50%" strokeDasharray="3 3" />
-            </svg>
-          </div>
-        </div>
+                        {/* Connecting soft lines */}
+                        <svg className="absolute inset-0 w-full h-full pointer-events-none stroke-[#549acb]/40 stroke-2">
+                            <line x1="25%" y1="25%" x2="50%" y2="50%" strokeDasharray="3 3" />
+                            <line x1="75%" y1="25%" x2="50%" y2="50%" strokeDasharray="3 3" />
+                            <line x1="25%" y1="75%" x2="50%" y2="50%" strokeDasharray="3 3" />
+                            <line x1="75%" y1="75%" x2="50%" y2="50%" strokeDasharray="3 3" />
+                        </svg>
+                    </div>
+                </div>
