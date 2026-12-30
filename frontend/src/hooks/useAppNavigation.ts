@@ -68,3 +68,14 @@ export function useAppNavigation() {
                     navigate('/app/vault');
                 }
                 break;
+            case 'stats':
+                navigate('/app/stats');
+                break;
+            case 'task-map':
+            case 'task-map-canvas':
+                if (param) {
+                    navigate(`/app/map/${param}`);
+                } else {
+                    navigate('/app/map');
+                }
+                break;
