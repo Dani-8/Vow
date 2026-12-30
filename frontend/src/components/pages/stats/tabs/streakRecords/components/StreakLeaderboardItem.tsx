@@ -18,4 +18,8 @@ export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ ta
     const isDoneToday = Boolean(task.completedToday || task.status === 'completed');
 
     return (
- 
+        <div className="neu-inset p-4 rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-white/40 bg-[#E0E5EC]/90 hover:bg-[#E0E5EC] transition-all">
+            <div className="flex items-center space-x-3.5 flex-1 min-w-0">
+                <span className="w-6 text-center text-xs font-black text-[#717699] shrink-0">
+                    #{rank}
+                </span>
