@@ -5,3 +5,23 @@ import { ActiveView } from '../types';
 export function useAppNavigation() {
     const navigate = useNavigate();
     const location = useLocation();
+
+    // Map URL pathname to current ActiveView
+    const getActiveViewFromPath = useCallback((path: string): ActiveView => {
+        if (path === '/auth') return 'auth';
+        if (path.startsWith('/app/vault/task/')) return 'vault-task-detail';
+        if (path.startsWith('/app/vault/challenge/')) return 'vault-challenge-detail';
+        if (path === '/app/vault' || path.startsWith('/app/vault')) return 'private';
+        if (path === '/app/stats') return 'stats';
+        if (path.startsWith('/app/feed/') && path !== '/app/feed') return 'feed-post';
+        if (path === '/app/feed' || path.startsWith('/app/feed')) return 'feed';
+        if (path === '/app/tasks') return 'visible';
+        if (path.startsWith('/app/map/') && path !== '/app/map/') return 'task-map-canvas';
+        if (path === '/app/map' || path.startsWith('/app/map')) return 'task-map';
+        if (path.startsWith('/app/challenges/') && path !== '/app/challenges') return 'challenge-detail';
+        if (path === '/app/challenges' || path.startsWith('/app/challenges')) return 'challenges';
+        if (path.startsWith('/app/task/')) return 'task-detail';
+        if (path.startsWith('/app')) return 'home';
+        return 'landing';
+    }, []);
+
