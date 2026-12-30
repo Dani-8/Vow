@@ -1,5 +1,5 @@
 import React from 'react';
-import { Lock, Clock, CheckCircle2, Flame, Trophy } from 'lucide-react';
+import { Clock, CheckCircle2, Flame, Trophy } from 'lucide-react';
 import { Task } from '../../../../../../types';
 import { getCategoryIconComponent } from '../../../../../common/categoryIcons';
 import { calculateTaskSubTaskProgress } from '../../../../../../utils/subtaskStorage';
@@ -33,11 +33,6 @@ export const StreakLeaderboardItem: React.FC<StreakLeaderboardItemProps> = ({ ta
                         <h4 className="font-extrabold text-sm text-[#1a1c35] truncate">
                             {task.title}
                         </h4>
-                        {task.isPrivate && (
-                            <span className="p-0.5 rounded-full text-purple-600 shrink-0" title="Private Vault Item">
-                                <Lock className="w-3 h-3" />
-                            </span>
-                        )}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2 pt-0.5">
