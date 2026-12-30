@@ -86,3 +86,5 @@ const NAV_ITEMS: NavItemConfig[] = [
         activeViews: ['stats'],
         activeClass: 'neu-inset text-[#549acb]',
     },
+];
+
