@@ -100,3 +100,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
     onOpenAuthModal,
     onOpenProfileModal,
     onOpenPinModal,
+    onLogout,
+    onBypassAuth,
+}) => {
+    const sidebarLabelTransition = (_isCollapsed: boolean): React.CSSProperties => ({
+        width: _isCollapsed ? 0 : 'calc(100% - 2.5rem)',
+        opacity: _isCollapsed ? 0 : 1,
+        overflow: 'hidden',
+        transitionProperty: 'width, opacity',
