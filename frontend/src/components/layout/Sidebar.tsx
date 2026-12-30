@@ -5,4 +5,12 @@ import {
     Lock,
     Unlock,
     BarChart3,
-    Netwo
+    Network,
+    Target,
+    Plus,
+    ChevronLeft,
+    ChevronRight,
+    User as UserIcon,
+    ShieldCheck,
+    LogIn,
+    LogOu
