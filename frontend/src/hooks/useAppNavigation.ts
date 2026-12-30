@@ -25,3 +25,5 @@ export function useAppNavigation() {
         return 'landing';
     }, []);
 
+    const activeView = getActiveViewFromPath(location.pathname);
+
