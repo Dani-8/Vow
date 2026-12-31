@@ -227,3 +227,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                 onNavigate('private');
                             }
                         }}
+                        className={`relative w-full py-2.5 rounded-xl font-bold text-xs text-left transition-all ${['private', 'vault-task-detail', 'vault-challenge-detail'].includes(activeView)
+                            ? 'neu-inset text-purple-600'
+                            : 'text-[#717699] hover:text-[#1a1c35] neu-button border-none bg-transparent shadow-none'
+                            }`}
+                    >
