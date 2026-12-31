@@ -219,3 +219,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         );
                     })}
 
+                    <button
+                        onClick={() => {
+                            if (!isPrivateUnlocked) {
+                                onOpenPinModal();
+                            } else {
+                                onNavigate('private');
+                            }
+                        }}
