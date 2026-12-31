@@ -189,3 +189,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     </span>
                 </button>
 
+                {/* Main Navigation */}
+                <nav className="space-y-2 pt-2">
+                    {NAV_ITEMS.map((item) => {
+                        const Icon = item.icon;
+                        const isActive = item.activeViews.includes(activeView);
+                        return (
