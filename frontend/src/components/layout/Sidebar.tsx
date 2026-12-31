@@ -163,3 +163,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                             className="w-8 h-8 rounded-xl neu-button flex items-center justify-center text-[#717699] hover:text-[#549acb]"
                             title="Collapse sidebar"
                         >
+                            <ChevronLeft className="w-4 h-4" />
+                        </button>
+                    </div>
+                )}
+
