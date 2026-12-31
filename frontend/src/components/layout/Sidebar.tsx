@@ -341,3 +341,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                 >
                                     <ShieldCheck className="w-3 h-3 shrink-0" />
                                     <span className="whitespace-nowrap">Instant Dev Bypass</span>
+                                </button>
+                            )}
+                        </div>
+                    )}
+                </div>
+            </div>
+        </aside>
