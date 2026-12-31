@@ -239,3 +239,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                     : 'left-3 translate-x-0 -translate-y-1/2'
                                     }`}
                             />
+                        ) : (
+                            <Lock
+                                className={`absolute top-1/2 w-4 h-4 shrink-0 transition-[left,transform] duration-300 ease-in-out ${collapsed
+                                    ? 'left-1/2 -translate-x-1/2 -translate-y-1/2'
+                                    : 'left-3 translate-x-0 -translate-y-1/2'
+                                    }`}
+                            />
