@@ -247,3 +247,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                     }`}
                             />
                         )}
+                        <div
+                            style={sidebarLabelTransition(collapsed)}
+                            className="ml-10 flex items-center justify-between whitespace-nowrap"
+                        >
+                            <span className="truncate">Growth Vault</span>
+                            <span
