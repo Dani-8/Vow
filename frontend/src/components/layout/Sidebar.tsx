@@ -294,3 +294,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                     }`}
                                 title="View Profile & Recovery Key"
                             >
+                                <div className="w-8 h-8 rounded-xl neu-button flex items-center justify-center text-[#549acb] font-black text-xs shrink-0 group-hover:scale-105 transition-transform">
+                                    {user.name.slice(0, 2).toUpperCase()}
+                                </div>
+                                <div
+                                    style={compactLabelTransition(collapsed)}
+                                    className={`min-w-0 whitespace-nowrap overflow-hidden ${collapsed ? 'opacity-0 max-w-0 pointer-events-none' : 'opacity-100 max-w-[110px]'
+                                        }`}
