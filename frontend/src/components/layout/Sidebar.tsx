@@ -209,3 +209,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                         : 'left-3 translate-x-0 -translate-y-1/2'
                                         }`}
                                 />
+                                <div
+                                    style={sidebarLabelTransition(collapsed)}
+                                    className="ml-10 whitespace-nowrap"
+                                >
+                                    <span className="block whitespace-nowrap">{item.label}</span>
