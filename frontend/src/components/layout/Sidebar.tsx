@@ -280,3 +280,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                     <Flame className="w-4 h-4 text-orange-500 fill-orange-500" />
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                )}
+
+                <div className="pt-2 border-t border-white/40">
