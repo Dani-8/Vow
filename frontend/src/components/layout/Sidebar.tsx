@@ -149,3 +149,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
                             onClick={() => onNavigate('home')}
                             className="flex items-center space-x-3 cursor-pointer group"
                         >
+                            <div className="w-10 h-10 rounded-2xl neu-button flex items-center justify-center bg-[#549acb] text-white shadow-md group-hover:scale-105 transition-transform shrink-0">
+                                <span className="font-black text-lg italic">V</span>
+                            </div>
