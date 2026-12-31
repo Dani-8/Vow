@@ -285,3 +285,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 )}
 
                 <div className="pt-2 border-t border-white/40">
+                    {user ? (
+                        <div className={`flex items-center ${collapsed ? 'justify-center' : 'justify-between'} neu-inset p-2 rounded-2xl transition-all duration-300`}>
+                            <button
+                                type="button"
+                                onClick={onOpenProfileModal}
+                                className={`flex items-center min-w-0 text-left hover:opacity-80 transition-opacity cursor-pointer group ${collapsed ? 'gap-0' : 'gap-2'
+                                    }`}
+                                title="View Profile & Recovery Key"
+                            >
