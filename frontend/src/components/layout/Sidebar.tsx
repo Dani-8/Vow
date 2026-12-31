@@ -246,3 +246,4 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                     : 'left-3 translate-x-0 -translate-y-1/2'
                                     }`}
                             />
+                        )}
