@@ -158,3 +158,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                             </div>
                         </div>
 
+                        <button
+                            onClick={onToggleCollapse}
+                            className="w-8 h-8 rounded-xl neu-button flex items-center justify-center text-[#717699] hover:text-[#549acb]"
+                            title="Collapse sidebar"
+                        >
