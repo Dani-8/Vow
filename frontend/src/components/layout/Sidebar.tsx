@@ -195,3 +195,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         const Icon = item.icon;
                         const isActive = item.activeViews.includes(activeView);
                         return (
+                            <button
+                                key={item.id}
+                                onClick={() => onNavigate(item.id)}
+                                className={`relative w-full py-2.5 rounded-xl font-bold text-xs text-left transition-all ${isActive
+                                        ? item.activeClass
+                                        : 'text-[#717699] hover:text-[#1a1c35] neu-button border-none bg-transparent shadow-none'
+                                        }`}
+                            >
