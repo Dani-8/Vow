@@ -307,3 +307,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                 </div>
                             </button>
                             <button
+                                onClick={onLogout}
+                                className={`p-1.5 rounded-xl neu-button text-[#717699] hover:text-rose-600 transition-all duration-300 shrink-0 ${collapsed ? 'hidden opacity-0 max-w-0' : 'opacity-100'
+                                    }`}
+                                title="Sign Out"
+                            >
