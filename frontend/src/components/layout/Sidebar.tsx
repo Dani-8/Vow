@@ -214,3 +214,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                     className="ml-10 whitespace-nowrap"
                                 >
                                     <span className="block whitespace-nowrap">{item.label}</span>
+                                </div>
+                            </button>
+                        );
+                    })}
+
