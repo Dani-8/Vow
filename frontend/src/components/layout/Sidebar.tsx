@@ -312,3 +312,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                     }`}
                                 title="Sign Out"
                             >
+                                <LogOut className="w-3.5 h-3.5" />
+                            </button>
+                        </div>
+                    ) : (
+                        <div className="space-y-2">
+                            <button
