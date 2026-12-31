@@ -270,3 +270,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         className={`neu-inset rounded-2xl cursor-pointer hover:border-[#549acb] transition-all duration-300 overflow-hidden ${collapsed ? 'opacity-0 max-h-0 p-0 m-0 pointer-events-none' : 'opacity-100 p-3 max-h-24'
                             }`}
                     >
+                        <div className="flex items-center justify-between whitespace-nowrap">
+                            <div className="min-w-0">
+                                <span className="text-[10px] font-extrabold text-[#717699] uppercase block truncate">Master Streak</span>
+                                <span className="text-sm font-black text-[#549acb]">{stats.masterStreak} Days</span>
