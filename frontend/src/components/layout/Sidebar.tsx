@@ -185,3 +185,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         className={`whitespace-nowrap overflow-hidden ${collapsed ? 'opacity-0 max-w-0' : 'opacity-100 max-w-[120px]'
                             }`}
                     >
+                        New Goal
+                    </span>
+                </button>
+
