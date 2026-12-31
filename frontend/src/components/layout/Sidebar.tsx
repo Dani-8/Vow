@@ -323,3 +323,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                     }`}
                             >
                                 <LogIn className="w-4 h-4 shrink-0" />
+                                <span
+                                    style={compactLabelTransition(collapsed)}
+                                    className={`whitespace-nowrap overflow-hidden ${collapsed ? 'opacity-0 max-w-0' : 'opacity-100 max-w-[120px]'
+                                        }`}
+                                >
+                                    Sign In / Demo
