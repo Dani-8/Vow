@@ -253,3 +253,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         >
                             <span className="truncate">Growth Vault</span>
                             <span
+                                className={`text-[9px] px-1.5 py-0.5 rounded neu-inset font-bold ml-2 shrink-0 ${['private', 'vault-task-detail', 'vault-challenge-detail'].includes(activeView) ? 'text-purple-600' : 'text-[#717699]'
+                                    }`}
+                            >
+                                {isPrivateUnlocked ? 'OPEN' : 'PIN'}
+                            </span>
