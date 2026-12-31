@@ -173,3 +173,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                         if (!user && onBypassAuth) {
                             onBypassAuth();
                         }
+                        onOpenCreateModal();
+                    }}
+                    className={`w-full py-3 rounded-2xl neu-button-primary font-bold text-xs flex items-center justify-center transition-all duration-300 ${collapsed ? 'gap-0 px-0' : 'gap-2 px-4'
+                        }`}
+                    title="Create New Goal / Habit"
+                >
