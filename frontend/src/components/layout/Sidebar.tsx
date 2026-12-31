@@ -258,3 +258,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                             >
                                 {isPrivateUnlocked ? 'OPEN' : 'PIN'}
                             </span>
+                        </div>
+                    </button>
+                </nav>
+            </div>
+
