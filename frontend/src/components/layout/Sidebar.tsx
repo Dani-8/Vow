@@ -329,3 +329,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                         }`}
                                 >
                                     Sign In / Demo
+                                </span>
+                            </button>
+
+                            {onBypassAuth && (
+                                <button
