@@ -318,3 +318,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     ) : (
                         <div className="space-y-2">
                             <button
+                                onClick={onOpenAuthModal}
+                                className={`w-full py-2.5 rounded-xl neu-button text-[#549acb] font-bold text-xs flex items-center justify-center transition-all duration-300 ${collapsed ? 'gap-0 px-0' : 'gap-2 px-3'
+                                    }`}
+                            >
+                                <LogIn className="w-4 h-4 shrink-0" />
