@@ -168,3 +168,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     </div>
                 )}
 
+                <button
+                    onClick={() => {
+                        if (!user && onBypassAuth) {
+                            onBypassAuth();
+                        }
