@@ -32,4 +32,10 @@ export const TaskCoreStatusCard: React.FC<TaskCoreStatusCardProps> = ({
             case 'Medium':
                 return { label: 'Medium Priority', bg: 'bg-amber-500/10 text-amber-600 border-amber-200' };
             case 'Low':
- 
+                return { label: 'Low Priority', bg: 'bg-emerald-500/10 text-emerald-600 border-emerald-200' };
+            default:
+                return { label: 'Standard Priority', bg: 'bg-slate-500/10 text-slate-600 border-slate-200' };
+        }
+    };
+
+    const priorityStyle = getPriorityBadge(task.priority);
