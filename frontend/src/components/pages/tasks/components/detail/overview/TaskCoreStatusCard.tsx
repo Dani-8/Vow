@@ -99,3 +99,11 @@ export const TaskCoreStatusCard: React.FC<TaskCoreStatusCardProps> = ({
                         <span className="text-[#2563eb] font-black">({progressPercent}%)</span>
                     </div>
                 </div>
+
+                <div className="h-3 w-full neu-inset rounded-full overflow-hidden p-0.5 bg-[#d1d9e6]">
+                    <div
+                        className="h-full rounded-full transition-all duration-500 bg-gradient-to-r from-[#2563eb] to-[#3b82f6]"
+                        style={{ width: `${progressPercent}%` }}
+                    />
+                </div>
+
