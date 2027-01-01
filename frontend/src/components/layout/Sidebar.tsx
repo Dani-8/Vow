@@ -199,9 +199,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
                                 key={item.id}
                                 onClick={() => onNavigate(item.id)}
                                 className={`relative w-full py-2.5 rounded-xl font-bold text-xs text-left transition-all ${isActive
-                                        ? item.activeClass
-                                        : 'text-[#717699] hover:text-[#1a1c35] neu-button border-none bg-transparent shadow-none'
-                                        }`}
+                                    ? item.activeClass
+                                    : 'text-[#717699] hover:text-[#1a1c35] neu-button border-none bg-transparent shadow-none'
+                                    }`}
                             >
                                 <Icon
                                     className={`absolute top-1/2 w-4 h-4 shrink-0 transition-[left,transform] duration-300 ease-in-out ${collapsed

@@ -47,25 +47,18 @@ export const TaskCoreStatusCard: React.FC<TaskCoreStatusCardProps> = ({
                     <span className={`px-3 py-1 rounded-xl text-xs font-black uppercase tracking-wider border ${priorityStyle.bg}`}>
                         {priorityStyle.label}
                     </span>
-                    <span className={`px-3 py-1 rounded-xl text-xs font-black uppercase tracking-wider ${
-                        task.isHabit ? 'bg-indigo-500/10 text-indigo-600' : 'bg-blue-500/10 text-blue-600'
-                    }`}>
+                    <span className={`px-3 py-1 rounded-xl text-xs font-black uppercase tracking-wider ${task.isHabit ? 'bg-indigo-500/10 text-indigo-600' : 'bg-blue-500/10 text-blue-600'
+                        }`}>
                         {task.isHabit ? 'Daily Habit' : 'Milestone Task'}
                     </span>
-                    {task.isPrivate && (
-                        <span className="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-700">
-                            🔒 Private Vault
-                        </span>
-                    )}
                 </div>
 
                 <button
                     onClick={() => onToggleComplete(task)}
-                    className={`px-4 py-2 rounded-xl text-xs font-black tracking-wide flex items-center space-x-2 transition-all neu-button ${
-                        isCompleted
-                            ? 'text-emerald-700 bg-emerald-500/15 hover:bg-emerald-500/25'
-                            : 'text-slate-700 hover:text-[#1a1c35]'
-                    }`}
+                    className={`px-4 py-2 rounded-xl text-xs font-black tracking-wide flex items-center space-x-2 transition-all neu-button ${isCompleted
+                        ? 'text-emerald-700 bg-emerald-500/15 hover:bg-emerald-500/25'
+                        : 'text-slate-700 hover:text-[#1a1c35]'
+                        }`}
                 >
                     <CheckCircle2 className={`w-4 h-4 ${isCompleted ? 'text-emerald-600' : 'text-slate-400'}`} />
                     <span>{isCompleted ? 'Completed' : 'Mark as Complete'}</span>
