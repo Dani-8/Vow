@@ -77,3 +77,13 @@ export const TaskCoreStatusCard: React.FC<TaskCoreStatusCardProps> = ({
                     No description added yet. You can edit this task to add clear goals and requirements.
                 </p>
             )}
+
+            {/* Consequences of Skipping / Cost of Inaction Banner */}
+            <RotatingConsequenceBanner
+                consequences={task.consequencesOfSkipping}
+                consequenceOfSkipping={task.consequenceOfSkipping}
+                onEdit={onEditTask ? () => onEditTask(task) : undefined}
+                title="Consequences of Skipping"
+                badgeLabel="Cost of Inaction"
+            />
+
