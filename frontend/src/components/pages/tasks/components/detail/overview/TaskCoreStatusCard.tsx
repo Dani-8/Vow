@@ -8,3 +8,8 @@ interface TaskCoreStatusCardProps {
     task: Task;
     completedCount: number;
     totalCount: number;
+    progressPercent: number;
+    onToggleComplete: (task: Task) => void;
+    onEditTask?: (task: Task) => void;
+    onTabChange: (tab: TaskTabType) => void;
+}
