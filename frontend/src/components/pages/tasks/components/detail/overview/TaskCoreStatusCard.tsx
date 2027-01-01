@@ -68,3 +68,12 @@ export const TaskCoreStatusCard: React.FC<TaskCoreStatusCardProps> = ({
             </div>
 
             {/* Description */}
+            {task.description ? (
+                <p className="text-sm font-medium text-[#4a4e69] leading-relaxed">
+                    {task.description}
+                </p>
+            ) : (
+                <p className="text-sm italic text-slate-400">
+                    No description added yet. You can edit this task to add clear goals and requirements.
+                </p>
+            )}
