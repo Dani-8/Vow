@@ -118,3 +118,4 @@ export const TaskCoreStatusCard: React.FC<TaskCoreStatusCardProps> = ({
                 </div>
             </div>
         </div>
+    );
