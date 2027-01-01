@@ -25,4 +25,11 @@ export const TaskCoreStatusCard: React.FC<TaskCoreStatusCardProps> = ({
 }) => {
     const isCompleted = task.status === 'completed';
 
+    const getPriorityBadge = (priority?: string) => {
+        switch (priority) {
+            case 'High':
+                return { label: 'High Priority', bg: 'bg-rose-500/10 text-rose-600 border-rose-200' };
+            case 'Medium':
+                return { label: 'Medium Priority', bg: 'bg-amber-500/10 text-amber-600 border-amber-200' };
+            case 'Low':
  
