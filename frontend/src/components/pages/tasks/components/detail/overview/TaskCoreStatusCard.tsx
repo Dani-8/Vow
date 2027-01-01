@@ -62,3 +62,9 @@ export const TaskCoreStatusCard: React.FC<TaskCoreStatusCardProps> = ({
                             : 'text-slate-700 hover:text-[#1a1c35]'
                     }`}
                 >
+                    <CheckCircle2 className={`w-4 h-4 ${isCompleted ? 'text-emerald-600' : 'text-slate-400'}`} />
+                    <span>{isCompleted ? 'Completed' : 'Mark as Complete'}</span>
+                </button>
+            </div>
+
+            {/* Description */}
