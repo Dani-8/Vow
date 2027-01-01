@@ -53,3 +53,12 @@ export const TaskCoreStatusCard: React.FC<TaskCoreStatusCardProps> = ({
                         {task.isHabit ? 'Daily Habit' : 'Milestone Task'}
                     </span>
                 </div>
+
+                <button
+                    onClick={() => onToggleComplete(task)}
+                    className={`px-4 py-2 rounded-xl text-xs font-black tracking-wide flex items-center space-x-2 transition-all neu-button ${
+                        isCompleted
+                            ? 'text-emerald-700 bg-emerald-500/15 hover:bg-emerald-500/25'
+                            : 'text-slate-700 hover:text-[#1a1c35]'
+                    }`}
+                >
