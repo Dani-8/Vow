@@ -39,3 +39,17 @@ export const TaskCoreStatusCard: React.FC<TaskCoreStatusCardProps> = ({
     };
 
     const priorityStyle = getPriorityBadge(task.priority);
+
+    return (
+        <div className="neu-card p-6 bg-[#E0E5EC] space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center space-x-3">
+                    <span className={`px-3 py-1 rounded-xl text-xs font-black uppercase tracking-wider border ${priorityStyle.bg}`}>
+                        {priorityStyle.label}
+                    </span>
+                    <span className={`px-3 py-1 rounded-xl text-xs font-black uppercase tracking-wider ${
+                        task.isHabit ? 'bg-indigo-500/10 text-indigo-600' : 'bg-blue-500/10 text-blue-600'
+                    }`}>
+                        {task.isHabit ? 'Daily Habit' : 'Milestone Task'}
+                    </span>
+                </div>
