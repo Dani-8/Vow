@@ -94,3 +94,8 @@ export const TaskCoreStatusCard: React.FC<TaskCoreStatusCardProps> = ({
                         <ListTodo className="w-4 h-4 text-[#2563eb]" />
                         <span className="font-black">Sub-task Breakdown</span>
                     </div>
+                    <div className="flex items-center space-x-2">
+                        <span>{completedCount} of {totalCount} completed</span>
+                        <span className="text-[#2563eb] font-black">({progressPercent}%)</span>
+                    </div>
+                </div>
