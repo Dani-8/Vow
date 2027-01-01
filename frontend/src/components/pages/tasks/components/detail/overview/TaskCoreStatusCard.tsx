@@ -13,3 +13,16 @@ interface TaskCoreStatusCardProps {
     onEditTask?: (task: Task) => void;
     onTabChange: (tab: TaskTabType) => void;
 }
+
+export const TaskCoreStatusCard: React.FC<TaskCoreStatusCardProps> = ({
+    task,
+    completedCount,
+    totalCount,
+    progressPercent,
+    onToggleComplete,
+    onEditTask,
+    onTabChange,
+}) => {
+    const isCompleted = task.status === 'completed';
+
+ 
