@@ -107,3 +107,13 @@ export const TaskCoreStatusCard: React.FC<TaskCoreStatusCardProps> = ({
                     />
                 </div>
 
+                <div className="flex justify-end pt-1">
+                    <button
+                        onClick={() => onTabChange('sub-tasks')}
+                        className="text-xs font-bold text-[#2563eb] hover:underline flex items-center space-x-1"
+                    >
+                        <span>Manage &amp; Timeline Breakdown</span>
+                        <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                </div>
+            </div>
