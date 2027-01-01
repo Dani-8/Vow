@@ -87,3 +87,10 @@ export const TaskCoreStatusCard: React.FC<TaskCoreStatusCardProps> = ({
                 badgeLabel="Cost of Inaction"
             />
 
+            {/* Subtask Progress Bar */}
+            <div className="pt-2 space-y-2 border-t border-[#c8d0e0]/70">
+                <div className="flex items-center justify-between text-xs font-bold text-[#717699]">
+                    <div className="flex items-center space-x-1.5 text-[#1a1c35]">
+                        <ListTodo className="w-4 h-4 text-[#2563eb]" />
+                        <span className="font-black">Sub-task Breakdown</span>
+                    </div>
