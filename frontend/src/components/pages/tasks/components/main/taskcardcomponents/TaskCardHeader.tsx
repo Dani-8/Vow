@@ -32,3 +32,10 @@ export const TaskCardHeader: React.FC<TaskCardHeaderProps> = ({
                     <Circle className="w-5 h-5 text-[#717699]" />
                 )}
             </button>
+
+            <div className="flex-1 min-w-0 group/click">
+                <div className="flex items-center space-x-2 flex-wrap gap-1.5">
+                    <h3
+                        className={`text-base font-bold text-[#1a1c35] group-hover/click:text-[#549acb] transition-colors break-words ${isCompleted ? 'line-through text-[#717699] font-normal' : ''
+                            }`}
+                    >
