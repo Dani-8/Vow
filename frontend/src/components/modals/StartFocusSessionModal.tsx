@@ -137,3 +137,15 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                     >
                         <span>{isCustom ? '← Back to quick presets' : '+ Or enter custom hours & minutes'}</span>
                     </button>
+
+                    {isCustom && (
+                        <div className="mt-3 p-3.5 rounded-2xl neu-inset bg-[#E0E5EC]/80 border border-sky-300/50 space-y-2">
+                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#549acb] block">
+                                Set Custom Time
+                            </span>
+                            <div className="grid grid-cols-2 gap-3">
+                                {/* Hours input */}
+                                <div>
+                                    <label className="text-[11px] font-bold text-[#515777] block mb-1">
+                                        Hours
+                                    </label>
