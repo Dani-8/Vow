@@ -40,3 +40,8 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
             // Cap between 1 min and 12 hours (720 min)
             finalMinutes = Math.max(1, Math.min(720, combined || 25));
         }
+        onStart(finalMinutes);
+        onClose();
+    };
+
+    const modalContent = (
