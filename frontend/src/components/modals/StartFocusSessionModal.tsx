@@ -128,6 +128,7 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                         })}
                     </div>
                 </div>
+
                 {/* Custom Time Toggle (Hours + Minutes) */}
                 <div className="mb-6">
                     <button
