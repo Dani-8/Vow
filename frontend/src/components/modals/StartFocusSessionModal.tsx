@@ -128,3 +128,11 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                         })}
                     </div>
                 </div>
+                {/* Custom Time Toggle (Hours + Minutes) */}
+                <div className="mb-6">
+                    <button
+                        type="button"
+                        onClick={() => setIsCustom(!isCustom)}
+                        className={`text-xs font-bold flex items-center space-x-1 ${isCustom ? 'text-[#549acb] font-black' : 'text-[#717699] hover:text-[#549acb]'}`}
+                    >
+           
