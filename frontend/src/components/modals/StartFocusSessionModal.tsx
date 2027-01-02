@@ -192,3 +192,13 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                         </div>
                     )}
                 </div>
+
+                {/* Submit Action */}
+                <div className="flex items-center justify-end space-x-3 pt-3 border-t border-slate-200/60">
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        className="px-4 py-2.5 rounded-xl text-xs font-bold text-[#717699] hover:text-[#1a1c35]"
+                    >
+                        Cancel
+                    </button>
