@@ -211,3 +211,10 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>Start Focus Timer</span>
                     </button>
+                </div>
+            </div>
+        </div>
+    );
+
+    return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : modalContent;
+};
