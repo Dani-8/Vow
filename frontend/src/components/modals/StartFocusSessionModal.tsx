@@ -16,3 +16,11 @@ const PRESET_DURATIONS = [
     { label: '45m Power', minutes: 45, desc: 'Substantial milestone focus' },
     { label: '60m Deep', minutes: 60, desc: 'Extended deep dive' },
 ];
+
+export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
+    isOpen,
+    onClose,
+    title,
+    subtitle,
+    onStart,
+}) => {
