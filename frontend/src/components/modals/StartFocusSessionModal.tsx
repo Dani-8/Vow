@@ -65,3 +65,10 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                 >
                     <X className="w-4 h-4" />
                 </button>
+
+                {/* Header */}
+                <div className="flex items-center space-x-3 mb-4">
+                    <div className="w-10 h-10 rounded-2xl neu-button-primary flex items-center justify-center text-white">
+                        <Timer className="w-5 h-5" />
+                    </div>
+                    <div>
