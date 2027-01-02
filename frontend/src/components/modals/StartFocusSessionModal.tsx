@@ -163,3 +163,9 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                                     </div>
                                 </div>
 
+                                {/* Minutes input */}
+                                <div>
+                                    <label className="text-[11px] font-bold text-[#515777] block mb-1">
+                                        Minutes
+                                    </label>
+                                    <div className="flex items-center space-x-1.5">
