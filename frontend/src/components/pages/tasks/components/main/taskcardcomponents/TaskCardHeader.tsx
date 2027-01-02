@@ -39,3 +39,8 @@ export const TaskCardHeader: React.FC<TaskCardHeaderProps> = ({
                         className={`text-base font-bold text-[#1a1c35] group-hover/click:text-[#549acb] transition-colors break-words ${isCompleted ? 'line-through text-[#717699] font-normal' : ''
                             }`}
                     >
+                        {task.title}
+                    </h3>
+
+                    {task.isSample && (
+                        <span
