@@ -184,3 +184,11 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                                 </div>
                             </div>
                             <p className="text-[10px] text-[#717699] text-center pt-1">
+                                Total duration:{' '}
+                                <strong className="text-[#1a1c35]">
+                                    {(parseInt(customHours, 10) || 0) * 60 + (parseInt(customMinutes, 10) || 0)} minutes
+                                </strong>
+                            </p>
+                        </div>
+                    )}
+                </div>
