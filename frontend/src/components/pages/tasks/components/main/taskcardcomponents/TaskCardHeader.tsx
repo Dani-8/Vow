@@ -28,3 +28,7 @@ export const TaskCardHeader: React.FC<TaskCardHeaderProps> = ({
             >
                 {isCompleted ? (
                     <CheckCircle2 className="w-5 h-5 text-white" />
+                ) : (
+                    <Circle className="w-5 h-5 text-[#717699]" />
+                )}
+            </button>
