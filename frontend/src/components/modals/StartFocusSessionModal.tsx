@@ -24,3 +24,10 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
     subtitle,
     onStart,
 }) => {
+    const [selectedMinutes, setSelectedMinutes] = useState<number>(25);
+    const [customHours, setCustomHours] = useState<string>('');
+    const [customMinutes, setCustomMinutes] = useState<string>('');
+    const [isCustom, setIsCustom] = useState(false);
+
+    if (!isOpen) return null;
+
