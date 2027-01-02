@@ -108,3 +108,15 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                                             : 'neu-card bg-[#E0E5EC] hover:bg-[#D8DEE8] border border-transparent'
                                     }`}
                                 >
+                                    <div className="flex items-center justify-between">
+                                        <span className={`text-xs font-black ${isSelected ? 'text-[#549acb]' : 'text-[#1a1c35]'}`}>
+                                            {preset.label}
+                                        </span>
+                                        {isSelected ? (
+                                            <div className="w-4 h-4 rounded-full bg-[#549acb] flex items-center justify-center text-white">
+                                                <Check className="w-2.5 h-2.5 stroke-[3]" />
+                                            </div>
+                                        ) : (
+                                            <Clock className="w-3.5 h-3.5 text-[#717699]" />
+                                        )}
+                                    </div>
