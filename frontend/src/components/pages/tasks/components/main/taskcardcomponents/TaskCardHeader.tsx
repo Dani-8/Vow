@@ -7,3 +7,9 @@ interface TaskCardHeaderProps {
     isCompleted: boolean;
     onToggleComplete: (task: Task) => void;
 }
+
+export const TaskCardHeader: React.FC<TaskCardHeaderProps> = ({
+    task,
+    isCompleted,
+    onToggleComplete,
+}) => {
