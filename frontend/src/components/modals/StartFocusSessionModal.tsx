@@ -31,3 +31,6 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
 
     if (!isOpen) return null;
 
+    const handleConfirm = () => {
+        let finalMinutes = selectedMinutes;
+        if (isCustom) {
