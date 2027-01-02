@@ -120,3 +120,11 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                                             <Clock className="w-3.5 h-3.5 text-[#717699]" />
                                         )}
                                     </div>
+                                    <span className={`text-[10px] font-semibold block mt-0.5 ${isSelected ? 'text-sky-800' : 'text-[#717699]'}`}>
+                                        {preset.desc}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </div>
