@@ -135,4 +135,5 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                         onClick={() => setIsCustom(!isCustom)}
                         className={`text-xs font-bold flex items-center space-x-1 ${isCustom ? 'text-[#549acb] font-black' : 'text-[#717699] hover:text-[#549acb]'}`}
                     >
-           
+                        <span>{isCustom ? '← Back to quick presets' : '+ Or enter custom hours & minutes'}</span>
+                    </button>
