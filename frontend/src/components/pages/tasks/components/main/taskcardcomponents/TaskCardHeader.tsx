@@ -5,3 +5,5 @@ import { Task } from '../../../../../../types';
 interface TaskCardHeaderProps {
     task: Task;
     isCompleted: boolean;
+    onToggleComplete: (task: Task) => void;
+}
