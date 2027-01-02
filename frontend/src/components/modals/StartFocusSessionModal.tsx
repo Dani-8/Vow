@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Play, Timer, Sparkles, X, Clock, Check } from 'lucide-react';
 
 interface StartFocusSessionModalProps {
@@ -43,9 +44,20 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
         onClose();
     };
 
-    return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200">
-            <div className="w-full max-w-md neu-card p-6 bg-[#E0E5EC] rounded-3xl border border-white/60 shadow-2xl relative">
+    const modalContent = (
+        <div
+            onClick={(e) => {
+                e.stopPropagation();
+                if (e.target === e.currentTarget) {
+                    onClose();
+                }
+            }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-in fade-in duration-200"
+        >
+            <div
+                onClick={(e) => e.stopPropagation()}
+                className="w-full max-w-md neu-card p-6 bg-[#E0E5EC] rounded-3xl border border-white/60 shadow-2xl relative"
+            >
                 {/* Close Button */}
                 <button
                     onClick={onClose}
@@ -146,7 +158,6 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                                             value={customHours}
                                             onChange={(e) => setCustomHours(e.target.value)}
                                             className="w-full neu-card px-3 py-2 rounded-xl text-xs font-bold text-[#1a1c35] text-center focus:outline-none focus:ring-2 focus:ring-[#549acb] border border-white/60"
-                                            autoFocus
                                         />
                                         <span className="text-xs font-bold text-[#717699]">hrs</span>
                                     </div>
@@ -166,6 +177,7 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                                             value={customMinutes}
                                             onChange={(e) => setCustomMinutes(e.target.value)}
                                             className="w-full neu-card px-3 py-2 rounded-xl text-xs font-bold text-[#1a1c35] text-center focus:outline-none focus:ring-2 focus:ring-[#549acb] border border-white/60"
+                                            autoFocus
                                         />
                                         <span className="text-xs font-bold text-[#717699]">mins</span>
                                     </div>
@@ -203,4 +215,6 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
             </div>
         </div>
     );
+
+    return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : modalContent;
 };
