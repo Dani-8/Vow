@@ -13,3 +13,9 @@ export const TaskCardHeader: React.FC<TaskCardHeaderProps> = ({
     isCompleted,
     onToggleComplete,
 }) => {
+    return (
+        <div className="flex items-start space-x-3 flex-1 min-w-0">
+            <button
+                onClick={(e) => {
+                    e.stopPropagation();
+                    onToggleComplete(task);
