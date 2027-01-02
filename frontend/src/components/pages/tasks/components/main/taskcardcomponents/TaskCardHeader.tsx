@@ -56,3 +56,5 @@ export const TaskCardHeader: React.FC<TaskCardHeaderProps> = ({
                             <Repeat className="w-3 h-3 text-[#549acb]" />
                             <span>Daily Habit</span>
                         </span>
+                    )}
+                </div>
