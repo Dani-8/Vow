@@ -67,3 +67,4 @@ export const TaskCardHeader: React.FC<TaskCardHeaderProps> = ({
                         {task.description}
                     </p>
                 )}
+            </div>
