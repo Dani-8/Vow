@@ -5,3 +5,7 @@ import { Play, Timer, Sparkles, X, Clock, Check } from 'lucide-react';
 interface StartFocusSessionModalProps {
     isOpen: boolean;
     onClose: () => void;
+    title: string;
+    subtitle?: string;
+    onStart: (minutes: number) => void;
+}
