@@ -34,3 +34,9 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
     const handleConfirm = () => {
         let finalMinutes = selectedMinutes;
         if (isCustom) {
+            const hrs = Math.max(0, parseInt(customHours, 10) || 0);
+            const mins = Math.max(0, parseInt(customMinutes, 10) || 0);
+            const combined = hrs * 60 + mins;
+            // Cap between 1 min and 12 hours (720 min)
+            finalMinutes = Math.max(1, Math.min(720, combined || 25));
+        }
