@@ -88,3 +88,10 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                     {subtitle && <p className="text-xs font-semibold text-[#717699] truncate">{subtitle}</p>}
                 </div>
 
+                {/* Presets Grid */}
+                <div className="space-y-2 mb-4">
+                    <label className="text-xs font-bold text-[#515777] block">Choose Duration</label>
+                    <div className="grid grid-cols-2 gap-2.5">
+                        {PRESET_DURATIONS.map((preset) => {
+                            const isSelected = !isCustom && selectedMinutes === preset.minutes;
+                            return (
