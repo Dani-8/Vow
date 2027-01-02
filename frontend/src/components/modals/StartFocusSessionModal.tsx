@@ -169,3 +169,13 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                                         Minutes
                                     </label>
                                     <div className="flex items-center space-x-1.5">
+                                        <input
+                                            type="number"
+                                            min={0}
+                                            max={59}
+                                            placeholder="30"
+                                            value={customMinutes}
+                                            onChange={(e) => setCustomMinutes(e.target.value)}
+                                            className="w-full neu-card px-3 py-2 rounded-xl text-xs font-bold text-[#1a1c35] text-center focus:outline-none focus:ring-2 focus:ring-[#549acb] border border-white/60"
+                                            autoFocus
+                                        />
