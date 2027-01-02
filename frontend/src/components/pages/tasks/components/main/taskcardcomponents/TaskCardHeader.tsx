@@ -24,3 +24,7 @@ export const TaskCardHeader: React.FC<TaskCardHeaderProps> = ({
                         ? 'bg-emerald-500 text-white shadow-inner scale-105 border-emerald-500'
                         : 'text-[#717699] hover:text-[#549acb] hover:scale-110'
                     }`}
+                title={isCompleted ? 'Mark as incomplete' : 'Mark complete today'}
+            >
+                {isCompleted ? (
+                    <CheckCircle2 className="w-5 h-5 text-white" />
