@@ -179,3 +179,8 @@ export const StartFocusSessionModal: React.FC<StartFocusSessionModalProps> = ({
                                             className="w-full neu-card px-3 py-2 rounded-xl text-xs font-bold text-[#1a1c35] text-center focus:outline-none focus:ring-2 focus:ring-[#549acb] border border-white/60"
                                             autoFocus
                                         />
+                                        <span className="text-xs font-bold text-[#717699]">mins</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p className="text-[10px] text-[#717699] text-center pt-1">
