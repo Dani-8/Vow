@@ -64,3 +64,6 @@ export const TaskCardHeader: React.FC<TaskCardHeaderProps> = ({
                         className={`text-xs text-[#717699] mt-1 leading-snug line-clamp-2 break-words w-full ${isCompleted ? 'text-[#717699]/70' : ''
                             }`}
                     >
+                        {task.description}
+                    </p>
+                )}
